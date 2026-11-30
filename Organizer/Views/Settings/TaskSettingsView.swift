@@ -26,6 +26,8 @@ struct TaskSettingsView: View {
 
             RemindersSection()
 
+            PlanningSection()
+
             Section("Format") {
                 LabeledContent("Beispiel") {
                     Text("- [ ] Kapitel 2 schreiben ⏫ 📅 2026-11-20 #uni")
@@ -118,4 +120,48 @@ private struct RemindersSection: View {
         .environment(PreviewData.model())
         .frame(width: 520, height: 400)
         .preferredColorScheme(.dark)
+}
+
+/// Arbeitszeit für „Tag planen“ und Länge einer Fokus-Sitzung.
+private struct PlanningSection: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        Section {
+            LabeledContent("Arbeitszeit") {
+                HStack(spacing: 6) {
+                    DatePicker("Beginn", selection: time(\.workdayStartMinutes), displayedComponents: .hourAndMinute)
+                    Text(verbatim: "–")
+                    DatePicker("Ende", selection: time(\.workdayEndMinutes), displayedComponents: .hourAndMinute)
+                }
+                .labelsHidden()
+            }
+            Picker("Fokus-Sitzung", selection: Binding(
+                get: { model.settings.settings.focusMinutes },
+                set: { minutes in model.settings.update { $0.focusMinutes = minutes } }
+            )) {
+                ForEach(FocusService.choices, id: \.self) { minutes in
+                    Text(L("\(minutes) Minuten")).tag(minutes)
+                }
+            }
+        } header: {
+            Text("Tag planen und Fokus")
+        } footer: {
+            Text("Die Arbeitszeit bestimmt, wie viel freie Zeit „Tag planen“ anzeigt. Fokuszeiten speichert Organizer in _Organizer/Fokus/.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    /// Minuten nach Mitternacht als Uhrzeit für den DatePicker.
+    private func time(_ keyPath: WritableKeyPath<AppSettings, Int>) -> Binding<Date> {
+        let calendar = Calendar.current
+        let midnight = calendar.startOfDay(for: .now)
+        return Binding {
+            calendar.date(byAdding: .minute, value: model.settings.settings[keyPath: keyPath], to: midnight) ?? midnight
+        } set: { date in
+            let parts = calendar.dateComponents([.hour, .minute], from: date)
+            model.settings.update { $0[keyPath: keyPath] = (parts.hour ?? 0) * 60 + (parts.minute ?? 0) }
+        }
+    }
 }

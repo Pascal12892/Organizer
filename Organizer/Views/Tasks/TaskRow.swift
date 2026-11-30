@@ -188,6 +188,7 @@ struct TaskMenuItems: View {
         Button(task.isOpen ? L("Als erledigt markieren") : L("Wieder öffnen")) {
             model.tasks.setDone(task, task.isOpen, undoManager: undoManager)
         }
+        FocusMenu(task: task)
 
         Menu("Fällig") {
             let calendar = Calendar.current

@@ -11,6 +11,7 @@ final class AppModel {
     let notes: NotesViewModel
     let calendar: CalendarService
     let tasks: TaskService
+    let focus: FocusService
     let folderLinks: FolderLinkService
     let roadmap: RoadmapService
     let reminders: RemindersSyncService
@@ -33,6 +34,8 @@ final class AppModel {
     /// Noch nicht gespeicherte Eingaben. Bleiben beim Wechsel zwischen Bereichen erhalten,
     /// nicht aber beim Beenden der App (nur im Arbeitsspeicher).
     var taskDraft = EntryDraft()
+    /// Angefangene Gedanken im Wochenrückblick, pro Woche (z. B. `2026-W49`). Nur im Arbeitsspeicher.
+    var reviewDrafts: [String: String] = [:]
     var dashboardDraft = EntryDraft()
 
     init(settings: SettingsStore, vault: VaultService, calendar: CalendarService) {
@@ -40,6 +43,7 @@ final class AppModel {
         self.vault = vault
         self.calendar = calendar
         self.tasks = TaskService(vault: vault, settings: settings)
+        self.focus = FocusService(vault: vault)
         self.folderLinks = FolderLinkService(vault: vault, settings: settings)
         self.roadmap = RoadmapService(vault: vault)
         self.reminders = RemindersSyncService(vault: vault, settings: settings)
@@ -332,6 +336,8 @@ final class AppModel {
         case "tasks": sidebarSelection = .tasks
         case "calendar": sidebarSelection = .calendar
         case "roadmap": sidebarSelection = .roadmap
+        case "plan": sidebarSelection = .plan
+        case "review": sidebarSelection = .review
         case "notes": sidebarSelection = .notes
         default: sidebarSelection = .dashboard
         }
@@ -405,8 +411,8 @@ final class AppModel {
         undoManager.setActionName(name)
     }
 
-    /// Dauer eines Zeitblocks, wenn eine Aufgabe in die Zeitleiste gezogen wird.
-    static let timeBlockDuration: TimeInterval = 3600
+    /// Dauer eines Zeitblocks, wenn eine Aufgabe in die Zeitleiste gezogen wird (Einstellung, Standard 1 Stunde).
+    var timeBlockDuration: TimeInterval { TimeInterval(max(settings.settings.timeBlockMinutes, 15) * 60) }
 
     /// Aufgaben in die Zeitleiste gezogen: je Aufgabe ein Zeitblock im Apple Kalender, mehrere hintereinander.
     /// Die Aufgabe im Vault bleibt unverändert. Der Termin verlinkt auf die Notiz in Obsidian.
@@ -421,7 +427,7 @@ final class AppModel {
         }
         var begin = start
         for task in dropped {
-            let end = begin.addingTimeInterval(Self.timeBlockDuration)
+            let end = begin.addingTimeInterval(timeBlockDuration)
             let url = vault.vaultName.flatMap { ObsidianURL.open(vaultName: $0, relativePath: task.relativePath) }
             do {
                 try createEvent(title: task.title.isEmpty ? L("Ohne Titel") : task.displayTitle, start: begin, end: end, isAllDay: false,

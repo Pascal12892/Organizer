@@ -37,6 +37,13 @@ struct AppSettings: Codable, Equatable {
     var notificationMinutes = 8 * 60 + 30
     /// Aufgaben mit Apple Erinnerungen abgleichen.
     var syncsReminders = false
+    /// Arbeitszeit für „Tag planen“ in Minuten nach Mitternacht (Standard 9–17 Uhr).
+    var workdayStartMinutes = 9 * 60
+    var workdayEndMinutes = 17 * 60
+    /// Länge eines Zeitblocks, wenn eine Aufgabe in die Zeitleiste gezogen wird.
+    var timeBlockMinutes = 60
+    /// Standardlänge einer Fokus-Sitzung.
+    var focusMinutes = 25
 
     init() {}
 
@@ -60,6 +67,10 @@ struct AppSettings: Codable, Equatable {
         notifiesDueItems = try container.decodeIfPresent(Bool.self, forKey: .notifiesDueItems) ?? false
         notificationMinutes = try container.decodeIfPresent(Int.self, forKey: .notificationMinutes) ?? 8 * 60 + 30
         syncsReminders = try container.decodeIfPresent(Bool.self, forKey: .syncsReminders) ?? false
+        workdayStartMinutes = try container.decodeIfPresent(Int.self, forKey: .workdayStartMinutes) ?? 9 * 60
+        workdayEndMinutes = try container.decodeIfPresent(Int.self, forKey: .workdayEndMinutes) ?? 17 * 60
+        timeBlockMinutes = try container.decodeIfPresent(Int.self, forKey: .timeBlockMinutes) ?? 60
+        focusMinutes = try container.decodeIfPresent(Int.self, forKey: .focusMinutes) ?? 25
     }
 }
 
