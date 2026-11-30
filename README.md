@@ -45,7 +45,8 @@ App von Apple anfühlt.
   Fokuszeit pro Tag. Mit eigenen Gedanken als Notiz in `_Organizer/Rückblicke/2026-W49.md` speichern.
 - **Fokus mit Pomodoro** – eigene Längen für Fokus, kurze und lange Pause, Runden bis zur langen Pause, Vorlagen
   (25/5/15, 50/10/30 …). Hintergrundklang: Regen, Meeresrauschen, weißes, rosa oder braunes Rauschen (von Organizer
-  erzeugt, ohne Internet) oder eigene Musik aus einem Ordner, z. B. freie CC0-Lofi-Musik. Start an jeder Aufgabe,
+  erzeugt, ohne Internet) oder eigene Musik: einfach in `Musik › Organizer` legen oder auf die Fokus-Ansicht ziehen,
+  z. B. freie CC0-Lofi-Musik. Start an jeder Aufgabe,
   Restzeit unten im Fenster und in der Menüleiste. Fokuszeit landet in `_Organizer/Fokus/<Monat>.md`.
 - **Mac-Ordner pro Thema** – Projektordner vom Schreibtisch mit einem Thema verknüpfen.
 - **Schnellerfassung** – mit ⌃⌥ Leertaste aus jeder App: „Hausarbeit bis Freitag #uni !!“ wird eine Aufgabe mit Datum,

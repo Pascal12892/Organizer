@@ -162,22 +162,71 @@ final class FocusSoundPlayer: NSObject, AVAudioPlayerDelegate {
         return files.filter { musicExtensions.contains($0.pathExtension.lowercased()) }
     }
 
-    private func startMusic(bookmark: Data?) {
-        guard let bookmark, let (url, _) = try? SecurityScopedBookmark.resolve(bookmark) else {
-            lastError = L("Wähle zuerst einen Ordner mit Musik aus.")
-            return
+    // MARK: Organizer-Musikordner
+
+    /// Der eigene Musikordner von Organizer: `~/Musik/Organizer`. Dateien, die dort liegen, spielt „Eigene Musik“ ab,
+    /// solange kein anderer Ordner gewählt ist. In der Sandbox zeigt `musicDirectory` auf den Container,
+    /// darum wird der echte Benutzerordner verwendet.
+    static var defaultMusicFolder: URL {
+        let home = getpwuid(getuid()).flatMap { String(validatingCString: $0.pointee.pw_dir) }
+            .map { URL(filePath: $0, directoryHint: .isDirectory) } ?? URL.homeDirectory
+        return home.appending(path: "Music", directoryHint: .isDirectory)
+            .appending(path: "Organizer", directoryHint: .isDirectory)
+    }
+
+    /// Legt `~/Musik/Organizer` an, falls es ihn noch nicht gibt.
+    @discardableResult
+    static func ensureDefaultMusicFolder() throws -> URL {
+        let folder = defaultMusicFolder
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        return folder
+    }
+
+    /// Ordner, aus dem „Eigene Musik“ spielt: der gewählte (Bookmark) oder der Organizer-Musikordner.
+    /// Beim gewählten Ordner muss der Aufrufer `stopAccessingSecurityScopedResource()` aufrufen, wenn `scoped` gesetzt ist.
+    static func resolveMusicFolder(bookmark: Data?) -> (url: URL, scoped: Bool)? {
+        if let bookmark {
+            guard let (url, _) = try? SecurityScopedBookmark.resolve(bookmark),
+                  url.startAccessingSecurityScopedResource() else { return nil }
+            return (url, true)
         }
-        guard url.startAccessingSecurityScopedResource() else {
-            lastError = L("Organizer hat keinen Zugriff mehr auf den Musikordner. Wähle ihn bitte erneut aus.")
+        return (try? ensureDefaultMusicFolder()).map { ($0, false) }
+    }
+
+    /// Kopiert Audiodateien in den Musikordner. Gleichnamige Dateien bekommen eine Nummer.
+    /// - Returns: wie viele Dateien kopiert wurden.
+    static func importTracks(_ files: [URL], into folder: URL) throws -> Int {
+        var copied = 0
+        for file in files where musicExtensions.contains(file.pathExtension.lowercased()) {
+            let scoped = file.startAccessingSecurityScopedResource()
+            defer { if scoped { file.stopAccessingSecurityScopedResource() } }
+            let base = file.deletingPathExtension().lastPathComponent
+            var target = folder.appending(path: file.lastPathComponent)
+            var number = 2
+            while FileManager.default.fileExists(atPath: target.path(percentEncoded: false)) {
+                target = folder.appending(path: "\(base) \(number).\(file.pathExtension)")
+                number += 1
+            }
+            try FileManager.default.copyItem(at: file, to: target)
+            copied += 1
+        }
+        return copied
+    }
+
+    private func startMusic(bookmark: Data?) {
+        guard let (url, scoped) = Self.resolveMusicFolder(bookmark: bookmark) else {
+            lastError = bookmark == nil
+                ? L("Der Musikordner ~/Musik/Organizer konnte nicht angelegt werden.")
+                : L("Organizer hat keinen Zugriff mehr auf den Musikordner. Wähle ihn bitte erneut aus.")
             return
         }
         let tracks = Self.tracks(in: url).shuffled()
         guard !tracks.isEmpty else {
-            url.stopAccessingSecurityScopedResource()
-            lastError = L("Im Musikordner liegen keine Audiodateien (MP3, M4A, WAV, AIFF, FLAC).")
+            if scoped { url.stopAccessingSecurityScopedResource() }
+            lastError = L("Im Musikordner liegen noch keine Audiodateien (MP3, M4A, WAV, AIFF, FLAC). Zieh sie einfach auf „Eigene Musik“.")
             return
         }
-        folderURL = url
+        folderURL = scoped ? url : nil
         playlist = tracks
         playing = .music
         playTrack(at: 0)

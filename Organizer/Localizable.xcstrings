@@ -282,6 +282,22 @@
         }
       }
     },
+    "%lld Titel": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld مقاطع"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tracks"
+          }
+        }
+      }
+    },
     "%lld Treffer": {
       "localizations": {
         "ar": {
@@ -617,6 +633,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 project"
+          }
+        }
+      }
+    },
+    "1 Titel": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مقطع واحد"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 track"
           }
         }
       }
@@ -985,6 +1017,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Other"
+          }
+        }
+      }
+    },
+    "Anderen Ordner wählen …": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختيار مجلد آخر …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Another Folder …"
           }
         }
       }
@@ -2157,6 +2205,22 @@
         }
       }
     },
+    "Der Musikordner ~/Musik/Organizer konnte nicht angelegt werden.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر إنشاء مجلد الموسيقى ‎~/Music/Organizer‎."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The music folder ~/Music/Organizer could not be created."
+          }
+        }
+      }
+    },
     "Der Ordner ist leer.": {
       "localizations": {
         "ar": {
@@ -2361,6 +2425,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "The note “%@” doesn’t exist in the vault"
+          }
+        }
+      }
+    },
+    "Die gewählten Dateien werden in den Musikordner kopiert.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُنسخ الملفات المختارة إلى مجلد الموسيقى."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected files are copied into the music folder."
           }
         }
       }
@@ -2617,6 +2697,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your Music"
+          }
+        }
+      }
+    },
+    "Eigener Ordner": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجلد مخصص"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom Folder"
           }
         }
       }
@@ -3997,6 +4093,22 @@
         }
       }
     },
+    "Im Musikordner liegen noch keine Audiodateien (MP3, M4A, WAV, AIFF, FLAC). Zieh sie einfach auf „Eigene Musik“.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد ملفات صوتية في مجلد الموسيقى بعد (MP3 وM4A وWAV وAIFF وFLAC). اسحبها ببساطة إلى «موسيقاك»."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no audio files in the music folder yet (MP3, M4A, WAV, AIFF, FLAC). Just drag them onto “Your Music”."
+          }
+        }
+      }
+    },
     "Im Vault gibt es noch keinen Ordner mit diesem Namen.": {
       "localizations": {
         "ar": {
@@ -4585,6 +4697,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "None"
+          }
+        }
+      }
+    },
+    "Keine Audiodateien dabei. Unterstützt werden MP3, M4A, WAV, AIFF und FLAC.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد ملفات صوتية. الصيغ المدعومة: MP3 وM4A وWAV وAIFF وFLAC."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No audio files included. Supported are MP3, M4A, WAV, AIFF and FLAC."
           }
         }
       }
@@ -5388,6 +5516,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Due Tomorrow"
+          }
+        }
+      }
+    },
+    "Musik hinzufügen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة موسيقى"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Music"
+          }
+        }
+      }
+    },
+    "Musik hinzufügen …": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة موسيقى …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Music …"
+          }
+        }
+      }
+    },
+    "Musik konnte nicht kopiert werden: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر نسخ الموسيقى: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music could not be copied: %@"
+          }
+        }
+      }
+    },
+    "Musik › Organizer": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الموسيقى › Organizer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music › Organizer"
           }
         }
       }
@@ -6940,6 +7132,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open Organizer"
+          }
+        }
+      }
+    },
+    "Organizer-Musikordner verwenden": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدام مجلد موسيقى Organizer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use Organizer Music Folder"
           }
         }
       }
@@ -9372,6 +9580,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Centrally in _Organizer/Tasks.md"
+          }
+        }
+      }
+    },
+    "Zieh Musikdateien (MP3, M4A, WAV, FLAC) auf dieses Feld oder leg sie im Finder in den Ordner – sie laufen zufällig gemischt. Freie Lofi-Musik zum Herunterladen (CC0) gibt es z. B. bei OpenGameArt und im Free Music Archive.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسحب ملفات الموسيقى (MP3 وM4A وWAV وFLAC) إلى هذا المربع أو ضعها في المجلد عبر Finder – تُشغَّل بترتيب عشوائي. تتوفر موسيقى لوفاي مجانية للتنزيل (CC0) مثلًا على OpenGameArt وFree Music Archive."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag music files (MP3, M4A, WAV, FLAC) onto this box or put them into the folder in Finder – they play shuffled. Free lofi music to download (CC0) is available e.g. on OpenGameArt and the Free Music Archive."
           }
         }
       }
