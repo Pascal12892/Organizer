@@ -327,6 +327,8 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Organizer;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Organizer zeigt deine Termine neben Notizen und Aufgaben und legt auf Wunsch neue Termine an.";
+				INFOPLIST_KEY_NSLocationUsageDescription = "Organizer berechnet die Gebetszeiten für deinen aktuellen Ort. Der Standort bleibt auf deinem Mac.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Organizer berechnet die Gebetszeiten für deinen aktuellen Ort. Der Standort bleibt auf deinem Mac.";
 				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "Organizer gleicht deine Aufgaben mit Apple Erinnerungen ab, damit du sie auch auf dem iPhone siehst und abhaken kannst.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Pascal Lupo · MIT-Lizenz";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -363,6 +365,8 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Organizer;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Organizer zeigt deine Termine neben Notizen und Aufgaben und legt auf Wunsch neue Termine an.";
+				INFOPLIST_KEY_NSLocationUsageDescription = "Organizer berechnet die Gebetszeiten für deinen aktuellen Ort. Der Standort bleibt auf deinem Mac.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Organizer berechnet die Gebetszeiten für deinen aktuellen Ort. Der Standort bleibt auf deinem Mac.";
 				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "Organizer gleicht deine Aufgaben mit Apple Erinnerungen ab, damit du sie auch auf dem iPhone siehst und abhaken kannst.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Pascal Lupo · MIT-Lizenz";
 				LD_RUNPATH_SEARCH_PATHS = (

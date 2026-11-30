@@ -172,6 +172,12 @@ private struct DayColumn: View {
                         .offset(x: frame.minX, y: frame.minY)
                 }
 
+                // Gebetszeiten als feine Linien hinter den Terminen.
+                ForEach(prayerMarkers, id: \.prayer) { marker in
+                    PrayerMarker(prayer: marker.prayer, time: marker.time)
+                        .offset(y: yPosition(for: marker.time) - 8)
+                }
+
                 if calendar.isDateInToday(day) {
                     TimelineView(.everyMinute) { context in
                         NowIndicator()
@@ -210,6 +216,11 @@ private struct DayColumn: View {
         .frame(height: hourHeight * 24)
     }
 
+    private var prayerMarkers: [(prayer: Prayer, time: Date)] {
+        guard model.settings.settings.prayer.showsInDayPlan, let prayers = model.prayerDay(for: day) else { return [] }
+        return Prayer.allCases.filter(\.isPrayer).compactMap { prayer in prayers.time(prayer).map { (prayer, $0) } }
+    }
+
     private func yPosition(for date: Date) -> CGFloat {
         let start = calendar.startOfDay(for: day)
         let seconds = min(max(date.timeIntervalSince(start), 0), 24 * 3600)
@@ -221,6 +232,39 @@ private struct DayColumn: View {
         let bottom = max(yPosition(for: event.end), top + hourHeight / 4)
         let columnWidth = (width - 4) / CGFloat(placement.columnCount)
         return CGRect(x: 2 + CGFloat(placement.column) * columnWidth, y: top + 1, width: columnWidth - 2, height: bottom - top - 2)
+    }
+}
+
+/// Gestrichelte Linie mit Namen und Uhrzeit eines Gebets.
+private struct PrayerMarker: View {
+    let prayer: Prayer
+    let time: Date
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Line()
+                .stroke(.teal.opacity(0.7), style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
+                .frame(height: 1)
+            Label("\(prayer.localizedTitle) \(time.formatted(date: .omitted, time: .shortened))", systemImage: prayer.systemImage)
+                .font(.caption2)
+                .foregroundStyle(.teal)
+                .labelStyle(.titleAndIcon)
+                .fixedSize()
+        }
+        .frame(height: 16)
+        .padding(.trailing, 4)
+        .allowsHitTesting(false)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(prayer.localizedTitle) \(time.formatted(date: .omitted, time: .shortened))")
+    }
+
+    nonisolated private struct Line: Shape {
+        func path(in rect: CGRect) -> Path {
+            var path = Path()
+            path.move(to: CGPoint(x: rect.minX, y: rect.midY))
+            path.addLine(to: CGPoint(x: rect.maxX, y: rect.midY))
+            return path
+        }
     }
 }
 

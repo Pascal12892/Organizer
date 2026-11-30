@@ -31,6 +31,7 @@ struct MenuBarView: View {
             Divider()
 
             MenuBarFocusSection()
+            MenuBarPrayerLine()
 
             section("Termine heute", systemImage: "calendar") {
                 let events = todaysEvents
@@ -153,4 +154,32 @@ private struct MenuBarTaskRow: View {
     MenuBarView()
         .environment(PreviewData.model())
         .preferredColorScheme(.dark)
+}
+
+/// Nächstes Gebet mit Uhrzeit und Countdown.
+private struct MenuBarPrayerLine: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        if model.settings.settings.prayer.isEnabled {
+            TimelineView(.everyMinute) { context in
+                if let next = model.nextPrayer(after: context.date) {
+                    HStack(spacing: 8) {
+                        Image(systemName: next.prayer.systemImage)
+                            .foregroundStyle(.tint)
+                        Text(next.prayer.localizedTitle)
+                            .fontWeight(.semibold)
+                        Text(next.time.formatted(date: .omitted, time: .shortened))
+                            .monospacedDigit()
+                        Spacer()
+                        Text(L("in \(WeeklyReview.durationText(max(Int((next.time.timeIntervalSince(context.date) / 60).rounded(.up)), 0)))"))
+                            .monospacedDigit()
+                            .foregroundStyle(.secondary)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+            }
+            Divider()
+        }
+    }
 }

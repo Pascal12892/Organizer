@@ -17,7 +17,12 @@ struct OrganizerApp: App {
                 }
                 .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
                     model.reminders.scheduleSync()
+                    model.notifications.scheduleUpdate()
+                    model.location.refreshIfNeeded()
                 }
+                .onChange(of: model.settings.settings.prayer) { model.notifications.scheduleUpdate() }
+                .onChange(of: model.settings.settings.prayer.usesCurrentLocation) { model.location.refreshIfNeeded(force: true) }
+                .onChange(of: model.settings.settings.prayer.isEnabled) { model.location.refreshIfNeeded(force: true) }
                 .onChange(of: model.calendar.revision) { model.publishWidgetSnapshot() }
                 .onOpenURL { model.handle($0) }
 

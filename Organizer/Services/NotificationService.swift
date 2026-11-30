@@ -55,7 +55,12 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
         center.removePendingNotificationRequests(withIdentifiers: pending)
 
         let settings = model.settings.settings
-        guard settings.notifiesDueItems, authorization == .authorized || authorization == .provisional else { return }
+        guard authorization == .authorized || authorization == .provisional else { return }
+        let prayerRequests = prayerNotifications(settings.prayer)
+        guard settings.notifiesDueItems else {
+            for (_, request) in prayerRequests { try? await center.add(request) }
+            return
+        }
 
         let calendar = Calendar.current
         let now = Date.now
@@ -91,9 +96,34 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
             }
         }
 
-        for (_, request) in requests.sorted(by: { $0.0 < $1.0 }).prefix(Self.maximum) {
+        // Gebete haben Vorrang vor dem Limit, damit keines fehlt.
+        for (_, request) in prayerRequests + requests.sorted(by: { $0.0 < $1.0 }).prefix(Self.maximum - prayerRequests.count) {
             try? await center.add(request)
         }
+    }
+
+    /// Mitteilungen zu den Gebetszeiten der nächsten drei Tage. Beim Öffnen von Organizer wird neu geplant.
+    private func prayerNotifications(_ settings: PrayerSettings) -> [(Date, UNNotificationRequest)] {
+        guard settings.notifies else { return [] }
+        let calendar = Calendar.current
+        let now = Date.now
+        var result: [(Date, UNNotificationRequest)] = []
+        for offset in 0..<3 {
+            guard let date = calendar.date(byAdding: .day, value: offset, to: now),
+                  let day = model.prayerDay(for: date) else { continue }
+            for prayer in Prayer.allCases where prayer.isPrayer {
+                guard let time = day.time(prayer), time > now else { continue }
+                let content = UNMutableNotificationContent()
+                content.title = L("Zeit für \(prayer.localizedTitle)")
+                content.body = time.formatted(date: .omitted, time: .shortened)
+                    + (settings.locationName.isEmpty ? "" : " · " + settings.locationName)
+                content.sound = .default
+                content.threadIdentifier = "prayer"
+                let id = Self.prefix + "prayer." + prayer.rawValue + "." + String(Int(time.timeIntervalSince1970))
+                result.append((time, request(id, content, time)))
+            }
+        }
+        return result
     }
 
     private func request(_ id: String, _ content: UNNotificationContent, _ date: Date) -> UNNotificationRequest {

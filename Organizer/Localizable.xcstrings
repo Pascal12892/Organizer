@@ -36,6 +36,22 @@
         }
       }
     },
+    "%@ in %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ بعد %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ in %@"
+          }
+        }
+      }
+    },
     "%@ konnte nicht in den Papierkorb gelegt werden: %@": {
       "localizations": {
         "ar": {
@@ -749,6 +765,22 @@
         }
       }
     },
+    "Aktueller Standort": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الموقع الحالي"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current location"
+          }
+        }
+      }
+    },
     "Alle": {
       "localizations": {
         "ar": {
@@ -1197,6 +1229,22 @@
         }
       }
     },
+    "Anzeige": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العرض"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Display"
+          }
+        }
+      }
+    },
     "Apple Erinnerungen": {
       "localizations": {
         "ar": {
@@ -1257,6 +1305,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Switch type (⇥)"
+          }
+        }
+      }
+    },
+    "Asr": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العصر"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asr"
           }
         }
       }
@@ -1677,6 +1741,22 @@
         }
       }
     },
+    "Automatisch über den Ortungsdienst": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تلقائيًا عبر خدمات الموقع"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatically via Location Services"
+          }
+        }
+      }
+    },
     "Bearbeiten": {
       "localizations": {
         "ar": {
@@ -1769,6 +1849,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Example"
+          }
+        }
+      }
+    },
+    "Berechnung": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحساب"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculation"
           }
         }
       }
@@ -1945,6 +2041,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Brown Noise"
+          }
+        }
+      }
+    },
+    "Breitengrad": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خط العرض"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latitude"
+          }
+        }
+      }
+    },
+    "Breitengrad (−90 bis 90) und Längengrad (−180 bis 180) bitte als Zahlen eingeben, z. B. 50.9375 und 6.9603.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُرجى إدخال خط العرض (−90 إلى 90) وخط الطول (−180 إلى 180) كأرقام، مثلًا 50.9375 و6.9603."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please enter latitude (−90 to 90) and longitude (−180 to 180) as numbers, e.g. 50.9375 and 6.9603."
           }
         }
       }
@@ -2237,6 +2365,22 @@
         }
       }
     },
+    "Der Standort ließ sich nicht bestimmen (%@). Es gilt der zuletzt bekannte Ort.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر تحديد الموقع (%@). يُستخدم آخر موقع معروف."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The location could not be determined (%@). The last known location is used."
+          }
+        }
+      }
+    },
     "Der Termin existiert nicht mehr.": {
       "localizations": {
         "ar": {
@@ -2281,6 +2425,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Detail"
+          }
+        }
+      }
+    },
+    "Dhuhr": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الظهر"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dhuhr"
           }
         }
       }
@@ -2425,6 +2585,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "The note “%@” doesn’t exist in the vault"
+          }
+        }
+      }
+    },
+    "Die Ortungsdienste des Mac sind ausgeschaltet. Es gilt der zuletzt bekannte Ort.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خدمات الموقع متوقفة على هذا الـMac. يُستخدم آخر موقع معروف."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location Services are turned off on this Mac. The last known location is used."
           }
         }
       }
@@ -2589,6 +2765,22 @@
         }
       }
     },
+    "Diyanet (Türkei)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ديانت (تركيا)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diyanet (Turkey)"
+          }
+        }
+      }
+    },
     "Doppelklick zeigt den Tag. Aufgabe hierher ziehen setzt die Fälligkeit, in die Zeitleiste ziehen legt einen Zeitblock an.": {
       "localizations": {
         "ar": {
@@ -2717,6 +2909,22 @@
         }
       }
     },
+    "Eigener Ort": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موقع مخصص"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom Location"
+          }
+        }
+      }
+    },
     "Eigenschaften": {
       "localizations": {
         "ar": {
@@ -2729,6 +2937,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Properties"
+          }
+        }
+      }
+    },
+    "Ein Siebtel der Nacht": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سُبع الليل"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One seventh of the night"
           }
         }
       }
@@ -3053,6 +3277,22 @@
         }
       }
     },
+    "Ersatzweise Stadt wählen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختيار مدينة كبديل"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a city as fallback"
+          }
+        }
+      }
+    },
     "Erstellt": {
       "localizations": {
         "ar": {
@@ -3065,6 +3305,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Created"
+          }
+        }
+      }
+    },
+    "Fajr": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفجر"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fajr"
           }
         }
       }
@@ -3549,6 +3805,22 @@
         }
       }
     },
+    "Für die Gebetszeiten fehlt noch ein Ort.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُحدَّد موقع لأوقات الصلاة بعد."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A location is still missing for the prayer times."
+          }
+        }
+      }
+    },
     "Für diese Woche gibt es schon einen Rückblick.": {
       "localizations": {
         "ar": {
@@ -3609,6 +3881,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "All-day"
+          }
+        }
+      }
+    },
+    "Gebet": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصلاة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prayer"
+          }
+        }
+      }
+    },
+    "Gebetszeiten": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أوقات الصلاة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prayer Times"
+          }
+        }
+      }
+    },
+    "Gebetszeiten anzeigen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار أوقات الصلاة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show prayer times"
+          }
+        }
+      }
+    },
+    "Gebetszeiten · %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أوقات الصلاة · %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prayer Times · %@"
           }
         }
       }
@@ -3853,6 +4189,22 @@
         }
       }
     },
+    "Hanafi": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحنفي"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanafi"
+          }
+        }
+      }
+    },
     "Heute": {
       "localizations": {
         "ar": {
@@ -3897,6 +4249,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Planned for today"
+          }
+        }
+      }
+    },
+    "Heute in %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليوم في %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today in %@"
           }
         }
       }
@@ -4009,6 +4377,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Highest"
+          }
+        }
+      }
+    },
+    "ISNA (Nordamerika)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إسنا (أمريكا الشمالية)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ISNA (North America)"
           }
         }
       }
@@ -4237,6 +4621,22 @@
         }
       }
     },
+    "In der Zeitleiste von Kalender und „Tag planen“": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في الخط الزمني للتقويم و«تخطيط اليوم»"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the timeline of Calendar and “Plan Day”"
+          }
+        }
+      }
+    },
     "In diesem Ordner fehlt „.obsidian“. Ist es wirklich ein Obsidian-Vault?": {
       "localizations": {
         "ar": {
@@ -4333,6 +4733,22 @@
         }
       }
     },
+    "Isha": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العشاء"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isha"
+          }
+        }
+      }
+    },
     "Jede Zeile „- [ ] …“ in einer Notiz ist eine Aufgabe.": {
       "localizations": {
         "ar": {
@@ -4413,6 +4829,22 @@
         }
       }
     },
+    "Jetzt bestimmen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحديد الآن"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locate Now"
+          }
+        }
+      }
+    },
     "Jetzt neu starten": {
       "localizations": {
         "ar": {
@@ -4489,6 +4921,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connect Calendar"
+          }
+        }
+      }
+    },
+    "Karachi": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كراتشي"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karachi"
           }
         }
       }
@@ -4925,6 +5373,22 @@
         }
       }
     },
+    "Korrekturen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعديلات"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjustments"
+          }
+        }
+      }
+    },
     "Kurz: 15 / 3 / 10": {
       "localizations": {
         "ar": {
@@ -5133,6 +5597,22 @@
         }
       }
     },
+    "Längengrad": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خط الطول"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Longitude"
+          }
+        }
+      }
+    },
     "Löschen": {
       "localizations": {
         "ar": {
@@ -5193,6 +5673,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Link Mac Folder …"
+          }
+        }
+      }
+    },
+    "Maghrib": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المغرب"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maghrib"
           }
         }
       }
@@ -5376,6 +5872,38 @@
         }
       }
     },
+    "Methode": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الطريقة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Method"
+          }
+        }
+      }
+    },
+    "Minuten plus oder minus, falls der Kalender deiner Moschee leicht abweicht.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دقائق زيادة أو نقصانًا إذا اختلف تقويم مسجدك قليلًا."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutes plus or minus, in case your mosque's calendar differs slightly."
+          }
+        }
+      }
+    },
     "Mit Apple Erinnerungen abgleichen": {
       "localizations": {
         "ar": {
@@ -5404,6 +5932,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connect to Claude"
+          }
+        }
+      }
+    },
+    "Mitte der Nacht": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "منتصف الليل"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Middle of the night"
+          }
+        }
+      }
+    },
+    "Mitteilung zu jeder Gebetszeit": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إشعار عند كل وقت صلاة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notification at each prayer time"
           }
         }
       }
@@ -5600,6 +6160,22 @@
         }
       }
     },
+    "Muslim World League": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رابطة العالم الإسلامي"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muslim World League"
+          }
+        }
+      }
+    },
     "Möchtest du nur diesen Termin oder alle zukünftigen Termine der Serie löschen?": {
       "localizations": {
         "ar": {
@@ -5628,6 +6204,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Filter by area"
+          }
+        }
+      }
+    },
+    "Nach Dämmerungswinkel": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسب زاوية الشفق"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By twilight angle"
           }
         }
       }
@@ -6128,6 +6720,22 @@
         }
       }
     },
+    "Nimm die Methode deiner Moschee. In Deutschland verbreitet: Diyanet oder Muslim World League. Im Sommer wird es hier nachts nicht dunkel genug für Fajr und Isha – dann gilt die gewählte Regel.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدم طريقة مسجدك. الشائع في ألمانيا: ديانت أو رابطة العالم الإسلامي. في الصيف لا يحل الظلام هنا بما يكفي للفجر والعشاء، فتُطبَّق القاعدة المختارة."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use your mosque's method. Common in Germany: Diyanet or Muslim World League. In summer it doesn't get dark enough at night here for Fajr and Isha – then the chosen rule applies."
+          }
+        }
+      }
+    },
     "Noch %@": {
       "localizations": {
         "ar": {
@@ -6140,6 +6748,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ left"
+          }
+        }
+      }
+    },
+    "Noch kein Standort bekannt. Erlaube den Ortungsdienst oder wähle ersatzweise eine Stadt.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد موقع معروف بعد. اسمح بخدمات الموقع أو اختر مدينة كبديل."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No location known yet. Allow Location Services or choose a city as a fallback."
           }
         }
       }
@@ -6992,6 +7616,22 @@
         }
       }
     },
+    "Organizer berechnet die Zeiten selbst aus Ort und Datum, ohne Internet. Den Ort bestimmt auf Wunsch der Ortungsdienst des Mac – er bleibt auf diesem Mac.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحسب Organizer الأوقات بنفسه من الموقع والتاريخ، دون إنترنت. تحدد خدمات الموقع في الـMac الموقعَ عند الطلب – ويبقى على هذا الـMac."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Organizer calculates the times itself from location and date, without internet. If you like, the Mac's Location Services determine the location – it stays on this Mac."
+          }
+        }
+      }
+    },
     "Organizer braucht einmal deine Erlaubnis, diesen Ordner zu lesen.": {
       "localizations": {
         "ar": {
@@ -7004,6 +7644,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Organizer needs your permission once to read this folder."
+          }
+        }
+      }
+    },
+    "Organizer darf den Standort nicht verwenden. Es gilt der zuletzt bekannte Ort.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يُسمح لـOrganizer باستخدام موقعك. يُستخدم آخر موقع معروف."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Organizer is not allowed to use your location. The last known location is used."
           }
         }
       }
@@ -7148,6 +7804,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Use Organizer Music Folder"
+          }
+        }
+      }
+    },
+    "Ort": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الموقع"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location"
+          }
+        }
+      }
+    },
+    "Ort bestimmen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحديد الموقع"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Determine location"
+          }
+        }
+      }
+    },
+    "Ort für die Gebetszeiten wählen …": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختيار موقع لأوقات الصلاة …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a location for prayer times …"
+          }
+        }
+      }
+    },
+    "Ort in den Einstellungen wählen …": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختيار الموقع في الإعدادات …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Location in Settings …"
           }
         }
       }
@@ -7792,6 +8512,38 @@
         }
       }
     },
+    "Sommer (hohe Breiten)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصيف (خطوط العرض العليا)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summer (high latitudes)"
+          }
+        }
+      }
+    },
+    "Sonnenaufgang": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشروق"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunrise"
+          }
+        }
+      }
+    },
     "Speichern nicht möglich": {
       "localizations": {
         "ar": {
@@ -7840,6 +8592,54 @@
         }
       }
     },
+    "Stadt": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المدينة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "City"
+          }
+        }
+      }
+    },
+    "Stadt oder Koordinaten": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مدينة أو إحداثيات"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "City or coordinates"
+          }
+        }
+      }
+    },
+    "Standard (Shafi'i, Maliki, Hanbali)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجمهور (الشافعي، المالكي، الحنبلي)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard (Shafi'i, Maliki, Hanbali)"
+          }
+        }
+      }
+    },
     "Standard wiederherstellen": {
       "localizations": {
         "ar": {
@@ -7852,6 +8652,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restore Defaults"
+          }
+        }
+      }
+    },
+    "Standort wird bestimmt …": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ تحديد الموقع …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Determining location …"
           }
         }
       }
@@ -8124,6 +8940,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keyboard shortcut"
+          }
+        }
+      }
+    },
+    "Teheran": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طهران"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tehran"
           }
         }
       }
@@ -8508,6 +9340,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Extend by 5 minutes"
+          }
+        }
+      }
+    },
+    "Umm al-Qura (Mekka)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أم القرى (مكة)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umm al-Qura (Makkah)"
           }
         }
       }
@@ -9360,6 +10208,22 @@
         }
       }
     },
+    "Wähle eine Stadt oder trag Breiten- und Längengrad ein (z. B. aus Apple Karten).": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر مدينة أو أدخل خط العرض وخط الطول (مثلًا من خرائط Apple)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a city or enter latitude and longitude (e.g. from Apple Maps)."
+          }
+        }
+      }
+    },
     "Wähle einen Ordner mit Musik. Organizer liest die Audiodateien darin nur zum Abspielen.": {
       "localizations": {
         "ar": {
@@ -9452,6 +10316,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weekly"
+          }
+        }
+      }
+    },
+    "Zeit für %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حان وقت %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time for %@"
           }
         }
       }
@@ -9728,6 +10608,22 @@
         }
       }
     },
+    "Zuletzt bekannt": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر موقع معروف"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last known"
+          }
+        }
+      }
+    },
     "Zuletzt geändert: %@": {
       "localizations": {
         "ar": {
@@ -9808,6 +10704,54 @@
         }
       }
     },
+    "bei %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قرب %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "near %@"
+          }
+        }
+      }
+    },
+    "bestimmt %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم تحديده %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "determined %@"
+          }
+        }
+      }
+    },
+    "deinem Ort": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موقعك"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your location"
+          }
+        }
+      }
+    },
     "ganztägig": {
       "localizations": {
         "ar": {
@@ -9836,6 +10780,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "run in Terminal"
+          }
+        }
+      }
+    },
+    "in %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بعد %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in %@"
+          }
+        }
+      }
+    },
+    "jetzt": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الآن"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "now"
+          }
+        }
+      }
+    },
+    "keine": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا شيء"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "none"
+          }
+        }
+      }
+    },
+    "noch keiner": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد بعد"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "none yet"
           }
         }
       }
@@ -9900,6 +10908,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "e.g. Literature review"
+          }
+        }
+      }
+    },
+    "z. B. Moschee in Köln-Ehrenfeld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مثلًا مسجد في كولونيا-إيرنفيلد"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. mosque in Cologne-Ehrenfeld"
+          }
+        }
+      }
+    },
+    "· %@ in %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· %@ بعد %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· %@ in %@"
+          }
+        }
+      }
+    },
+    "Ägyptische Behörde": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الهيئة المصرية العامة للمساحة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egyptian General Authority"
           }
         }
       }
