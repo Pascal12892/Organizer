@@ -175,3 +175,36 @@ struct WeeklyReviewTests {
         #expect(!text.contains("## Liegen geblieben"))
     }
 }
+
+@Suite("Pomodoro")
+struct PomodoroTests {
+    @Test func cyclesThroughPhases() {
+        let plan = PomodoroPlan.standard
+        #expect(plan.phase(after: .focus, completedFocusRounds: 1) == .shortBreak)
+        #expect(plan.phase(after: .focus, completedFocusRounds: 3) == .shortBreak)
+        #expect(plan.phase(after: .focus, completedFocusRounds: 4) == .longBreak)
+        #expect(plan.phase(after: .focus, completedFocusRounds: 8) == .longBreak)
+        #expect(plan.phase(after: .shortBreak, completedFocusRounds: 1) == .focus)
+        #expect(plan.phase(after: .longBreak, completedFocusRounds: 4) == .focus)
+        #expect(plan.cycleMinutes == 4 * 25 + 3 * 5 + 15)
+    }
+
+    @Test func clampsBrokenValues() {
+        let plan = PomodoroPlan(focusMinutes: 0, shortBreakMinutes: 500, longBreakMinutes: -3, roundsUntilLongBreak: 0,
+                                autoStartBreaks: true, autoStartFocus: false)
+        #expect(plan.minutes(for: .focus) == 1)
+        #expect(plan.minutes(for: .shortBreak) == 60)
+        #expect(plan.minutes(for: .longBreak) == 1)
+        // Mindestens eine Runde: jede Fokus-Runde endet dann mit der langen Pause.
+        #expect(plan.phase(after: .focus, completedFocusRounds: 1) == .longBreak)
+        #expect(plan.startsAutomatically(.shortBreak))
+        #expect(!plan.startsAutomatically(.focus))
+    }
+
+    @Test func decodesOldSettings() throws {
+        let plan = try JSONDecoder().decode(PomodoroPlan.self, from: Data(#"{"focusMinutes": 50}"#.utf8))
+        #expect(plan.focusMinutes == 50)
+        #expect(plan.shortBreakMinutes == 5)
+        #expect(plan.roundsUntilLongBreak == 4)
+    }
+}

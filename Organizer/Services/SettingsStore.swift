@@ -42,10 +42,21 @@ struct AppSettings: Codable, Equatable {
     var workdayEndMinutes = 17 * 60
     /// Länge eines Zeitblocks, wenn eine Aufgabe in die Zeitleiste gezogen wird.
     var timeBlockMinutes = 60
-    /// Standardlänge einer Fokus-Sitzung.
-    var focusMinutes = 25
+    /// Pomodoro: Längen von Fokus und Pausen, Runden bis zur langen Pause.
+    var pomodoro = PomodoroPlan.standard
+    /// Hintergrundklang während des Fokus.
+    var focusSound: FocusSound = .none
+    var soundVolume = 0.5
+    /// Klang auch in den Pausen weiterspielen.
+    var soundDuringBreaks = false
+    /// Ordner mit eigener Musik (Security-Scoped Bookmark) und sein Name zur Anzeige.
+    var musicFolderBookmark: Data?
+    var musicFolderName: String?
 
     init() {}
+
+    /// Schlüssel älterer Versionen, die es so nicht mehr gibt.
+    private enum LegacyKeys: String, CodingKey { case focusMinutes }
 
     /// Fehlende Schlüssel (aus älteren Versionen) bekommen Standardwerte.
     init(from decoder: Decoder) throws {
@@ -70,7 +81,17 @@ struct AppSettings: Codable, Equatable {
         workdayStartMinutes = try container.decodeIfPresent(Int.self, forKey: .workdayStartMinutes) ?? 9 * 60
         workdayEndMinutes = try container.decodeIfPresent(Int.self, forKey: .workdayEndMinutes) ?? 17 * 60
         timeBlockMinutes = try container.decodeIfPresent(Int.self, forKey: .timeBlockMinutes) ?? 60
-        focusMinutes = try container.decodeIfPresent(Int.self, forKey: .focusMinutes) ?? 25
+        pomodoro = try container.decodeIfPresent(PomodoroPlan.self, forKey: .pomodoro) ?? .standard
+        // Aus Version 1.2: nur die Fokuslänge.
+        if !container.contains(.pomodoro),
+           let focusMinutes = try decoder.container(keyedBy: LegacyKeys.self).decodeIfPresent(Int.self, forKey: .focusMinutes) {
+            pomodoro.focusMinutes = focusMinutes
+        }
+        focusSound = (try? container.decodeIfPresent(FocusSound.self, forKey: .focusSound)) ?? FocusSound.none
+        soundVolume = try container.decodeIfPresent(Double.self, forKey: .soundVolume) ?? 0.5
+        soundDuringBreaks = try container.decodeIfPresent(Bool.self, forKey: .soundDuringBreaks) ?? false
+        musicFolderBookmark = try container.decodeIfPresent(Data.self, forKey: .musicFolderBookmark)
+        musicFolderName = try container.decodeIfPresent(String.self, forKey: .musicFolderName)
     }
 }
 

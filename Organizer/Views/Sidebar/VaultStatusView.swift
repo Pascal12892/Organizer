@@ -9,13 +9,13 @@ struct VaultStatusView: View {
 
     var body: some View {
         let issues = model.vault.issues
-        let settingsError = model.settings.lastError ?? model.writeError ?? model.tasks.lastError ?? model.folderLinks.lastError ?? model.roadmap.lastError ?? model.focus.lastError
+        let settingsError = model.settings.lastError ?? model.writeError ?? model.tasks.lastError ?? model.folderLinks.lastError ?? model.roadmap.lastError ?? model.focus.lastError ?? model.focus.sound.lastError
 
         let isHuge = model.vault.snapshot.entryCount > VaultScanner.largeFolderThreshold
 
         if model.vault.isSlowScan || !issues.isEmpty || settingsError != nil || isHuge {
             HStack(spacing: 8) {
-                if let writeError = model.writeError ?? model.tasks.lastError ?? model.folderLinks.lastError ?? model.roadmap.lastError ?? model.focus.lastError {
+                if let writeError = model.writeError ?? model.tasks.lastError ?? model.folderLinks.lastError ?? model.roadmap.lastError ?? model.focus.lastError ?? model.focus.sound.lastError {
                     Label(writeError, systemImage: "exclamationmark.triangle.fill")
                         .symbolRenderingMode(.multicolor)
                         .lineLimit(3)
@@ -26,6 +26,7 @@ struct VaultStatusView: View {
                         model.folderLinks.lastError = nil
                         model.roadmap.lastError = nil
                         model.focus.lastError = nil
+                        model.focus.sound.lastError = nil
                     } label: {
                         Image(systemName: "xmark.circle.fill")
                     }

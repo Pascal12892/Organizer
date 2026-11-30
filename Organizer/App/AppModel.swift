@@ -43,7 +43,7 @@ final class AppModel {
         self.vault = vault
         self.calendar = calendar
         self.tasks = TaskService(vault: vault, settings: settings)
-        self.focus = FocusService(vault: vault)
+        self.focus = FocusService(vault: vault, settings: settings)
         self.folderLinks = FolderLinkService(vault: vault, settings: settings)
         self.roadmap = RoadmapService(vault: vault)
         self.reminders = RemindersSyncService(vault: vault, settings: settings)
@@ -338,6 +338,7 @@ final class AppModel {
         case "roadmap": sidebarSelection = .roadmap
         case "plan": sidebarSelection = .plan
         case "review": sidebarSelection = .review
+        case "focus": sidebarSelection = .focus
         case "notes": sidebarSelection = .notes
         default: sidebarSelection = .dashboard
         }

@@ -43,7 +43,8 @@ struct OrganizerApp: App {
             // Während einer Fokus-Sitzung steht die Restzeit neben dem Symbol.
             if model.focus.isRunning {
                 HStack(spacing: 4) {
-                    Image(systemName: "timer")
+                    Image(systemName: model.focus.isPaused ? "pause.circle"
+                          : model.focus.session?.phase.isBreak == true ? "cup.and.saucer" : "timer")
                     Text(FocusService.clock(model.focus.remaining))
                         .monospacedDigit()
                 }

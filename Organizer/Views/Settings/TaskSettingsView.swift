@@ -136,13 +136,8 @@ private struct PlanningSection: View {
                 }
                 .labelsHidden()
             }
-            Picker("Fokus-Sitzung", selection: Binding(
-                get: { model.settings.settings.focusMinutes },
-                set: { minutes in model.settings.update { $0.focusMinutes = minutes } }
-            )) {
-                ForEach(FocusService.choices, id: \.self) { minutes in
-                    Text(L("\(minutes) Minuten")).tag(minutes)
-                }
+            LabeledContent("Pomodoro und Klänge") {
+                Button("In der Fokus-Ansicht einstellen") { model.sidebarSelection = .focus }
             }
         } header: {
             Text("Tag planen und Fokus")

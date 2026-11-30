@@ -52,6 +52,7 @@ struct RootView: View {
         case .roadmap: RoadmapView()
         case .plan: DayPlanView()
         case .review: WeeklyReviewView()
+        case .focus: FocusView()
         case .notes, .folder, nil:
             ContentUnavailableView("Nichts ausgewählt", systemImage: "sidebar.left")
         }
