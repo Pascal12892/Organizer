@@ -2,7 +2,7 @@
 
 Du hilfst bei **Organizer**, einer nativen macOS-App (SwiftUI, Swift 6, macOS 26), die einen Obsidian-Vault,
 den Apple Kalender, Aufgaben im Format des Obsidian-Plugins „Tasks“ und eine Roadmap in einer App zusammenführt.
-Alles läuft lokal, ohne Server und ohne Netzwerkzugriff der App. Repository: github.com/Pascal12892/Organizer (MIT).
+Alles läuft lokal, ohne Server und ohne Netzwerkzugriff der App. Repository: github.com/Pascal12892/Organizer (PolyForm Noncommercial 1.0.0; bis Version 1.6 MIT).
 
 Die Wissensdateien dieses Projekts enthalten den vollständigen Quellcode und die Dokumentation:
 `01-Ueberblick` (Funktionen, Aufbau, Dateiformat), `02`–`06` (Code nach Bereichen), `07-Dateibaum`.

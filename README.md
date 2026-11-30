@@ -113,7 +113,15 @@ Mehr dazu in [Docs/ENTWICKLUNG.md](Docs/ENTWICKLUNG.md).
 
 ## Lizenz
 
-[MIT](LICENSE) © 2026 Pascal Lupo. Verwendete Open-Source-Komponenten: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+[PolyForm Noncommercial 1.0.0](LICENSE) © 2026 Pascal Lupo.
+
+- **Erlaubt:** Organizer privat, im Studium, in der Forschung und in gemeinnützigen Organisationen nutzen, den Code
+  lesen, ändern und nicht-kommerziell weitergeben (mit dieser Lizenz und dem Hinweis „Required Notice“).
+- **Nicht erlaubt:** Organizer oder darauf aufbauende Software verkaufen oder kommerziell einsetzen.
+  Für eine kommerzielle Lizenz bitte über GitHub melden.
+- Bis einschließlich Version 1.6 stand Organizer unter der MIT-Lizenz; für diese älteren Versionen gilt sie weiter.
+
+Verwendete Open-Source-Komponenten: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Organizer ist ein unabhängiges Projekt und steht in keiner Verbindung zu Obsidian, Apple oder Anthropic.
 
@@ -131,4 +139,4 @@ No server, no cloud, no account – and no network access at all.
 - Choose your vault with *File › Open Vault …* (⇧⌘O). Switch the language to English in *Settings › General › Language*.
 - Optional: sync tasks with Apple Reminders, connect Claude Code or Claude Desktop via MCP.
 
-Licensed under the [MIT License](LICENSE).
+Licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE): free for personal, educational, research and nonprofit use; no commercial use or resale. Versions up to and including 1.6 were released under the MIT License.
