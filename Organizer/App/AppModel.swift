@@ -14,6 +14,7 @@ final class AppModel {
     let focus: FocusService
     let location: LocationService
     let prayerLog: PrayerLogStore
+    let flashcards: FlashcardService
     let folderLinks: FolderLinkService
     let roadmap: RoadmapService
     let reminders: RemindersSyncService
@@ -48,6 +49,7 @@ final class AppModel {
         self.focus = FocusService(vault: vault, settings: settings)
         self.location = LocationService(settings: settings)
         self.prayerLog = PrayerLogStore(fileURL: settings.isPersistent ? PrayerLogStore.defaultFileURL : nil)
+        self.flashcards = FlashcardService(vault: vault, settings: settings)
         self.folderLinks = FolderLinkService(vault: vault, settings: settings)
         self.roadmap = RoadmapService(vault: vault)
         self.reminders = RemindersSyncService(vault: vault, settings: settings)
@@ -365,6 +367,7 @@ final class AppModel {
         case "plan": sidebarSelection = .plan
         case "review": sidebarSelection = .review
         case "focus": sidebarSelection = .focus
+        case "learn": sidebarSelection = .learn
         case "notes": sidebarSelection = .notes
         default: sidebarSelection = .dashboard
         }
