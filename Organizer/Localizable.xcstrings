@@ -282,6 +282,54 @@
         }
       }
     },
+    "%lld Karten gelernt, %lld davon nochmal.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمت مراجعة %lld بطاقة، منها %lld مرة أخرى."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld cards studied, %lld of them again."
+          }
+        }
+      }
+    },
+    "%lld Karten importiert nach „%@“.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم استيراد %lld بطاقة إلى «%@»."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld cards imported into “%@”."
+          }
+        }
+      }
+    },
+    "%lld Karten · %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld بطاقة · %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld cards · %@"
+          }
+        }
+      }
+    },
     "%lld Minuten": {
       "localizations": {
         "ar": {
@@ -394,6 +442,38 @@
         }
       }
     },
+    "%lld fällig": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld مستحقة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld due"
+          }
+        }
+      }
+    },
+    "%lld hinzugefügt": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمت إضافة %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld added"
+          }
+        }
+      }
+    },
     "%lld min": {
       "localizations": {
         "ar": {
@@ -406,6 +486,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld min"
+          }
+        }
+      }
+    },
+    "%lld neu": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld جديدة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld new"
           }
         }
       }
@@ -973,6 +1069,22 @@
         }
       }
     },
+    "Alle lernen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مراجعة الكل"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Study All"
+          }
+        }
+      }
+    },
     "Alle zeigen": {
       "localizations": {
         "ar": {
@@ -1293,6 +1405,38 @@
         }
       }
     },
+    "Anki-Export importieren": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استيراد تصدير Anki"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import Anki Export"
+          }
+        }
+      }
+    },
+    "Anki-Export „Notizen als Klartext“ (.txt) importieren": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استيراد تصدير Anki «الملاحظات كنص عادي» (‎.txt‎)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import an Anki “Notes in Plain Text” (.txt) export"
+          }
+        }
+      }
+    },
     "Anlegen": {
       "localizations": {
         "ar": {
@@ -1321,6 +1465,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "View"
+          }
+        }
+      }
+    },
+    "Antwort": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإجابة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answer"
+          }
+        }
+      }
+    },
+    "Antwort zeigen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار الإجابة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Answer"
           }
         }
       }
@@ -1773,6 +1949,22 @@
         }
       }
     },
+    "Aus Anki importieren …": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استيراد من Anki …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import from Anki …"
+          }
+        }
+      }
+    },
     "Ausgeklappt": {
       "localizations": {
         "ar": {
@@ -2057,6 +2249,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Affects only the interface. Files in the vault (e.g. “bereich:”, “Tasks.md”) stay unchanged so they remain readable in every language."
+          }
+        }
+      }
+    },
+    "Bewertung konnte nicht rückgängig gemacht werden: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر التراجع عن التقييم: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The rating could not be undone: %@"
+          }
+        }
+      }
+    },
+    "Bis zu %lld neue Karten pro Tag": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حتى %lld بطاقة جديدة يوميًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up to %lld new cards per day"
           }
         }
       }
@@ -2601,6 +2825,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Organizer’s “Areas” and “Tasks” settings are passed as options. Please run the command again after changing them."
+          }
+        }
+      }
+    },
+    "Die Karte „%@“ wurde in der Notiz geändert. Sie wird übersprungen.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم تغيير البطاقة «%@» في الملاحظة. سيتم تخطيها."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The card “%@” was changed in the note. It is skipped."
           }
         }
       }
@@ -3405,6 +3645,22 @@
         }
       }
     },
+    "Erste Karte anlegen …": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنشاء أول بطاقة …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create First Card …"
+          }
+        }
+      }
+    },
     "Erstellt": {
       "localizations": {
         "ar": {
@@ -3449,6 +3705,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Color"
+          }
+        }
+      }
+    },
+    "Fertig": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
           }
         }
       }
@@ -3757,6 +4029,22 @@
         }
       }
     },
+    "Frage": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السؤال"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Question"
+          }
+        }
+      }
+    },
     "Frei: %@": {
       "localizations": {
         "ar": {
@@ -3961,6 +4249,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing is due on this day. Create new tasks with ⌃⌥ Space."
+          }
+        }
+      }
+    },
+    "Für heute ist alles gelernt.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمت مراجعة كل شيء لهذا اليوم."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything is studied for today."
           }
         }
       }
@@ -4173,6 +4477,22 @@
         }
       }
     },
+    "Geschafft!": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أحسنت!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done!"
+          }
+        }
+      }
+    },
     "Gestern": {
       "localizations": {
         "ar": {
@@ -4249,6 +4569,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Green"
+          }
+        }
+      }
+    },
+    "Gut": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جيد"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good"
           }
         }
       }
@@ -4413,6 +4749,22 @@
         }
       }
     },
+    "Heute ist in diesem Stapel nichts mehr zu lernen.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا شيء متبقٍ للمراجعة في هذه المجموعة اليوم."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing left to study in this deck today."
+          }
+        }
+      }
+    },
     "Heute ist nichts fällig": {
       "localizations": {
         "ar": {
@@ -4489,6 +4841,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Today: %@ of focus in %lld rounds"
+          }
+        }
+      }
+    },
+    "Heute: %lld fällig, %lld neu": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليوم: %lld مستحقة، %lld جديدة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today: %lld due, %lld new"
           }
         }
       }
@@ -4685,6 +5053,70 @@
         }
       }
     },
+    "Import": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استيراد"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import"
+          }
+        }
+      }
+    },
+    "Import fehlgeschlagen: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فشل الاستيراد: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import failed: %@"
+          }
+        }
+      }
+    },
+    "Importieren": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استيراد"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import"
+          }
+        }
+      }
+    },
+    "In Anki: Datei › Exportieren › „Notizen als Klartext (.txt)“. Jede Notiz wird eine Karte (Vorderseite::Rückseite).": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في Anki: ملف › تصدير › «الملاحظات كنص عادي (‎.txt‎)». تصبح كل ملاحظة بطاقة (الوجه::الظهر)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Anki: File › Export › “Notes in Plain Text (.txt)”. Each note becomes a card (front::back)."
+          }
+        }
+      }
+    },
     "In Arbeit": {
       "localizations": {
         "ar": {
@@ -4765,6 +5197,22 @@
         }
       }
     },
+    "In beide Richtungen lernen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المراجعة في الاتجاهين"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Study in both directions"
+          }
+        }
+      }
+    },
     "In den letzten 7 Tagen nichts erledigt": {
       "localizations": {
         "ar": {
@@ -4777,6 +5225,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing done in the last 7 days"
+          }
+        }
+      }
+    },
+    "In der Datei wurden keine Karten gefunden. Exportiere in Anki „Notizen als Klartext“ mit mindestens zwei Feldern.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يتم العثور على بطاقات في الملف. صدّر في Anki «الملاحظات كنص عادي» بحقلين على الأقل."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No cards were found in the file. In Anki, export “Notes in Plain Text” with at least two fields."
           }
         }
       }
@@ -5113,6 +5577,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Karachi"
+          }
+        }
+      }
+    },
+    "Karte bewerten": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تقييم البطاقة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rate Card"
+          }
+        }
+      }
+    },
+    "Karte hinzufügen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة بطاقة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Card"
+          }
+        }
+      }
+    },
+    "Karte konnte nicht gespeichert werden: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر حفظ البطاقة: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The card could not be saved: %@"
+          }
+        }
+      }
+    },
+    "Karten stehen als „Frage::Antwort“ (beide Richtungen: „:::“) oder mehrzeilig mit einer Zeile „?“ in Notizen mit #flashcards. Der Lernstand wird als Kommentar hinter die Karte geschrieben – kompatibel mit dem Obsidian-Plugin „Spaced Repetition“.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُكتب البطاقات بصيغة «سؤال::إجابة» (للاتجاهين: «:::») أو على عدة أسطر مع سطر «?» في ملاحظات تحمل الوسم ‎#flashcards‎. يُحفظ التقدم كتعليق بعد البطاقة – متوافق مع إضافة Obsidian «Spaced Repetition»."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cards are written as “Question::Answer” (both directions: “:::”) or multi-line with a “?” line, in notes tagged #flashcards. The progress is saved as a comment after the card – compatible with the Obsidian plugin “Spaced Repetition”."
+          }
+        }
+      }
+    },
+    "Karten stehen in Notizen mit dem Tag #flashcards – eine Karte pro Zeile als „Frage::Antwort“. Das ist das Format des Obsidian-Plugins „Spaced Repetition“, du kannst also auch in Obsidian lernen.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توجد البطاقات في ملاحظات تحمل الوسم ‎#flashcards‎ – بطاقة في كل سطر بصيغة «سؤال::إجابة». هذه صيغة إضافة Obsidian «Spaced Repetition»، لذا يمكنك المراجعة في Obsidian أيضًا."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cards live in notes tagged #flashcards – one card per line as “Question::Answer”. This is the format of the Obsidian plugin “Spaced Repetition”, so you can study in Obsidian too."
           }
         }
       }
@@ -5673,6 +6217,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Creates a note that references this event in its frontmatter"
+          }
+        }
+      }
+    },
+    "Leicht": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سهل"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Easy"
+          }
+        }
+      }
+    },
+    "Lernen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التعلم"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Study"
+          }
+        }
+      }
+    },
+    "Lernstand konnte nicht gespeichert werden: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر حفظ التقدم: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The progress could not be saved: %@"
           }
         }
       }
@@ -6432,6 +7024,22 @@
         }
       }
     },
+    "Name des Stapels": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسم المجموعة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deck name"
+          }
+        }
+      }
+    },
     "Neue Aufgabe": {
       "localizations": {
         "ar": {
@@ -6492,6 +7100,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save new tasks"
+          }
+        }
+      }
+    },
+    "Neue Karte": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بطاقة جديدة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Card"
+          }
+        }
+      }
+    },
+    "Neue Karteikarte": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بطاقة تعليمية جديدة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Flashcard"
+          }
+        }
+      }
+    },
+    "Neue Karteikarte anlegen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنشاء بطاقة تعليمية جديدة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a new flashcard"
+          }
+        }
+      }
+    },
+    "Neue Karten pro Tag": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البطاقات الجديدة يوميًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New cards per day"
           }
         }
       }
@@ -6700,6 +7372,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "New Folder …"
+          }
+        }
+      }
+    },
+    "Neuer Stapel": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجموعة جديدة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Deck"
+          }
+        }
+      }
+    },
+    "Neuer Stapel …": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجموعة جديدة …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Deck …"
           }
         }
       }
@@ -6928,6 +7632,22 @@
         }
       }
     },
+    "Noch %lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متبقٍ %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld left"
+          }
+        }
+      }
+    },
     "Noch kein Standort bekannt. Erlaube den Ortungsdienst oder wähle ersatzweise eine Stadt.": {
       "localizations": {
         "ar": {
@@ -6956,6 +7676,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "No tasks yet"
+          }
+        }
+      }
+    },
+    "Noch keine Karteikarten": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد بطاقات بعد"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Flashcards Yet"
           }
         }
       }
@@ -7040,6 +7776,22 @@
         }
       }
     },
+    "Nochmal": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مرة أخرى"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Again"
+          }
+        }
+      }
+    },
     "Notiz": {
       "localizations": {
         "ar": {
@@ -7116,6 +7868,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "The note could not be moved: %@"
+          }
+        }
+      }
+    },
+    "Notiz mit dieser Karte öffnen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح الملاحظة التي تحتوي هذه البطاقة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the note with this card"
           }
         }
       }
@@ -8688,6 +9456,22 @@
         }
       }
     },
+    "Schwer": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صعب"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hard"
+          }
+        }
+      }
+    },
     "Sommer (hohe Breiten)": {
       "localizations": {
         "ar": {
@@ -8844,6 +9628,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Determining location …"
+          }
+        }
+      }
+    },
+    "Stapel": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المجموعة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deck"
+          }
+        }
+      }
+    },
+    "Stapel konnte nicht angelegt werden: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر إنشاء المجموعة: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The deck could not be created: %@"
           }
         }
       }
@@ -9100,6 +9916,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tags: %@"
+          }
+        }
+      }
+    },
+    "Taste %lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المفتاح %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Key %lld"
           }
         }
       }
@@ -10816,6 +11648,22 @@
         }
       }
     },
+    "Zur Übersicht": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العودة إلى النظرة العامة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to Overview"
+          }
+        }
+      }
+    },
     "Zurück": {
       "localizations": {
         "ar": {
@@ -10940,6 +11788,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "all-day"
+          }
+        }
+      }
+    },
+    "gleich nochmal": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قريبًا مرة أخرى"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "again soon"
           }
         }
       }
@@ -11136,6 +12000,22 @@
         }
       }
     },
+    "z. B. Statistik": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مثلًا الإحصاء"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. Statistics"
+          }
+        }
+      }
+    },
     "· %@ in %@": {
       "localizations": {
         "ar": {
@@ -11148,6 +12028,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "· %@ in %@"
+          }
+        }
+      }
+    },
+    "· %lld gelernt": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· تمت مراجعة %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· %lld studied"
           }
         }
       }

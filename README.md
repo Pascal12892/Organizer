@@ -53,6 +53,10 @@ App von Apple anfühlt.
   Asr nach Standard oder Hanafi, Sommerregel und eigene Korrekturen. Klein im Dashboard, in der Menüleiste, als Linien
   in Kalender und „Tag planen“ und auf Wunsch als Mitteilung. Verrichtete Gebete abhaken (Dashboard, Menüleiste oder
   „Gebetet“ in der Mitteilung) – gespeichert nur auf deinem Mac, nicht im Vault.
+- **Lernen mit Karteikarten** – Wiederholung in wachsenden Abständen (Nochmal / Schwer / Gut / Leicht, Tasten 1–4).
+  Karten stehen in Notizen mit `#flashcards` als `Frage::Antwort` (beide Richtungen `:::`, mehrzeilig mit `?`) – im Format
+  des Obsidian-Plugins „Spaced Repetition“, der Lernstand als Kommentar direkt hinter der Karte. Neue Karten per Dialog,
+  Import aus Anki („Notizen als Klartext“), Tageslimit für neue Karten.
 - **Mac-Ordner pro Thema** – Projektordner vom Schreibtisch mit einem Thema verknüpfen.
 - **Schnellerfassung** – mit ⌃⌥ Leertaste aus jeder App: „Hausarbeit bis Freitag #uni !!“ wird eine Aufgabe mit Datum,
   Bereich und Priorität.
@@ -79,7 +83,7 @@ Die aktuelle Version gibt es unter [**Releases**](../../releases) als `Organizer
 3. **Kalender, Erinnerungen, Mitteilungen** – erlauben, wenn macOS fragt (alles optional).
 4. **Sprache** – Einstellungen (⌘,) › Allgemein › Sprache.
 
-Wichtige Tastenkürzel: ⌘1–⌘8 Bereiche · ⌘N neu · ⌘F suchen · ⌘E bearbeiten · ⌃⌥ Leertaste Schnellerfassung · ⌘Z rückgängig.
+Wichtige Tastenkürzel: ⌘1–⌘9 Bereiche · ⌘N neu · ⌘F suchen · ⌘E bearbeiten · ⌃⌥ Leertaste Schnellerfassung · ⌘Z rückgängig.
 
 ## Datenschutz
 

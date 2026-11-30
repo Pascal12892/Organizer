@@ -9,13 +9,13 @@ struct VaultStatusView: View {
 
     var body: some View {
         let issues = model.vault.issues
-        let settingsError = model.settings.lastError ?? model.writeError ?? model.tasks.lastError ?? model.folderLinks.lastError ?? model.roadmap.lastError ?? model.focus.lastError ?? model.focus.sound.lastError ?? model.prayerLog.lastError
+        let settingsError = model.settings.lastError ?? model.writeError ?? model.tasks.lastError ?? model.folderLinks.lastError ?? model.roadmap.lastError ?? model.focus.lastError ?? model.focus.sound.lastError ?? model.prayerLog.lastError ?? model.flashcards.lastError
 
         let isHuge = model.vault.snapshot.entryCount > VaultScanner.largeFolderThreshold
 
         if model.vault.isSlowScan || !issues.isEmpty || settingsError != nil || isHuge {
             HStack(spacing: 8) {
-                if let writeError = model.writeError ?? model.tasks.lastError ?? model.folderLinks.lastError ?? model.roadmap.lastError ?? model.focus.lastError ?? model.focus.sound.lastError ?? model.prayerLog.lastError {
+                if let writeError = model.writeError ?? model.tasks.lastError ?? model.folderLinks.lastError ?? model.roadmap.lastError ?? model.focus.lastError ?? model.focus.sound.lastError ?? model.prayerLog.lastError ?? model.flashcards.lastError {
                     Label(writeError, systemImage: "exclamationmark.triangle.fill")
                         .symbolRenderingMode(.multicolor)
                         .lineLimit(3)
@@ -27,6 +27,7 @@ struct VaultStatusView: View {
                         model.roadmap.lastError = nil
                         model.focus.lastError = nil
                         model.focus.sound.lastError = nil
+                        model.flashcards.lastError = nil
                     } label: {
                         Image(systemName: "xmark.circle.fill")
                     }

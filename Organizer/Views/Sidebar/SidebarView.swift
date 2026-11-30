@@ -43,6 +43,9 @@ struct SidebarView: View {
             let due = counts.dueToday + counts.overdue
             guard due > 0 else { return nil }
             return Text("\(due)").foregroundStyle(counts.overdue > 0 ? .red : .secondary)
+        case .learn:
+            let count = model.flashcards.studyCount
+            return count > 0 ? Text("\(count)") : nil
         default:
             return nil
         }

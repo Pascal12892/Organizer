@@ -54,6 +54,9 @@ struct AppSettings: Codable, Equatable {
     var musicFolderName: String?
     /// Islamische Gebetszeiten: Ort, Methode und Anzeige.
     var prayer = PrayerSettings.standard
+    /// Karteikarten: neue Karten pro Tag und wie viele heute schon dazukamen.
+    var flashcardNewPerDay = 20
+    var flashcardsIntroduced: DayCount?
 
     init() {}
 
@@ -95,6 +98,8 @@ struct AppSettings: Codable, Equatable {
         musicFolderBookmark = try container.decodeIfPresent(Data.self, forKey: .musicFolderBookmark)
         musicFolderName = try container.decodeIfPresent(String.self, forKey: .musicFolderName)
         prayer = (try? container.decodeIfPresent(PrayerSettings.self, forKey: .prayer)) ?? .standard
+        flashcardNewPerDay = try container.decodeIfPresent(Int.self, forKey: .flashcardNewPerDay) ?? 20
+        flashcardsIntroduced = try? container.decodeIfPresent(DayCount.self, forKey: .flashcardsIntroduced)
     }
 }
 
