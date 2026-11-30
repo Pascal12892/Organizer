@@ -43,8 +43,10 @@ App von Apple anfühlt.
   ziehen blockt Zeit, oben steht, wie viel von der Arbeitszeit noch frei ist. Umschaltbar auf morgen.
 - **Wochenrückblick** – Erledigtes nach Bereichen, Liegengebliebenes, nächste Woche, Projekte ohne nächsten Schritt und
   Fokuszeit pro Tag. Mit eigenen Gedanken als Notiz in `_Organizer/Rückblicke/2026-W49.md` speichern.
-- **Fokus-Timer** – an jeder Aufgabe starten (Kontextmenü oder ⏱), Restzeit unten im Fenster und in der Menüleiste.
-  Die Zeit landet in `_Organizer/Fokus/<Monat>.md`, die Aufgabe selbst bleibt unverändert.
+- **Fokus mit Pomodoro** – eigene Längen für Fokus, kurze und lange Pause, Runden bis zur langen Pause, Vorlagen
+  (25/5/15, 50/10/30 …). Hintergrundklang: Regen, Meeresrauschen, weißes, rosa oder braunes Rauschen (von Organizer
+  erzeugt, ohne Internet) oder eigene Musik aus einem Ordner, z. B. freie CC0-Lofi-Musik. Start an jeder Aufgabe,
+  Restzeit unten im Fenster und in der Menüleiste. Fokuszeit landet in `_Organizer/Fokus/<Monat>.md`.
 - **Mac-Ordner pro Thema** – Projektordner vom Schreibtisch mit einem Thema verknüpfen.
 - **Schnellerfassung** – mit ⌃⌥ Leertaste aus jeder App: „Hausarbeit bis Freitag #uni !!“ wird eine Aufgabe mit Datum,
   Bereich und Priorität.
@@ -71,7 +73,7 @@ Die aktuelle Version gibt es unter [**Releases**](../../releases) als `Organizer
 3. **Kalender, Erinnerungen, Mitteilungen** – erlauben, wenn macOS fragt (alles optional).
 4. **Sprache** – Einstellungen (⌘,) › Allgemein › Sprache.
 
-Wichtige Tastenkürzel: ⌘1–⌘7 Bereiche · ⌘N neu · ⌘F suchen · ⌘E bearbeiten · ⌃⌥ Leertaste Schnellerfassung · ⌘Z rückgängig.
+Wichtige Tastenkürzel: ⌘1–⌘8 Bereiche · ⌘N neu · ⌘F suchen · ⌘E bearbeiten · ⌃⌥ Leertaste Schnellerfassung · ⌘Z rückgängig.
 
 ## Datenschutz
 

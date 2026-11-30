@@ -314,6 +314,22 @@
         }
       }
     },
+    "%lld min": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld د"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
+          }
+        }
+      }
+    },
     "%lld offen": {
       "localizations": {
         "ar": {
@@ -374,6 +390,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld of %2$lld milestones done"
+          }
+        }
+      }
+    },
+    "%lld von %lld Runden": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld من %lld جولات"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld rounds"
           }
         }
       }
@@ -877,6 +909,22 @@
         }
       }
     },
+    "Als Nächstes: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التالي: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up next: %@"
+          }
+        }
+      }
+    },
     "Als erledigt markieren": {
       "localizations": {
         "ar": {
@@ -973,6 +1021,38 @@
         }
       }
     },
+    "Anderer Ordner …": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجلد آخر …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other Folder …"
+          }
+        }
+      }
+    },
+    "Angehalten": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوقف مؤقتًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused"
+          }
+        }
+      }
+    },
     "Angezeigte Kalender wählen": {
       "localizations": {
         "ar": {
@@ -985,6 +1065,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose visible calendars"
+          }
+        }
+      }
+    },
+    "Anhalten": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيقاف مؤقت"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        }
+      }
+    },
+    "Anhören": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استماع"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen"
+          }
+        }
+      }
+    },
+    "Anhören beenden": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيقاف الاستماع"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop Listening"
           }
         }
       }
@@ -1085,6 +1213,22 @@
         }
       }
     },
+    "Auch in den Pausen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أثناء الاستراحات أيضًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also during breaks"
+          }
+        }
+      }
+    },
     "Auf dem Mac": {
       "localizations": {
         "ar": {
@@ -1145,6 +1289,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Complete the task and save the focus time"
+          }
+        }
+      }
+    },
+    "Aufgabe abhaken, Fokuszeit speichern und beenden": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنجاز المهمة وحفظ وقت التركيز والإيقاف"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complete the task, save the focus time and stop"
           }
         }
       }
@@ -1725,6 +1885,22 @@
         }
       }
     },
+    "Braunes Rauschen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضوضاء بنية"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brown Noise"
+          }
+        }
+      }
+    },
     "Claude": {
       "localizations": {
         "ar": {
@@ -1961,6 +2137,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "The calendar “%@” is read-only."
+          }
+        }
+      }
+    },
+    "Der Musikordner konnte nicht gespeichert werden: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر حفظ مجلد الموسيقى: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The music folder could not be saved: %@"
           }
         }
       }
@@ -2365,6 +2557,22 @@
         }
       }
     },
+    "Doppelklick öffnet die Fokus-Ansicht": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انقر نقرًا مزدوجًا لفتح عرض التركيز"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Double-click opens the Focus view"
+          }
+        }
+      }
+    },
     "Du hast „%@“ gewählt, verknüpft ist aber „%@“. Wähle genau diesen Ordner oder verknüpfe den neuen zusätzlich.": {
       "localizations": {
         "ar": {
@@ -2381,6 +2589,38 @@
         }
       }
     },
+    "Eigene MP3-, M4A-, WAV- oder FLAC-Dateien aus einem Ordner, zufällig gemischt. Freie Lofi-Musik zum Herunterladen (CC0) gibt es z. B. bei OpenGameArt und im Free Music Archive.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملفات MP3 أو M4A أو WAV أو FLAC الخاصة بك من مجلد، بترتيب عشوائي. تتوفر موسيقى لوفاي مجانية للتنزيل (CC0) مثلًا على OpenGameArt وFree Music Archive."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your own MP3, M4A, WAV or FLAC files from a folder, shuffled. Free lofi music to download (CC0) is available e.g. on OpenGameArt and the Free Music Archive."
+          }
+        }
+      }
+    },
+    "Eigene Musik": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موسيقاك"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Music"
+          }
+        }
+      }
+    },
     "Eigenschaften": {
       "localizations": {
         "ar": {
@@ -2393,6 +2633,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Properties"
+          }
+        }
+      }
+    },
+    "Ein Zyklus dauert %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تستغرق الدورة %@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One cycle takes %@."
           }
         }
       }
@@ -2797,6 +3053,22 @@
         }
       }
     },
+    "Fokus ohne Aufgabe": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تركيز بدون مهمة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus without a task"
+          }
+        }
+      }
+    },
     "Fokus starten": {
       "localizations": {
         "ar": {
@@ -2829,6 +3101,22 @@
         }
       }
     },
+    "Fokus starten (%lld min)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدء التركيز (%lld د)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start Focus (%lld min)"
+          }
+        }
+      }
+    },
     "Fokus, noch %@": {
       "localizations": {
         "ar": {
@@ -2841,6 +3129,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Focus, %@ left"
+          }
+        }
+      }
+    },
+    "Fokus-Ansicht öffnen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح عرض التركيز"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Focus view"
+          }
+        }
+      }
+    },
+    "Fokus-Runde jetzt beenden und zur Pause": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنهاء جولة التركيز الآن والانتقال إلى الاستراحة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End this focus round now and take a break"
           }
         }
       }
@@ -3517,6 +3837,38 @@
         }
       }
     },
+    "Heute noch keine Fokuszeit.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد وقت تركيز اليوم بعد."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No focus time yet today."
+          }
+        }
+      }
+    },
+    "Heute: %@ Fokus in %lld Runden": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليوم: %@ تركيز في %lld جولات"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today: %@ of focus in %lld rounds"
+          }
+        }
+      }
+    },
     "Hinzufügen": {
       "localizations": {
         "ar": {
@@ -3629,6 +3981,22 @@
         }
       }
     },
+    "Im Musikordner liegen keine Audiodateien (MP3, M4A, WAV, AIFF, FLAC).": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يحتوي مجلد الموسيقى على ملفات صوتية (MP3 وM4A وWAV وAIFF وFLAC)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The music folder contains no audio files (MP3, M4A, WAV, AIFF, FLAC)."
+          }
+        }
+      }
+    },
     "Im Vault gibt es noch keinen Ordner mit diesem Namen.": {
       "localizations": {
         "ar": {
@@ -3737,6 +4105,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing done in the last 7 days"
+          }
+        }
+      }
+    },
+    "In der Fokus-Ansicht einstellen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإعداد في عرض التركيز"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set Up in Focus View"
           }
         }
       }
@@ -4029,6 +4413,22 @@
         }
       }
     },
+    "Kein Musikordner gewählt": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يتم اختيار مجلد موسيقى"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No music folder chosen"
+          }
+        }
+      }
+    },
     "Kein Vault ausgewählt": {
       "localizations": {
         "ar": {
@@ -4301,6 +4701,70 @@
         }
       }
     },
+    "Keines der Musikstücke ließ sich abspielen.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر تشغيل أي من المقاطع."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None of the tracks could be played."
+          }
+        }
+      }
+    },
+    "Klang": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصوت"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound"
+          }
+        }
+      }
+    },
+    "Klang konnte nicht gestartet werden: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر تشغيل الصوت: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The sound could not be started: %@"
+          }
+        }
+      }
+    },
+    "Klassisch: 25 / 5 / 15": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كلاسيكي: 25 / 5 / 15"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classic: 25 / 5 / 15"
+          }
+        }
+      }
+    },
     "Kompatibel mit dem Obsidian-Plugin „Tasks“. Beim Abhaken ergänzt Organizer „✅ Datum“. Wiederholungen (🔁) werden angezeigt, aber nicht automatisch neu angelegt.": {
       "localizations": {
         "ar": {
@@ -4329,6 +4793,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copy"
+          }
+        }
+      }
+    },
+    "Kurz: 15 / 3 / 10": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قصير: 15 / 3 / 10"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short: 15 / 3 / 10"
+          }
+        }
+      }
+    },
+    "Kurze Pause": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استراحة قصيرة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short Break"
+          }
+        }
+      }
+    },
+    "Lang: 50 / 10 / 30": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طويل: 50 / 10 / 30"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Long: 50 / 10 / 30"
+          }
+        }
+      }
+    },
+    "Lange Pause": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استراحة طويلة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Long Break"
+          }
+        }
+      }
+    },
+    "Lautstärke": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مستوى الصوت"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volume"
           }
         }
       }
@@ -4553,6 +5097,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Timeline scale"
+          }
+        }
+      }
+    },
+    "Meeresrauschen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أمواج البحر"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocean Waves"
           }
         }
       }
@@ -4828,6 +5388,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Due Tomorrow"
+          }
+        }
+      }
+    },
+    "Musikordner auswählen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختيار مجلد الموسيقى"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Music Folder"
           }
         }
       }
@@ -5792,6 +6368,38 @@
         }
       }
     },
+    "Nächste Runde automatisch starten": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدء الجولة التالية تلقائيًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start next round automatically"
+          }
+        }
+      }
+    },
+    "Nächste Runde starten": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدء الجولة التالية"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start Next Round"
+          }
+        }
+      }
+    },
     "Nächste Woche": {
       "localizations": {
         "ar": {
@@ -5804,6 +6412,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Next Week"
+          }
+        }
+      }
+    },
+    "Nächstes Stück": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المقطع التالي"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next Track"
           }
         }
       }
@@ -5884,6 +6508,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open tasks with a date appear in lists “Organizer – Area” – via iCloud also on your iPhone. Completing or changing the title or date in Reminders updates the Markdown line; new reminders in these lists go into _Organizer/Tasks.md. If both change at once, Markdown wins. Turning this off leaves everything as it is."
+          }
+        }
+      }
+    },
+    "Ohne Aufgabe": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدون مهمة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Task"
           }
         }
       }
@@ -6096,6 +6736,22 @@
         }
       }
     },
+    "Ordner wählen …": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختيار مجلد …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Folder …"
+          }
+        }
+      }
+    },
     "Ordnerstruktur aus Obsidian übernehmen": {
       "localizations": {
         "ar": {
@@ -6156,6 +6812,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Organizer needs your permission once to read this folder."
+          }
+        }
+      }
+    },
+    "Organizer hat keinen Zugriff mehr auf den Musikordner. Wähle ihn bitte erneut aus.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يعد لدى Organizer إذن الوصول إلى مجلد الموسيقى. يُرجى اختياره مجددًا."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Organizer no longer has access to the music folder. Please choose it again."
           }
         }
       }
@@ -6272,6 +6944,102 @@
         }
       }
     },
+    "Pause auslassen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تخطي الاستراحة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip Break"
+          }
+        }
+      }
+    },
+    "Pause beenden": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنهاء الاستراحة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End Break"
+          }
+        }
+      }
+    },
+    "Pause beenden und weiterarbeiten": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنهاء الاستراحة ومتابعة العمل"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End the break and keep working"
+          }
+        }
+      }
+    },
+    "Pause starten": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدء الاستراحة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start Break"
+          }
+        }
+      }
+    },
+    "Pause vorbei": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهت الاستراحة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Break is over"
+          }
+        }
+      }
+    },
+    "Pausen automatisch starten": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدء الاستراحات تلقائيًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start breaks automatically"
+          }
+        }
+      }
+    },
     "Pausiert": {
       "localizations": {
         "ar": {
@@ -6332,6 +7100,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pink"
+          }
+        }
+      }
+    },
+    "Pomodoro": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بومودورو"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomodoro"
+          }
+        }
+      }
+    },
+    "Pomodoro (%lld Minuten)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بومودورو (%lld دقيقة)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomodoro (%lld minutes)"
+          }
+        }
+      }
+    },
+    "Pomodoro starten (%lld Minuten)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدء بومودورو (%lld دقيقة)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start Pomodoro (%lld minutes)"
+          }
+        }
+      }
+    },
+    "Pomodoro und Klänge": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بومودورو والأصوات"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomodoro and Sounds"
           }
         }
       }
@@ -6544,6 +7376,22 @@
         }
       }
     },
+    "Regen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مطر"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rain"
+          }
+        }
+      }
+    },
     "Roadmap": {
       "localizations": {
         "ar": {
@@ -6560,6 +7408,22 @@
         }
       }
     },
+    "Rosa Rauschen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضوضاء وردية"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pink Noise"
+          }
+        }
+      }
+    },
     "Rot": {
       "localizations": {
         "ar": {
@@ -6572,6 +7436,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Red"
+          }
+        }
+      }
+    },
+    "Runde %lld von %lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجولة %lld من %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Round %lld of %lld"
+          }
+        }
+      }
+    },
+    "Runden bis zur langen Pause": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجولات حتى الاستراحة الطويلة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rounds until long break"
           }
         }
       }
@@ -6752,6 +7648,22 @@
         }
       }
     },
+    "Starten": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدء"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        }
+      }
+    },
     "Status": {
       "localizations": {
         "ar": {
@@ -6780,6 +7692,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Change Status"
+          }
+        }
+      }
+    },
+    "Stille": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صمت"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silence"
           }
         }
       }
@@ -7360,6 +8288,22 @@
         }
       }
     },
+    "Um 5 Minuten verlängern": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمديد 5 دقائق"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extend by 5 minutes"
+          }
+        }
+      }
+    },
     "Vault (oberste Ebene)": {
       "localizations": {
         "ar": {
@@ -7712,6 +8656,22 @@
         }
       }
     },
+    "Vorlagen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قوالب"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Presets"
+          }
+        }
+      }
+    },
     "Vorschau": {
       "localizations": {
         "ar": {
@@ -7868,6 +8828,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Forward (⌘→)"
+          }
+        }
+      }
+    },
+    "Weiter mit: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المتابعة مع: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue with: %@"
+          }
+        }
+      }
+    },
+    "Weißes Rauschen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضوضاء بيضاء"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White Noise"
           }
         }
       }
@@ -8096,6 +9088,22 @@
         }
       }
     },
+    "Woran arbeitest du?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "على ماذا تعمل؟"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What are you working on?"
+          }
+        }
+      }
+    },
     "Wähle den Ordner deines Obsidian-Vaults, um deine Notizen hier zu sehen.": {
       "localizations": {
         "ar": {
@@ -8144,6 +9152,22 @@
         }
       }
     },
+    "Wähle einen Ordner mit Musik. Organizer liest die Audiodateien darin nur zum Abspielen.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر مجلدًا يحتوي على موسيقى. يقرأ Organizer الملفات الصوتية فيه للتشغيل فقط."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a folder with music. Organizer only reads the audio files in it to play them."
+          }
+        }
+      }
+    },
     "Wähle einen oder mehrere Ordner, die zu „%@“ gehören.": {
       "localizations": {
         "ar": {
@@ -8176,6 +9200,22 @@
         }
       }
     },
+    "Wähle zuerst einen Ordner mit Musik aus.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر مجلد موسيقى أولًا."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a music folder first."
+          }
+        }
+      }
+    },
     "Wähle zuerst einen Vault aus – die Befehle enthalten seinen Pfad.": {
       "localizations": {
         "ar": {
@@ -8204,6 +9244,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weekly"
+          }
+        }
+      }
+    },
+    "Zeit für eine kurze Pause (%lld min).": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حان وقت استراحة قصيرة (%lld د)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time for a short break (%lld min)."
+          }
+        }
+      }
+    },
+    "Zeit für eine lange Pause (%lld min).": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حان وقت استراحة طويلة (%lld د)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time for a long break (%lld min)."
           }
         }
       }
@@ -8480,6 +9552,38 @@
         }
       }
     },
+    "Zyklus beenden und die bisherige Fokuszeit speichern": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنهاء الدورة وحفظ وقت التركيز حتى الآن"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End the cycle and save the focus time so far"
+          }
+        }
+      }
+    },
+    "angehalten": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوقف مؤقتًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paused"
+          }
+        }
+      }
+    },
     "ganztägig": {
       "localizations": {
         "ar": {
@@ -8572,6 +9676,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "e.g. Literature review"
+          }
+        }
+      }
+    },
+    "Änderungen gelten ab der nächsten Phase.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسري التغييرات من المرحلة التالية."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes apply from the next phase."
           }
         }
       }
@@ -8684,6 +9804,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quick Look"
+          }
+        }
+      }
+    },
+    "Überspringen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تخطي"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
           }
         }
       }

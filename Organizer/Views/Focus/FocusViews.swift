@@ -1,50 +1,102 @@
 import OrganizerCore
 import SwiftUI
 
-/// Leiste unten im Fenster, solange eine Fokus-Sitzung läuft.
+/// Leiste unten im Fenster, solange ein Pomodoro-Zyklus läuft (außer in der Fokus-Ansicht selbst).
 struct FocusBar: View {
     @Environment(AppModel.self) private var model
     @Environment(\.undoManager) private var undoManager
 
     var body: some View {
         let focus = model.focus
-        if let session = focus.session {
+        if focus.isActive, model.sidebarSelection != .focus {
             HStack(spacing: 12) {
-                ProgressView(value: focus.progress)
-                    .progressViewStyle(.circular)
-                    .controlSize(.small)
+                Image(systemName: focus.session?.phase.isBreak == true || focus.waiting?.isBreak == true ? "cup.and.saucer" : "timer")
+                    .foregroundStyle(.tint)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("Fokus")
+                    Text(phaseLine(focus))
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    Text(session.title)
+                    Text(focus.cycleTask?.title ?? L("Fokus ohne Aufgabe"))
                         .lineLimit(1)
                 }
                 Spacer(minLength: 8)
-                Text(FocusService.clock(focus.remaining))
-                    .font(.title3.monospacedDigit().weight(.semibold))
-                    .contentTransition(.numericText(countsDown: true))
-                    .accessibilityLabel(L("Noch \(FocusService.clock(focus.remaining))"))
-                Button("+5 min") { focus.extend(byMinutes: 5) }
-                    .help("Fokuszeit um 5 Minuten verlängern")
-                Button("Erledigt", systemImage: "checkmark") { completeTask(session) }
-                    .help("Aufgabe abhaken und Fokuszeit speichern")
-                Button("Beenden", systemImage: "stop.fill") { focus.stop() }
-                    .help("Jetzt beenden und die bisherige Zeit speichern")
+                FocusControls(compact: true)
             }
-            .labelStyle(.titleAndIcon)
             .padding(.horizontal, 16)
             .padding(.vertical, 8)
             .background(.bar)
             .overlay(alignment: .top) { Divider() }
+            .contentShape(Rectangle())
+            .onTapGesture(count: 2) { model.sidebarSelection = .focus }
+            .help("Doppelklick öffnet die Fokus-Ansicht")
         }
     }
 
-    private func completeTask(_ session: FocusService.Session) {
-        let task = model.tasks.tasks.first { $0.relativePath == session.relativePath && $0.rawLine == session.rawLine }
-            ?? model.tasks.tasks.first { $0.id == session.taskID }
-        model.focus.stop()
+    private func phaseLine(_ focus: FocusService) -> String {
+        if let session = focus.session {
+            let round = L("Runde \(min(focus.completedRounds + (session.phase == .focus ? 1 : 0), focus.plan.roundsUntilLongBreak)) von \(focus.plan.roundsUntilLongBreak)")
+            return FocusService.phaseTitle(session.phase) + " · " + round + (focus.isPaused ? " · " + L("angehalten") : "")
+        }
+        if let next = focus.waiting { return L("Als Nächstes: \(FocusService.phaseTitle(next))") }
+        return ""
+    }
+}
+
+/// Restzeit und Knöpfe: Starten der wartenden Phase, Anhalten, Überspringen, +5 min, Erledigt, Beenden.
+struct FocusControls: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.undoManager) private var undoManager
+    var compact = false
+
+    var body: some View {
+        let focus = model.focus
+        HStack(spacing: 8) {
+            if let session = focus.session {
+                if compact {
+                    Text(FocusService.clock(focus.remaining))
+                        .font(.title3.monospacedDigit().weight(.semibold))
+                        .contentTransition(.numericText(countsDown: true))
+                        .accessibilityLabel(L("Noch \(FocusService.clock(focus.remaining))"))
+                }
+                if focus.isPaused {
+                    Button("Weiter", systemImage: "play.fill") { focus.resume() }
+                } else {
+                    Button("Anhalten", systemImage: "pause.fill") { focus.pause() }
+                }
+                Button("+5 min") { focus.extend(byMinutes: 5) }
+                    .help("Um 5 Minuten verlängern")
+                Button(session.phase.isBreak ? L("Pause beenden") : L("Überspringen"), systemImage: "forward.end.fill") {
+                    focus.skip()
+                }
+                .help(session.phase.isBreak ? L("Pause beenden und weiterarbeiten") : L("Fokus-Runde jetzt beenden und zur Pause"))
+                if session.phase == .focus, focus.cycleTask != nil {
+                    Button("Erledigt", systemImage: "checkmark") { completeTask() }
+                        .help("Aufgabe abhaken, Fokuszeit speichern und beenden")
+                }
+            } else if let next = focus.waiting {
+                Button(next.isBreak ? L("Pause starten") : L("Nächste Runde starten"),
+                       systemImage: next.isBreak ? "cup.and.saucer.fill" : "play.fill") {
+                    focus.startWaiting()
+                }
+                .buttonStyle(.borderedProminent)
+                if next.isBreak {
+                    Button("Pause auslassen") { focus.skip() }
+                }
+            }
+            Button("Beenden", systemImage: "stop.fill") { focus.stop() }
+                .help("Zyklus beenden und die bisherige Fokuszeit speichern")
+        }
+        .labelStyle(.titleAndIcon)
+    }
+
+    private func completeTask() {
+        let focus = model.focus
+        let task = focus.cycleTask.flatMap { ref in
+            model.tasks.tasks.first { $0.relativePath == ref.relativePath && $0.rawLine == ref.rawLine }
+                ?? model.tasks.tasks.first { $0.id == ref.id }
+        }
+        focus.stop()
         if let task, task.isOpen {
             model.tasks.setDone(task, true, undoManager: undoManager)
         }
@@ -61,8 +113,8 @@ struct FocusMenu: View {
             Button("Fokus beenden") { model.focus.stop() }
         } else if task.isOpen {
             Menu("Fokus starten") {
-                let standard = model.settings.settings.focusMinutes
-                Button(L("\(standard) Minuten")) { model.focus.start(task, minutes: standard) }
+                let standard = model.focus.plan.minutes(for: .focus)
+                Button(L("Pomodoro (\(standard) Minuten)")) { model.focus.start(task) }
                 Divider()
                 ForEach(FocusService.choices.filter { $0 != standard }, id: \.self) { minutes in
                     Button(L("\(minutes) Minuten")) { model.focus.start(task, minutes: minutes) }
@@ -81,45 +133,64 @@ struct FocusButton: View {
         let focus = model.focus
         if focus.isFocusing(on: task) {
             Button {
-                focus.stop()
+                model.sidebarSelection = .focus
             } label: {
-                Label(FocusService.clock(focus.remaining), systemImage: "stop.circle.fill")
+                Label(focus.session.map { _ in FocusService.clock(focus.remaining) } ?? L("Fokus"),
+                      systemImage: focus.isPaused ? "pause.circle.fill" : "timer.circle.fill")
                     .monospacedDigit()
             }
             .buttonStyle(.borderless)
             .foregroundStyle(.tint)
-            .help("Fokus beenden und Zeit speichern")
+            .help("Fokus-Ansicht öffnen")
         } else if task.isOpen {
             Button {
-                focus.start(task, minutes: model.settings.settings.focusMinutes)
+                focus.start(task)
             } label: {
                 Label("Fokus", systemImage: "timer")
                     .labelStyle(.iconOnly)
             }
             .buttonStyle(.borderless)
-            .help(L("Fokus starten (\(model.settings.settings.focusMinutes) Minuten)"))
+            .help(L("Pomodoro starten (\(focus.plan.minutes(for: .focus)) Minuten)"))
         }
     }
 }
 
-/// Fokus in der Menüleiste: Restzeit und Beenden.
+/// Fokus in der Menüleiste: Phase, Restzeit und die wichtigsten Knöpfe.
 struct MenuBarFocusSection: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        if let session = model.focus.session {
+        let focus = model.focus
+        if focus.isActive {
             HStack(spacing: 8) {
-                Image(systemName: "timer")
+                Image(systemName: focus.session?.phase.isBreak == true ? "cup.and.saucer" : "timer")
                     .foregroundStyle(.tint)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(session.title).lineLimit(1)
-                    Text(L("Noch \(FocusService.clock(model.focus.remaining))"))
-                        .monospacedDigit()
-                        .foregroundStyle(.secondary)
+                    Text(focus.cycleTask?.title ?? L("Fokus")).lineLimit(1)
+                    if let session = focus.session {
+                        Text("\(FocusService.phaseTitle(session.phase)) · \(FocusService.clock(focus.remaining))")
+                            .monospacedDigit()
+                            .foregroundStyle(.secondary)
+                    } else if let next = focus.waiting {
+                        Text(L("Als Nächstes: \(FocusService.phaseTitle(next))"))
+                            .foregroundStyle(.secondary)
+                    }
                 }
                 Spacer()
-                Button("Beenden") { model.focus.stop() }
+                if focus.session != nil {
+                    Button(focus.isPaused ? L("Weiter") : L("Anhalten"),
+                           systemImage: focus.isPaused ? "play.fill" : "pause.fill") {
+                        focus.isPaused ? focus.resume() : focus.pause()
+                    }
+                    .labelStyle(.iconOnly)
+                } else if focus.waiting != nil {
+                    Button("Starten", systemImage: "play.fill") { focus.startWaiting() }
+                        .labelStyle(.iconOnly)
+                }
+                Button("Beenden", systemImage: "stop.fill") { focus.stop() }
+                    .labelStyle(.iconOnly)
             }
+            .buttonStyle(.borderless)
             Divider()
         }
     }

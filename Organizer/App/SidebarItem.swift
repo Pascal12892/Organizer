@@ -9,10 +9,11 @@ enum SidebarItem: Hashable {
     case roadmap
     case plan
     case review
+    case focus
     /// Ein Ordner im Vault (relativer Pfad), beliebig tief verschachtelt.
     case folder(String)
 
-    static let sections: [SidebarItem] = [.dashboard, .notes, .calendar, .tasks, .roadmap, .plan, .review]
+    static let sections: [SidebarItem] = [.dashboard, .notes, .calendar, .tasks, .roadmap, .plan, .review, .focus]
 
     var title: String {
         switch self {
@@ -23,6 +24,7 @@ enum SidebarItem: Hashable {
         case .roadmap: L("Roadmap")
         case .plan: L("Tag planen")
         case .review: L("Wochenrückblick")
+        case .focus: L("Fokus")
         case .folder(let path): path.split(separator: "/").last.map(String.init) ?? path
         }
     }
@@ -36,6 +38,7 @@ enum SidebarItem: Hashable {
         case .roadmap: "map"
         case .plan: "sun.horizon"
         case .review: "arrow.counterclockwise.circle"
+        case .focus: "timer"
         case .folder(let path): path.contains("/") ? "folder" : Self.areaSymbol(for: path)
         }
     }
