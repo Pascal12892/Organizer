@@ -113,6 +113,8 @@ struct PrayerSettingsView: View {
             }
 
             Section("Anzeige") {
+                Toggle("Gebete abhaken", isOn: binding(\.tracksPrayers))
+                    .help("Im Dashboard, in der Menüleiste und in der Mitteilung. Gespeichert nur auf diesem Mac, nicht im Vault.")
                 Toggle("In der Zeitleiste von Kalender und „Tag planen“", isOn: binding(\.showsInDayPlan))
                 Toggle("Mitteilung zu jeder Gebetszeit", isOn: Binding(
                     get: { prayer.notifies },

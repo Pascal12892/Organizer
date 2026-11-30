@@ -4,6 +4,38 @@
     "#%@": {
       "shouldTranslate": false
     },
+    "%@ abhaken": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعليم %@ كمؤداة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark %@ as performed"
+          }
+        }
+      }
+    },
+    "%@ als nicht verrichtet markieren": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعليم %@ كغير مؤداة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark %@ as not performed"
+          }
+        }
+      }
+    },
     "%@ erledigen": {
       "localizations": {
         "ar": {
@@ -86,6 +118,22 @@
     },
     "%@ › %@": {
       "shouldTranslate": false
+    },
+    "%@, %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@، %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@"
+          }
+        }
+      }
     },
     "%@, %@ bis %@": {
       "localizations": {
@@ -509,6 +557,22 @@
     "%lld.": {
       "shouldTranslate": false
     },
+    "%lld/5": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/5"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/5"
+          }
+        }
+      }
+    },
     "+5 min": {
       "localizations": {
         "ar": {
@@ -729,6 +793,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancelled"
+          }
+        }
+      }
+    },
+    "Abgehakte Gebete konnten nicht gelesen werden: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذرت قراءة الصلوات المسجلة: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tracked prayers could not be read: %@"
+          }
+        }
+      }
+    },
+    "Abgehakte Gebete konnten nicht gespeichert werden: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر حفظ الصلوات المسجلة: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tracked prayers could not be saved: %@"
           }
         }
       }
@@ -2605,6 +2701,22 @@
         }
       }
     },
+    "Die Zeit für %@ hat noch nicht begonnen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يبدأ وقت %@ بعد"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The time for %@ has not started yet"
+          }
+        }
+      }
+    },
     "Die gewählten Dateien werden in den Musikordner kopiert.": {
       "localizations": {
         "ar": {
@@ -3901,6 +4013,38 @@
         }
       }
     },
+    "Gebete abhaken": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل الصلوات"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Track prayers"
+          }
+        }
+      }
+    },
+    "Gebetet": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صلّيت"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prayed"
+          }
+        }
+      }
+    },
     "Gebetszeiten": {
       "localizations": {
         "ar": {
@@ -4317,6 +4461,22 @@
         }
       }
     },
+    "Heute verrichtete Gebete": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصلوات المؤداة اليوم"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prayers performed today"
+          }
+        }
+      }
+    },
     "Heute: %@ Fokus in %lld Runden": {
       "localizations": {
         "ar": {
@@ -4393,6 +4553,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "ISNA (North America)"
+          }
+        }
+      }
+    },
+    "Im Dashboard, in der Menüleiste und in der Mitteilung. Gespeichert nur auf diesem Mac, nicht im Vault.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في لوحة المعلومات وشريط القوائم والإشعار. تُحفظ على هذا الـMac فقط، وليس في الخزنة."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the dashboard, the menu bar and the notification. Stored only on this Mac, not in the vault."
           }
         }
       }
@@ -10848,6 +11024,22 @@
         }
       }
     },
+    "offen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مفتوحة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open"
+          }
+        }
+      }
+    },
     "ohne Datum": {
       "localizations": {
         "ar": {
@@ -10876,6 +11068,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "and %lld more"
+          }
+        }
+      }
+    },
+    "verrichtet": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مؤداة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "performed"
           }
         }
       }

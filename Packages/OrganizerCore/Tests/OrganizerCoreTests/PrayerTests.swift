@@ -125,3 +125,45 @@ struct GeoDistanceTests {
         #expect(GeoDistance.nearest(to: 50.35, 6.55, in: places, maximum: 30) { ($0.1, $0.2) } == nil)
     }
 }
+
+@Suite("Gebete abhaken")
+struct PrayerLogTests {
+    var calendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Berlin")!
+        return calendar
+    }
+    func day(_ d: Int, hour: Int = 12) -> Date {
+        calendar.date(from: DateComponents(year: 2026, month: 11, day: d, hour: hour))!
+    }
+
+    @Test func togglesPerDay() {
+        var log = PrayerLog()
+        log.toggle(.fajr, on: day(30, hour: 6), calendar: calendar)
+        log.set(.dhuhr, done: true, on: day(30), calendar: calendar)
+        log.set(.sunrise, done: true, on: day(30), calendar: calendar)
+        #expect(log.isDone(.fajr, on: day(30, hour: 23), calendar: calendar))
+        #expect(!log.isDone(.fajr, on: day(29), calendar: calendar))
+        #expect(!log.isDone(.sunrise, on: day(30), calendar: calendar))
+        #expect(log.count(on: day(30), calendar: calendar) == 2)
+        log.toggle(.fajr, on: day(30), calendar: calendar)
+        log.set(.dhuhr, done: false, on: day(30), calendar: calendar)
+        #expect(log.days.isEmpty)
+    }
+
+    @Test func countsAndStreak() throws {
+        var log = PrayerLog()
+        let all: [Prayer] = [.fajr, .dhuhr, .asr, .maghrib, .isha]
+        for d in 27...29 { for prayer in all { log.set(prayer, done: true, on: day(d), calendar: calendar) } }
+        log.set(.fajr, done: true, on: day(30), calendar: calendar)
+        let week = DateInterval(start: day(23, hour: 0), end: day(30, hour: 0))
+        #expect(log.count(in: week, calendar: calendar) == 15)
+        // Heute noch nicht vollständig: zählt ab gestern.
+        #expect(log.streak(until: day(30), calendar: calendar) == 3)
+        for prayer in all { log.set(prayer, done: true, on: day(30), calendar: calendar) }
+        #expect(log.streak(until: day(30), calendar: calendar) == 4)
+
+        let decoded = try JSONDecoder().decode(PrayerLog.self, from: JSONEncoder().encode(log))
+        #expect(decoded == log)
+    }
+}
