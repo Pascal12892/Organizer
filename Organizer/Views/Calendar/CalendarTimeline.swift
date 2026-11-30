@@ -190,7 +190,7 @@ private struct DayColumn: View {
             // In die Zeitleiste gezogen: Zeitblock zur Uhrzeit. In die Kopfzeile gezogen: nur Fälligkeit (siehe oben).
             .dropDestination(for: String.self) { items, location in
                 let start = CalendarMath.timeBlockStart(on: day, hours: location.y / hourHeight,
-                                                        duration: AppModel.timeBlockDuration, calendar: calendar)
+                                                        duration: model.timeBlockDuration, calendar: calendar)
                 return model.dropTasksAsTimeBlocks(items, at: start, undoManager: undoManager)
             } isTargeted: { targeted in
                 isDropTarget = targeted

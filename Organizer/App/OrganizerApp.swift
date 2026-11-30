@@ -40,8 +40,18 @@ struct OrganizerApp: App {
             MenuBarView()
                 .environment(model)
         } label: {
-            Image(L("MenuBarIcon"))
-                .accessibilityLabel("Organizer")
+            // Während einer Fokus-Sitzung steht die Restzeit neben dem Symbol.
+            if model.focus.isRunning {
+                HStack(spacing: 4) {
+                    Image(systemName: "timer")
+                    Text(FocusService.clock(model.focus.remaining))
+                        .monospacedDigit()
+                }
+                .accessibilityLabel(L("Fokus, noch \(FocusService.clock(model.focus.remaining))"))
+            } else {
+                Image(L("MenuBarIcon"))
+                    .accessibilityLabel("Organizer")
+            }
         }
         .menuBarExtraStyle(.window)
     }

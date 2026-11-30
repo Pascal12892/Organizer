@@ -39,6 +39,12 @@ App von Apple anfühlt.
 - **Kalender** – Tag, Woche, Monat aus dem Apple Kalender; Termine anlegen; fällige Aufgaben per Drag and Drop verschieben;
   Aufgaben in die Zeitleiste ziehen legt einen Zeitblock im Apple Kalender an.
 - **Roadmap** – Projekte mit Meilensteinen als Zeitleiste, Fortschritt aus den Aufgaben.
+- **Tag planen** – Liegengebliebenes, heute Fälliges und Vorschläge neben dem Tag im Kalender. Aufgaben in die Zeitleiste
+  ziehen blockt Zeit, oben steht, wie viel von der Arbeitszeit noch frei ist. Umschaltbar auf morgen.
+- **Wochenrückblick** – Erledigtes nach Bereichen, Liegengebliebenes, nächste Woche, Projekte ohne nächsten Schritt und
+  Fokuszeit pro Tag. Mit eigenen Gedanken als Notiz in `_Organizer/Rückblicke/2026-W49.md` speichern.
+- **Fokus-Timer** – an jeder Aufgabe starten (Kontextmenü oder ⏱), Restzeit unten im Fenster und in der Menüleiste.
+  Die Zeit landet in `_Organizer/Fokus/<Monat>.md`, die Aufgabe selbst bleibt unverändert.
 - **Mac-Ordner pro Thema** – Projektordner vom Schreibtisch mit einem Thema verknüpfen.
 - **Schnellerfassung** – mit ⌃⌥ Leertaste aus jeder App: „Hausarbeit bis Freitag #uni !!“ wird eine Aufgabe mit Datum,
   Bereich und Priorität.
@@ -65,7 +71,7 @@ Die aktuelle Version gibt es unter [**Releases**](../../releases) als `Organizer
 3. **Kalender, Erinnerungen, Mitteilungen** – erlauben, wenn macOS fragt (alles optional).
 4. **Sprache** – Einstellungen (⌘,) › Allgemein › Sprache.
 
-Wichtige Tastenkürzel: ⌘1–⌘5 Bereiche · ⌘N neu · ⌘F suchen · ⌘E bearbeiten · ⌃⌥ Leertaste Schnellerfassung · ⌘Z rückgängig.
+Wichtige Tastenkürzel: ⌘1–⌘7 Bereiche · ⌘N neu · ⌘F suchen · ⌘E bearbeiten · ⌃⌥ Leertaste Schnellerfassung · ⌘Z rückgängig.
 
 ## Datenschutz
 

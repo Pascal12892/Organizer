@@ -30,6 +30,8 @@ struct MenuBarView: View {
 
             Divider()
 
+            MenuBarFocusSection()
+
             section("Termine heute", systemImage: "calendar") {
                 let events = todaysEvents
                 if model.calendar.access != .fullAccess {
