@@ -12,6 +12,7 @@ final class AppModel {
     let calendar: CalendarService
     let tasks: TaskService
     let focus: FocusService
+    let location: LocationService
     let folderLinks: FolderLinkService
     let roadmap: RoadmapService
     let reminders: RemindersSyncService
@@ -44,6 +45,7 @@ final class AppModel {
         self.calendar = calendar
         self.tasks = TaskService(vault: vault, settings: settings)
         self.focus = FocusService(vault: vault, settings: settings)
+        self.location = LocationService(settings: settings)
         self.folderLinks = FolderLinkService(vault: vault, settings: settings)
         self.roadmap = RoadmapService(vault: vault)
         self.reminders = RemindersSyncService(vault: vault, settings: settings)
@@ -64,6 +66,7 @@ final class AppModel {
         guard !started else { return }
         started = true
         registerQuickCaptureHotKey()
+        location.refreshIfNeeded()
         Task { await restoreVault() }
     }
 
@@ -294,6 +297,27 @@ final class AppModel {
         }
         reloadVault()
     }
+
+    // MARK: - Gebetszeiten
+
+    /// Gebetszeiten eines Tages, sofern eingeschaltet und ein Ort eingetragen ist. Zwischengespeichert pro Tag und Einstellung.
+    func prayerDay(for date: Date) -> PrayerDay? {
+        let settings = settings.settings.prayer
+        guard settings.isEnabled, settings.hasLocation else { return nil }
+        let key = PrayerKey(day: Calendar.current.startOfDay(for: date), settings: settings.calculationKey)
+        return prayerMemo(key) { PrayerCalculator.day(for: date, settings: settings) }
+    }
+
+    /// Das nächste Gebet ab jetzt – heute oder Fajr morgen.
+    func nextPrayer(after now: Date = .now) -> (prayer: Prayer, time: Date)? {
+        if let next = prayerDay(for: now)?.next(after: now) { return next }
+        guard let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: now),
+              let fajr = prayerDay(for: tomorrow)?.time(.fajr) else { return nil }
+        return (.fajr, fajr)
+    }
+
+    private struct PrayerKey: Equatable { let day: Date; let settings: [String] }
+    @ObservationIgnored private let prayerMemo = Memo<PrayerKey, PrayerDay>()
 
     // MARK: - Widgets und Links
 

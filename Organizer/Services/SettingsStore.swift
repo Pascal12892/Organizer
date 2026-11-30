@@ -52,6 +52,8 @@ struct AppSettings: Codable, Equatable {
     /// Ordner mit eigener Musik (Security-Scoped Bookmark) und sein Name zur Anzeige.
     var musicFolderBookmark: Data?
     var musicFolderName: String?
+    /// Islamische Gebetszeiten: Ort, Methode und Anzeige.
+    var prayer = PrayerSettings.standard
 
     init() {}
 
@@ -92,6 +94,7 @@ struct AppSettings: Codable, Equatable {
         soundDuringBreaks = try container.decodeIfPresent(Bool.self, forKey: .soundDuringBreaks) ?? false
         musicFolderBookmark = try container.decodeIfPresent(Data.self, forKey: .musicFolderBookmark)
         musicFolderName = try container.decodeIfPresent(String.self, forKey: .musicFolderName)
+        prayer = (try? container.decodeIfPresent(PrayerSettings.self, forKey: .prayer)) ?? .standard
     }
 }
 

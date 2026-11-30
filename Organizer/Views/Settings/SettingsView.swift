@@ -14,6 +14,9 @@ struct SettingsView: View {
             Tab("Aufgaben", systemImage: "checklist") {
                 TaskSettingsView()
             }
+            Tab("Gebet", systemImage: "moon.stars") {
+                PrayerSettingsView()
+            }
             Tab("Claude", systemImage: "sparkles") {
                 ClaudeSettingsView()
             }

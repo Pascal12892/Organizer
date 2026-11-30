@@ -142,3 +142,60 @@ extension VaultWriter.WriteError {
 nonisolated func localizedMessage(_ error: Error) -> String {
     (error as? VaultWriter.WriteError)?.localizedMessage ?? error.localizedDescription
 }
+
+extension Prayer {
+    var localizedTitle: String {
+        switch self {
+        case .fajr: L("Fajr")
+        case .sunrise: L("Sonnenaufgang")
+        case .dhuhr: L("Dhuhr")
+        case .asr: L("Asr")
+        case .maghrib: L("Maghrib")
+        case .isha: L("Isha")
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .fajr: "sun.horizon"
+        case .sunrise: "sunrise"
+        case .dhuhr: "sun.max"
+        case .asr: "sun.min"
+        case .maghrib: "sunset"
+        case .isha: "moon.stars"
+        }
+    }
+}
+
+extension PrayerMethod {
+    var localizedTitle: String {
+        switch self {
+        case .diyanet: L("Diyanet (Türkei)")
+        case .muslimWorldLeague: L("Muslim World League")
+        case .isna: L("ISNA (Nordamerika)")
+        case .egypt: L("Ägyptische Behörde")
+        case .ummAlQura: L("Umm al-Qura (Mekka)")
+        case .karachi: L("Karachi")
+        case .tehran: L("Teheran")
+        }
+    }
+}
+
+extension AsrMethod {
+    var localizedTitle: String {
+        switch self {
+        case .standard: L("Standard (Shafi'i, Maliki, Hanbali)")
+        case .hanafi: L("Hanafi")
+        }
+    }
+}
+
+extension HighLatitudeRule {
+    var localizedTitle: String {
+        switch self {
+        case .seventhOfNight: L("Ein Siebtel der Nacht")
+        case .middleOfNight: L("Mitte der Nacht")
+        case .twilightAngle: L("Nach Dämmerungswinkel")
+        }
+    }
+}

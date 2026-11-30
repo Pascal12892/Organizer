@@ -18,6 +18,10 @@ struct DashboardView: View {
                     Text(Date.now, format: .dateTime.weekday(.wide).day().month(.wide).year())
                         .font(.title3)
                         .foregroundStyle(.secondary)
+                    if model.settings.settings.prayer.isEnabled {
+                        PrayerStrip()
+                            .padding(.top, 6)
+                    }
                 }
                 .padding(.bottom, 4)
 
@@ -119,6 +123,69 @@ private struct EmptyCardText: View {
 }
 
 // MARK: - Karten
+
+/// Gebetszeiten von heute klein in einer Zeile unter dem Datum; das nächste Gebet hervorgehoben, mit Countdown.
+private struct PrayerStrip: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        if let day = model.prayerDay(for: .now) {
+            TimelineView(.everyMinute) { context in
+                let next = model.nextPrayer(after: context.date)
+                let nextToday = next.flatMap { Calendar.current.isDate($0.time, inSameDayAs: context.date) ? $0.prayer : nil }
+                let current = day.current(at: context.date)
+                ViewThatFits(in: .horizontal) {
+                    strip(day, next: next, nextToday: nextToday, current: current, now: context.date, showsCountdown: true)
+                    strip(day, next: next, nextToday: nextToday, current: current, now: context.date, showsCountdown: false)
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        strip(day, next: next, nextToday: nextToday, current: current, now: context.date, showsCountdown: false)
+                    }
+                }
+            }
+        } else {
+            HStack(spacing: 6) {
+                Image(systemName: "moon.stars")
+                SettingsLink { Text("Ort für die Gebetszeiten wählen …") }
+                    .buttonStyle(.link)
+            }
+            .font(.callout)
+            .foregroundStyle(.secondary)
+        }
+    }
+
+    private func strip(_ day: PrayerDay, next: (prayer: Prayer, time: Date)?, nextToday: Prayer?, current: Prayer?,
+                       now: Date, showsCountdown: Bool) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: "moon.stars")
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+            ForEach(Prayer.allCases) { prayer in
+                let highlighted = prayer == nextToday
+                HStack(spacing: 4) {
+                    Text(prayer.localizedTitle)
+                        .foregroundStyle(highlighted ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+                    Text(day.time(prayer).map { $0.formatted(date: .omitted, time: .shortened) } ?? "–")
+                        .monospacedDigit()
+                        .foregroundStyle(highlighted ? AnyShapeStyle(.tint) : prayer.isPrayer ? AnyShapeStyle(.primary) : AnyShapeStyle(.secondary))
+                }
+                .fontWeight(highlighted || prayer == current ? .semibold : .regular)
+                .padding(.horizontal, highlighted ? 6 : 0)
+                .padding(.vertical, highlighted ? 2 : 0)
+                .background {
+                    if highlighted { Capsule().fill(.tint.opacity(0.15)) }
+                }
+                .accessibilityElement(children: .combine)
+            }
+            if showsCountdown, let next {
+                Text(L("· \(next.prayer.localizedTitle) in \(WeeklyReview.durationText(max(Int((next.time.timeIntervalSince(now) / 60).rounded(.up)), 0)))"))
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
+            }
+        }
+        .font(.callout)
+        .fixedSize()
+    }
+}
 
 private struct EventsCard: View {
     @Environment(AppModel.self) private var model

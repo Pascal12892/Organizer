@@ -48,6 +48,10 @@ App von Apple anfühlt.
   erzeugt, ohne Internet) oder eigene Musik: einfach in `Musik › Organizer` legen oder auf die Fokus-Ansicht ziehen,
   z. B. freie CC0-Lofi-Musik. Start an jeder Aufgabe,
   Restzeit unten im Fenster und in der Menüleiste. Fokuszeit landet in `_Organizer/Fokus/<Monat>.md`.
+- **Gebetszeiten** (optional) – Fajr, Dhuhr, Asr, Maghrib und Isha offline berechnet: Ort über den Ortungsdienst des Mac
+  (sonst der zuletzt bekannte) oder eine Stadt bzw. Koordinaten; Methoden wie Diyanet, Muslim World League, Umm al-Qura,
+  Asr nach Standard oder Hanafi, Sommerregel und eigene Korrekturen. Klein im Dashboard, in der Menüleiste, als Linien
+  in Kalender und „Tag planen“ und auf Wunsch als Mitteilung.
 - **Mac-Ordner pro Thema** – Projektordner vom Schreibtisch mit einem Thema verknüpfen.
 - **Schnellerfassung** – mit ⌃⌥ Leertaste aus jeder App: „Hausarbeit bis Freitag #uni !!“ wird eine Aufgabe mit Datum,
   Bereich und Priorität.
@@ -79,7 +83,8 @@ Wichtige Tastenkürzel: ⌘1–⌘8 Bereiche · ⌘N neu · ⌘F suchen · ⌘E 
 ## Datenschutz
 
 - Organizer arbeitet **vollständig lokal** und hat **keinen Internetzugang** (App-Sandbox ohne Netzwerkrecht).
-- Zugriff nur auf Ordner, die du ausdrücklich auswählst, und – wenn du es erlaubst – auf Kalender und Erinnerungen.
+- Zugriff nur auf Ordner, die du ausdrücklich auswählst, auf `Musik › Organizer` und – wenn du es erlaubst – auf Kalender,
+  Erinnerungen und den Standort (nur für die Gebetszeiten; er bleibt auf deinem Mac).
 - Keine Analyse, keine Telemetrie, kein Account.
 - Die optionale Claude-Anbindung läuft über die Claude-App bzw. Claude Code mit deinem eigenen Konto; Organizer
   sendet selbst nichts.
