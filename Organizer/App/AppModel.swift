@@ -13,6 +13,7 @@ final class AppModel {
     let tasks: TaskService
     let focus: FocusService
     let location: LocationService
+    let prayerLog: PrayerLogStore
     let folderLinks: FolderLinkService
     let roadmap: RoadmapService
     let reminders: RemindersSyncService
@@ -46,6 +47,7 @@ final class AppModel {
         self.tasks = TaskService(vault: vault, settings: settings)
         self.focus = FocusService(vault: vault, settings: settings)
         self.location = LocationService(settings: settings)
+        self.prayerLog = PrayerLogStore(fileURL: settings.isPersistent ? PrayerLogStore.defaultFileURL : nil)
         self.folderLinks = FolderLinkService(vault: vault, settings: settings)
         self.roadmap = RoadmapService(vault: vault)
         self.reminders = RemindersSyncService(vault: vault, settings: settings)

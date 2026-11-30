@@ -51,7 +51,8 @@ App von Apple anfühlt.
 - **Gebetszeiten** (optional) – Fajr, Dhuhr, Asr, Maghrib und Isha offline berechnet: Ort über den Ortungsdienst des Mac
   (sonst der zuletzt bekannte) oder eine Stadt bzw. Koordinaten; Methoden wie Diyanet, Muslim World League, Umm al-Qura,
   Asr nach Standard oder Hanafi, Sommerregel und eigene Korrekturen. Klein im Dashboard, in der Menüleiste, als Linien
-  in Kalender und „Tag planen“ und auf Wunsch als Mitteilung.
+  in Kalender und „Tag planen“ und auf Wunsch als Mitteilung. Verrichtete Gebete abhaken (Dashboard, Menüleiste oder
+  „Gebetet“ in der Mitteilung) – gespeichert nur auf deinem Mac, nicht im Vault.
 - **Mac-Ordner pro Thema** – Projektordner vom Schreibtisch mit einem Thema verknüpfen.
 - **Schnellerfassung** – mit ⌃⌥ Leertaste aus jeder App: „Hausarbeit bis Freitag #uni !!“ wird eine Aufgabe mit Datum,
   Bereich und Priorität.

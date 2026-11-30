@@ -96,6 +96,8 @@ public struct PrayerSettings: Sendable, Hashable, Codable {
     public var notifies: Bool
     /// Gebetszeiten in der Zeitleiste von „Tag planen“ zeigen.
     public var showsInDayPlan: Bool
+    /// Gebete abhaken können (Dashboard, Menüleiste, Mitteilung).
+    public var tracksPrayers: Bool = true
     /// Eigene Korrekturen in Minuten (z. B. um mit dem Kalender der Moschee übereinzustimmen).
     public var offsets: [Prayer: Int]
 
@@ -136,6 +138,7 @@ public struct PrayerSettings: Sendable, Hashable, Codable {
         highLatitudeRule = (try? c.decodeIfPresent(HighLatitudeRule.self, forKey: .highLatitudeRule)) ?? s.highLatitudeRule
         notifies = try c.decodeIfPresent(Bool.self, forKey: .notifies) ?? s.notifies
         showsInDayPlan = try c.decodeIfPresent(Bool.self, forKey: .showsInDayPlan) ?? s.showsInDayPlan
+        tracksPrayers = try c.decodeIfPresent(Bool.self, forKey: .tracksPrayers) ?? true
         offsets = (try? c.decodeIfPresent([Prayer: Int].self, forKey: .offsets)) ?? s.offsets
     }
 

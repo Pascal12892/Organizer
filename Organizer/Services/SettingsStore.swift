@@ -137,6 +137,9 @@ final class SettingsStore {
             .appending(path: "settings.json")
     }
 
+    /// Wird auf die Festplatte gespeichert (nicht in Previews).
+    var isPersistent: Bool { fileURL != nil }
+
     var layout: VaultLayout { VaultLayout(areas: settings.areas, automaticAreas: settings.automaticAreas) }
 
     func update(_ change: (inout AppSettings) -> Void) {

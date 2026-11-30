@@ -10,6 +10,8 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
     private static let prefix = "organizer."
     private static let category = "organizer.due"
     private static let doneAction = "organizer.done"
+    private static let prayerCategory = "organizer.prayer"
+    private static let prayedAction = "organizer.prayed"
     private static let maximum = 50
 
     private unowned let model: AppModel
@@ -22,8 +24,10 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
         let center = UNUserNotificationCenter.current()
         center.delegate = self
         let done = UNNotificationAction(identifier: Self.doneAction, title: L("Erledigt"), options: [])
+        let prayed = UNNotificationAction(identifier: Self.prayedAction, title: L("Gebetet"), options: [])
         center.setNotificationCategories([
             UNNotificationCategory(identifier: Self.category, actions: [done], intentIdentifiers: []),
+            UNNotificationCategory(identifier: Self.prayerCategory, actions: [prayed], intentIdentifiers: []),
         ])
         Task { await refreshAuthorization() }
     }
@@ -119,6 +123,10 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
                     + (settings.locationName.isEmpty ? "" : " · " + settings.locationName)
                 content.sound = .default
                 content.threadIdentifier = "prayer"
+                if settings.tracksPrayers {
+                    content.categoryIdentifier = Self.prayerCategory
+                    content.userInfo = ["prayer": prayer.rawValue, "prayerTime": time.timeIntervalSince1970]
+                }
                 let id = Self.prefix + "prayer." + prayer.rawValue + "." + String(Int(time.timeIntervalSince1970))
                 result.append((time, request(id, content, time)))
             }
@@ -144,7 +152,18 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
         let path = info["path"] as? String
         let line = info["line"] as? String
         let isRoadmap = info["roadmap"] != nil
+        let prayer = (info["prayer"] as? String).flatMap(Prayer.init(rawValue:))
+        let prayerTime = (info["prayerTime"] as? Double).map(Date.init(timeIntervalSince1970:))
         await MainActor.run {
+            if let prayer {
+                if action == Self.prayedAction {
+                    model.prayerLog.set(prayer, done: true, on: prayerTime ?? .now)
+                } else {
+                    model.sidebarSelection = .dashboard
+                    NSApp.activate()
+                }
+                return
+            }
             if action == Self.doneAction, let path, let line,
                let task = model.tasks.tasks.first(where: { $0.relativePath == path && $0.rawLine == line }) {
                 model.tasks.setDone(task, true, undoManager: QuickCaptureView.mainWindowUndoManager)

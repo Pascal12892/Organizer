@@ -178,6 +178,27 @@ private struct MenuBarPrayerLine: View {
                     }
                     .accessibilityElement(children: .combine)
                 }
+                if model.settings.settings.prayer.tracksPrayers, let day = model.prayerDay(for: context.date) {
+                    HStack(spacing: 10) {
+                        ForEach(Prayer.allCases.filter(\.isPrayer)) { prayer in
+                            let isDone = model.prayerLog.isDone(prayer, on: context.date)
+                            let hasStarted = day.time(prayer).map { $0 <= context.date } ?? false
+                            Button {
+                                model.prayerLog.toggle(prayer, on: context.date)
+                            } label: {
+                                HStack(spacing: 3) {
+                                    Image(systemName: isDone ? "checkmark.circle.fill" : "circle")
+                                        .foregroundStyle(isDone ? AnyShapeStyle(.green) : AnyShapeStyle(.tertiary))
+                                    Text(prayer.localizedTitle)
+                                }
+                                .font(.callout)
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(!hasStarted && !isDone)
+                            .accessibilityValue(isDone ? L("verrichtet") : L("offen"))
+                        }
+                    }
+                }
             }
             Divider()
         }
