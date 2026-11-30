@@ -1,5 +1,6 @@
 import OrganizerCore
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// Pomodoro-Timer mit eigener Einteilung und Hintergrundklang.
 struct FocusView: View {
@@ -8,6 +9,9 @@ struct FocusView: View {
     @State private var selectedTaskID = ""
     /// Klang probehören, ohne dass ein Timer läuft.
     @State private var isPreviewing = false
+    /// Erhöht nach dem Hinzufügen von Musik, damit die Anzahl der Titel neu gelesen wird.
+    @State private var musicRevision = 0
+    @State private var isMusicDropTarget = false
 
     private let columns = [GridItem(.adaptive(minimum: 380), spacing: 16, alignment: .top)]
 
@@ -144,12 +148,22 @@ struct FocusView: View {
                     }
                 }
 
-                if settings.focusSound == .music || settings.musicFolderBookmark != nil {
+                if settings.focusSound == .music {
                     Divider()
                     musicFolderRow
                 }
             }
             .padding(6)
+            .dropDestination(for: URL.self) { urls, _ in
+                importMusic(urls)
+            } isTargeted: { isMusicDropTarget = $0 }
+            .overlay {
+                if isMusicDropTarget {
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .strokeBorder(.tint, lineWidth: 2)
+                        .accessibilityHidden(true)
+                }
+            }
         } label: {
             Label("Klang", systemImage: "headphones").font(.headline)
         }
@@ -158,14 +172,27 @@ struct FocusView: View {
     private var musicFolderRow: some View {
         let settings = model.settings.settings
         let player = model.focus.sound
+        let info = musicFolderInfo
         return VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Label(settings.musicFolderName ?? L("Kein Musikordner gewählt"), systemImage: "folder")
+                Label(info.name, systemImage: "folder")
                     .lineLimit(1)
                 Spacer()
-                Button(settings.musicFolderBookmark == nil ? L("Ordner wählen …") : L("Anderer Ordner …")) {
-                    chooseMusicFolder()
+                Text(info.count == 1 ? L("1 Titel") : L("\(info.count) Titel"))
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
+            }
+            HStack {
+                Button("Musik hinzufügen …", systemImage: "plus") { addMusic() }
+                Button("Im Finder zeigen", systemImage: "folder") { revealMusicFolder() }
+                Spacer()
+                Menu("Ordner") {
+                    Button("Anderen Ordner wählen …") { chooseMusicFolder() }
+                    if settings.musicFolderBookmark != nil {
+                        Button("Organizer-Musikordner verwenden") { useDefaultMusicFolder() }
+                    }
                 }
+                .fixedSize()
             }
             if player.playing == .music, let track = player.currentTrack {
                 HStack {
@@ -178,7 +205,7 @@ struct FocusView: View {
                         .buttonStyle(.borderless)
                 }
             }
-            Text("Eigene MP3-, M4A-, WAV- oder FLAC-Dateien aus einem Ordner, zufällig gemischt. Freie Lofi-Musik zum Herunterladen (CC0) gibt es z. B. bei OpenGameArt und im Free Music Archive.")
+            Text("Zieh Musikdateien (MP3, M4A, WAV, FLAC) auf dieses Feld oder leg sie im Finder in den Ordner – sie laufen zufällig gemischt. Freie Lofi-Musik zum Herunterladen (CC0) gibt es z. B. bei OpenGameArt und im Free Music Archive.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
             HStack(spacing: 12) {
@@ -189,11 +216,86 @@ struct FocusView: View {
         }
     }
 
+    /// Name und Anzahl der Titel im aktuellen Musikordner.
+    private var musicFolderInfo: (name: String, count: Int) {
+        let _ = musicRevision
+        let settings = model.settings.settings
+        let name = settings.musicFolderBookmark == nil ? L("Musik › Organizer") : (settings.musicFolderName ?? L("Eigener Ordner"))
+        guard let (url, scoped) = FocusSoundPlayer.resolveMusicFolder(bookmark: settings.musicFolderBookmark) else { return (name, 0) }
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        return (name, FocusSoundPlayer.tracks(in: url).count)
+    }
+
+    private func revealMusicFolder() {
+        guard let (url, scoped) = FocusSoundPlayer.resolveMusicFolder(bookmark: model.settings.settings.musicFolderBookmark) else {
+            model.focus.sound.lastError = L("Der Musikordner ~/Musik/Organizer konnte nicht angelegt werden.")
+            return
+        }
+        NSWorkspace.shared.open(url)
+        if scoped { url.stopAccessingSecurityScopedResource() }
+    }
+
+    /// Dateien auswählen und in den Musikordner kopieren.
+    private func addMusic() {
+        let panel = NSOpenPanel()
+        panel.title = L("Musik hinzufügen")
+        panel.message = L("Die gewählten Dateien werden in den Musikordner kopiert.")
+        panel.prompt = L("Hinzufügen")
+        panel.canChooseFiles = true
+        panel.canChooseDirectories = false
+        panel.allowsMultipleSelection = true
+        panel.allowedContentTypes = [.audio]
+        guard panel.runModal() == .OK else { return }
+        importMusic(panel.urls)
+    }
+
+    @discardableResult
+    private func importMusic(_ urls: [URL]) -> Bool {
+        let settings = model.settings.settings
+        guard let (folder, scoped) = FocusSoundPlayer.resolveMusicFolder(bookmark: settings.musicFolderBookmark) else {
+            model.focus.sound.lastError = L("Der Musikordner ~/Musik/Organizer konnte nicht angelegt werden.")
+            return false
+        }
+        defer { if scoped { folder.stopAccessingSecurityScopedResource() } }
+        do {
+            let copied = try FocusSoundPlayer.importTracks(urls, into: folder)
+            musicRevision += 1
+            guard copied > 0 else {
+                model.focus.sound.lastError = L("Keine Audiodateien dabei. Unterstützt werden MP3, M4A, WAV, AIFF und FLAC.")
+                return false
+            }
+            model.focus.sound.lastError = nil
+            if settings.focusSound != .music { model.settings.update { $0.focusSound = .music } }
+            return true
+        } catch {
+            model.focus.sound.lastError = L("Musik konnte nicht kopiert werden: \(localizedMessage(error))")
+            return false
+        }
+    }
+
+    private func useDefaultMusicFolder() {
+        model.settings.update {
+            $0.musicFolderBookmark = nil
+            $0.musicFolderName = nil
+        }
+        musicRevision += 1
+        restartMusicIfNeeded()
+    }
+
+    /// Nach einem Ordnerwechsel neu starten, damit der neue Ordner gilt.
+    private func restartMusicIfNeeded() {
+        guard model.focus.sound.playing == .music else { return }
+        model.focus.sound.play(.none, volume: 0, musicFolder: nil)
+        if model.focus.isRunning {
+            model.focus.updateSound()
+        } else if isPreviewing {
+            startPreview()
+        }
+    }
+
     private func choose(_ sound: FocusSound) {
         model.settings.update { $0.focusSound = sound }
-        if sound == .music, model.settings.settings.musicFolderBookmark == nil {
-            chooseMusicFolder()
-        }
+        if sound == .music { _ = try? FocusSoundPlayer.ensureDefaultMusicFolder() }
         if model.focus.isRunning {
             model.focus.updateSound()
         } else if isPreviewing {
@@ -234,14 +336,8 @@ struct FocusView: View {
             if count == 0 {
                 model.focus.sound.lastError = L("Im Musikordner liegen keine Audiodateien (MP3, M4A, WAV, AIFF, FLAC).")
             }
-            if model.focus.isRunning {
-                // Neu starten, damit der neue Ordner gilt.
-                model.focus.sound.play(.none, volume: 0, musicFolder: nil)
-                model.focus.updateSound()
-            } else if isPreviewing {
-                model.focus.sound.play(.none, volume: 0, musicFolder: nil)
-                startPreview()
-            }
+            musicRevision += 1
+            restartMusicIfNeeded()
         } catch {
             model.focus.sound.lastError = L("Der Musikordner konnte nicht gespeichert werden: \(localizedMessage(error))")
         }
