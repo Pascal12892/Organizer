@@ -37,10 +37,11 @@ for line in open(notes_path, encoding="utf-8").read().splitlines():
     line = line.strip()
     if not line:
         continue
-    text = html.escape(line.lstrip("-* ").strip())
+    is_item = re.match(r"^[-*]\s+", line) is not None
+    text = html.escape(re.sub(r"^[-*]\s+", "", line))
     text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
     text = re.sub(r"`(.+?)`", r"<code>\1</code>", text)
-    (items if line.startswith(("-", "*")) else paragraphs).append(text)
+    (items if is_item else paragraphs).append(text)
 body = "".join(f"<p>{p}</p>" for p in paragraphs) + ("<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>" if items else "")
 
 url = f"https://github.com/Pascal12892/Organizer/releases/download/v{version}/Organizer-{version}.dmg"
