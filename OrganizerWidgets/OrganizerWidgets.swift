@@ -5,6 +5,7 @@ import WidgetKit
 @main
 struct OrganizerWidgets: WidgetBundle {
     var body: some Widget {
+        TodayWidget()
         TasksWidget()
         EventsWidget()
     }
@@ -28,10 +29,13 @@ struct SnapshotProvider: TimelineProvider {
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<SnapshotEntry>) -> Void) {
         // Die App lädt die Widgets bei jeder Änderung neu; zusätzlich um Mitternacht und alle 30 Minuten.
+        // Außerdem zu jeder Gebetszeit, damit das Gebet dann abgehakt werden kann.
         let now = Date.now
+        let snapshot = WidgetSnapshot.load()
         let midnight = Calendar.current.date(byAdding: .day, value: 1, to: Calendar.current.startOfDay(for: now))!
-        let next = min(midnight, now.addingTimeInterval(30 * 60))
-        completion(Timeline(entries: [SnapshotEntry(date: now, snapshot: WidgetSnapshot.load())], policy: .after(next)))
+        let nextPrayer = snapshot?.prayers?.map(\.time).filter { $0 > now }.min() ?? .distantFuture
+        let next = min(midnight, now.addingTimeInterval(30 * 60), nextPrayer.addingTimeInterval(1))
+        completion(Timeline(entries: [SnapshotEntry(date: now, snapshot: snapshot)], policy: .after(next)))
     }
 }
 

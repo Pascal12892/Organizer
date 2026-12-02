@@ -61,7 +61,8 @@ App von Apple anfühlt.
 - **Schnellerfassung** – mit ⌃⌥ Leertaste aus jeder App: „Hausarbeit bis Freitag #uni !!“ wird eine Aufgabe mit Datum,
   Bereich und Priorität.
 - **Apple Erinnerungen** (optional) – Aufgaben mit Datum auch auf dem iPhone; Abhaken dort landet wieder im Markdown.
-- **Menüleiste, Mitteilungen, Widgets** – heute auf einen Blick, Erinnerung am Fälligkeitstag.
+- **Menüleiste, Mitteilungen, Widgets** – heute auf einen Blick, Erinnerung am Fälligkeitstag. Im Widget „Heute“
+  lassen sich Aufgaben und Gebete direkt auf dem Schreibtisch abhaken.
 - **Claude** (optional) – über [MCP](https://modelcontextprotocol.io) mit Claude Code oder Claude Desktop: Claude legt
   Notizen, Aufgaben und Termine an – über dein eigenes Claude-Abo, Organizer selbst bleibt offline.
 - **Deutsch, English, العربية** – umschaltbar in den Einstellungen.

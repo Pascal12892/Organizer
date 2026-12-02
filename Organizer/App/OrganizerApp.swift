@@ -15,12 +15,19 @@ struct OrganizerApp: App {
                     model.publishWidgetSnapshot()
                     model.reminders.scheduleSync()
                 }
+                // Haken aus dem Widget übernehmen, sobald der Vault bereit ist.
+                .onChange(of: model.vault.state) { if model.vault.state == .ready { model.processWidgetActions() } }
+                .onChange(of: model.prayerLog.log) { model.publishWidgetSnapshot() }
                 .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
                     model.reminders.scheduleSync()
                     model.notifications.scheduleUpdate()
                     model.location.refreshIfNeeded()
+                    model.processWidgetActions()
                 }
-                .onChange(of: model.settings.settings.prayer) { model.notifications.scheduleUpdate() }
+                .onChange(of: model.settings.settings.prayer) {
+                    model.notifications.scheduleUpdate()
+                    model.publishWidgetSnapshot()
+                }
                 .onChange(of: model.settings.settings.prayer.usesCurrentLocation) { model.location.refreshIfNeeded(force: true) }
                 .onChange(of: model.settings.settings.prayer.isEnabled) { model.location.refreshIfNeeded(force: true) }
                 .onChange(of: model.calendar.revision) { model.publishWidgetSnapshot() }
