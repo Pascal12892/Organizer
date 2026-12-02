@@ -71,6 +71,7 @@ final class AppModel {
         started = true
         registerQuickCaptureHotKey()
         location.refreshIfNeeded()
+        startWatchingWidgetActions()
         Task { await restoreVault() }
     }
 
@@ -325,8 +326,7 @@ final class AppModel {
 
     // MARK: - Widgets und Links
 
-    /// Schreibt den Stand für die Widgets und lädt sie neu. Ohne App Group (z. B. ohne Team in Xcode)
-    /// passiert nichts – die Widgets zeigen dann einen Hinweis.
+    /// Schreibt den Stand für die Widgets (gemeinsamer Ordner, siehe `WidgetSnapshot.sharedDirectory`) und lädt sie neu.
     func publishWidgetSnapshot() {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: .now)
@@ -340,22 +340,79 @@ final class AppModel {
         let snapshot = WidgetSnapshot(
             generated: .now,
             tasks: due.prefix(20).map {
-                .init(title: $0.displayTitle, due: $0.relevantDate, isOverdue: TaskGrouping.isOverdue($0), area: $0.area, priority: $0.priority.rawValue)
+                .init(title: $0.displayTitle, due: $0.relevantDate, isOverdue: TaskGrouping.isOverdue($0), area: $0.area,
+                      priority: $0.priority.rawValue, relativePath: $0.relativePath, rawLine: $0.rawLine)
             },
             openTaskCount: tasks.counts.open,
             events: events.prefix(20).map { event in
                 let info = self.calendar.calendar(withID: event.calendarID)
                 return .init(title: event.title, start: event.start, end: event.end, isAllDay: event.isAllDay,
                              color: info?.hex ?? "#007AFF", calendar: info?.title ?? "")
-            }
+            },
+            prayers: widgetPrayers(),
+            prayerDay: PrayerLog.key(for: .now)
         )
         do {
             try snapshot.save()
             WidgetCenter.shared.reloadAllTimelines()
         } catch {
-            // Bewusst still: Ohne Team/App Group gibt es keinen gemeinsamen Container. Die App funktioniert trotzdem.
+            // Bewusst still: Ohne Widgets funktioniert die App genauso; die Widgets zeigen dann einen Hinweis.
         }
     }
+
+    /// Gebete von heute für das Widget „Heute“ (nur wenn Gebetszeiten und Abhaken an sind).
+    private func widgetPrayers() -> [WidgetSnapshot.PrayerEntry]? {
+        let settings = settings.settings.prayer
+        guard settings.tracksPrayers, let day = prayerDay(for: .now) else { return nil }
+        return Prayer.allCases.filter(\.isPrayer).compactMap { prayer in
+            day.time(prayer).map {
+                .init(prayer: prayer.rawValue, title: prayer.localizedTitle, time: $0, isDone: prayerLog.isDone(prayer))
+            }
+        }
+    }
+
+    /// Haken aus dem Widget übernehmen: Aufgaben im Vault abhaken, Gebete ins Protokoll.
+    /// Nicht gefundene Aufgaben (inzwischen geändert oder schon erledigt) werden verworfen.
+    func processWidgetActions() {
+        guard let queue = WidgetActionQueue.shared, vault.state == .ready else { return }
+        let actions = queue.load()
+        guard !actions.isEmpty else { return }
+        for action in actions {
+            switch action.kind {
+            case .completeTask(let path, let rawLine):
+                if let task = tasks.tasks.first(where: { $0.relativePath == path && $0.rawLine == rawLine }), task.isOpen {
+                    tasks.setDone(task, true, undoManager: nil)
+                }
+            case .setPrayer(let raw, let day, let done):
+                guard let prayer = Prayer(rawValue: raw),
+                      let date = OrganizerDateFormat.parse(day) else { continue }
+                prayerLog.set(prayer, done: done, on: date)
+            }
+        }
+        do {
+            try queue.remove(Set(actions.map(\.id)))
+        } catch {
+            writeError = L("Haken aus dem Widget konnten nicht übernommen werden: \(localizedMessage(error))")
+        }
+        publishWidgetSnapshot()
+    }
+
+    /// Prüft regelmäßig, ob im Widget etwas abgehakt wurde (die Datei ändert sich dann).
+    func startWatchingWidgetActions() {
+        guard widgetWatcher == nil, let queue = WidgetActionQueue.shared else { return }
+        widgetWatcher = Task { [weak self] in
+            var lastChange: Date?
+            while !Task.isCancelled {
+                let modified = (try? queue.url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate
+                if let modified, modified != lastChange {
+                    lastChange = modified
+                    self?.processWidgetActions()
+                }
+                try? await Task.sleep(for: .seconds(2))
+            }
+        }
+    }
+    @ObservationIgnored private var widgetWatcher: Task<Void, Never>?
 
     /// Links aus Widgets und Mitteilungen: organizer://tasks, organizer://calendar, organizer://roadmap
     func handle(_ url: URL) {

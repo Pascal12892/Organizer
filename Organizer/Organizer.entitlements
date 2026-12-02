@@ -14,9 +14,9 @@
 	<true/>
 	<key>com.apple.security.personal-information.location</key>
 	<true/>
-	<key>com.apple.security.application-groups</key>
+	<key>com.apple.security.temporary-exception.files.home-relative-path.read-write</key>
 	<array>
-		<string>$(TeamIdentifierPrefix)de.pascallupo.Organizer</string>
+		<string>/Library/Application Support/Organizer Widget/</string>
 	</array>
 </dict>
 </plist>

@@ -4653,6 +4653,22 @@
         }
       }
     },
+    "Haken aus dem Widget konnten nicht übernommen werden: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر نقل علامات الإنجاز من الأداة: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checkmarks from the widget could not be applied: %@"
+          }
+        }
+      }
+    },
     "Hallo": {
       "localizations": {
         "ar": {

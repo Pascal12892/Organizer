@@ -64,10 +64,13 @@ Organizer selbst braucht dafür keinen Internetzugang.
   (abschaltbar unter Einstellungen › Allgemein).
 - **Mitteilungen:** Erinnerung am Fälligkeitstag zur gewählten Uhrzeit, für Aufgaben und Meilensteine.
   In der Mitteilung lässt sich eine Aufgabe direkt abhaken.
-- **Widgets:** „Heutige Aufgaben“ und „Nächste Termine“ für den Schreibtisch und die Mitteilungszentrale.
-  Die App schreibt dafür einen kleinen Auszug in einen gemeinsamen App-Group-Container.
-  **Voraussetzung:** In Xcode unter *Signing & Capabilities* für beide Targets (Organizer, OrganizerWidgets)
-  dein Team auswählen. Ohne Team gibt es keine gültige App Group, die Widgets zeigen dann nur einen Hinweis.
+- **Widgets:** „Heute“ (Aufgaben und Gebete zum Abhaken), „Heutige Aufgaben“ und „Nächste Termine“.
+  App und Widget tauschen sich über den Ordner `~/Library/Application Support/Organizer Widget/` aus
+  (`widget-snapshot.json`, `widget-actions.json`); beide haben dafür eine Sandbox-Ausnahme
+  (`temporary-exception.files.home-relative-path.read-write`). Eine App Group ginge nur mit Team-ID –
+  ohne Apple-Entwicklerkonto lehnt macOS den Zugriff des Widgets auf den Gruppen-Container ab.
+  Haken im Widget landen in `widget-actions.json`; Organizer übernimmt sie innerhalb weniger Sekunden
+  bzw. beim nächsten Start in den Vault.
 
 ## Tastatur
 
