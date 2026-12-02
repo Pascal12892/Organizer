@@ -100,6 +100,25 @@ alles andere läuft über `L("…")`. Daten im Vault (Frontmatter-Schlüssel, St
 mit Kurzanleitung in ein DMG. Ohne Apple-Entwicklerkonto ist sie nur lokal signiert: Empfänger müssen sie einmal unter
 Systemeinstellungen › Datenschutz & Sicherheit › „Trotzdem öffnen“ freigeben. Voraussetzung: macOS 26.
 
+### Updates (Sparkle)
+
+Ab 2.0 sucht Organizer täglich über [Sparkle](https://sparkle-project.org) nach Updates. Die App selbst bleibt ohne
+Netzwerkrecht: Prüfen und Laden erledigt Sparkles Download-Dienst, Installieren der Installer-Dienst (beide als XPC im
+Framework). Die Update-Liste ist `appcast.xml` im Repository (`SUFeedURL` zeigt auf die Datei in `main`).
+
+Neue Version veröffentlichen:
+
+1. `MARKETING_VERSION` und **`CURRENT_PROJECT_VERSION`** erhöhen (Build-Nummer, z. B. 2.1 → 210) – Sparkle vergleicht sie.
+2. `Scripts/package-app.sh` baut `dist/Organizer-<Version>.dmg`.
+3. GitHub-Release `v<Version>` mit der DMG anlegen.
+4. `Scripts/release-update.sh <Version> <Notizen.md>` signiert die DMG und trägt sie in `appcast.xml` ein;
+   die Datei committen und auf `main` pushen. Erst dann sehen Nutzer das Update.
+
+Der private EdDSA-Schlüssel liegt im Schlüsselbund (Konto `de.pascallupo.Organizer`, erzeugt mit Sparkles
+`generate_keys`), der öffentliche als `SUPublicEDKey` in `Organizer/Info.plist`. **Schlüssel sichern** (z. B. mit
+`generate_keys --account de.pascallupo.Organizer -x <Datei>` in einen Passwortmanager): Ohne ihn lassen sich keine
+Updates mehr signieren, die bestehende Installationen annehmen.
+
 ## Technik in Kürze
 
 - Swift 6 (strikte Nebenläufigkeit), SwiftUI, macOS 26, MVVM mit getrennten Services
