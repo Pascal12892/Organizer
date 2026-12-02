@@ -7,6 +7,11 @@ struct OrganizerCommands: Commands {
     private var vaultReady: Bool { model.vault.state == .ready }
 
     var body: some Commands {
+        CommandGroup(after: .appInfo) {
+            Button("Nach Updates suchen …") { model.updates.checkForUpdates() }
+                .disabled(!model.updates.canCheckForUpdates)
+        }
+
         CommandGroup(replacing: .newItem) {
             if model.sidebarSelection == .tasks {
                 Button("Neue Aufgabe") { model.taskInputFocusRequest += 1 }

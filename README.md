@@ -69,7 +69,7 @@ App von Apple anfühlt.
 
 ## Download
 
-Die aktuelle Version gibt es unter [**Releases**](../../releases) als `Organizer-<Version>.dmg`.
+Die aktuelle Version gibt es unter [**Releases**](../../releases) als `Organizer-<Version>.dmg`. Ab Version 2.0 meldet sich Organizer selbst, wenn es ein Update gibt.
 
 **Voraussetzung:** macOS 26 oder neuer, Apple Silicon oder Intel.
 
@@ -88,7 +88,10 @@ Wichtige Tastenkürzel: ⌘1–⌘9 Bereiche · ⌘N neu · ⌘F suchen · ⌘E 
 
 ## Datenschutz
 
-- Organizer arbeitet **vollständig lokal** und hat **keinen Internetzugang** (App-Sandbox ohne Netzwerkrecht).
+- Organizer arbeitet **vollständig lokal**; die App selbst hat **keinen Internetzugang** (App-Sandbox ohne Netzwerkrecht).
+- **Einzige Ausnahme: Updates.** Einmal am Tag fragt Sparkles Update-Dienst bei GitHub nach einer neuen Version
+  (`appcast.xml`) und lädt sie auf Wunsch. Dabei werden keine persönlichen Daten gesendet; abschaltbar unter
+  Einstellungen › Allgemein › Updates.
 - Zugriff nur auf Ordner, die du ausdrücklich auswählst, auf `Musik › Organizer` und – wenn du es erlaubst – auf Kalender,
   Erinnerungen und den Standort (nur für die Gebetszeiten; er bleibt auf deinem Mac).
 - Keine Analyse, keine Telemetrie, kein Account.

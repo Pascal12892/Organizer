@@ -15,6 +15,7 @@ final class AppModel {
     let location: LocationService
     let prayerLog: PrayerLogStore
     let flashcards: FlashcardService
+    let updates: UpdateService
     let folderLinks: FolderLinkService
     let roadmap: RoadmapService
     let reminders: RemindersSyncService
@@ -50,6 +51,7 @@ final class AppModel {
         self.location = LocationService(settings: settings)
         self.prayerLog = PrayerLogStore(fileURL: settings.isPersistent ? PrayerLogStore.defaultFileURL : nil)
         self.flashcards = FlashcardService(vault: vault, settings: settings)
+        self.updates = UpdateService(enabled: settings.isPersistent)
         self.folderLinks = FolderLinkService(vault: vault, settings: settings)
         self.roadmap = RoadmapService(vault: vault)
         self.reminders = RemindersSyncService(vault: vault, settings: settings)

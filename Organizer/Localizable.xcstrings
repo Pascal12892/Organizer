@@ -2029,6 +2029,22 @@
         }
       }
     },
+    "Automatisch nach Updates suchen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البحث عن التحديثات تلقائيًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check for updates automatically"
+          }
+        }
+      }
+    },
     "Automatisch über den Ortungsdienst": {
       "localizations": {
         "ar": {
@@ -3353,6 +3369,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Collapse"
+          }
+        }
+      }
+    },
+    "Einmal am Tag fragt Organizer bei GitHub nach einer neuen Version und bietet sie zum Installieren an. Dabei werden keine persönlichen Daten gesendet; jedes Update ist signiert und wird vor der Installation geprüft.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مرة يوميًا يسأل Organizer منصة GitHub عن إصدار جديد ويعرض تثبيته. لا تُرسل أي بيانات شخصية؛ كل تحديث موقّع ويُتحقق منه قبل التثبيت."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Once a day Organizer asks GitHub for a new version and offers to install it. No personal data is sent; every update is signed and verified before installation."
           }
         }
       }
@@ -5389,6 +5421,22 @@
         }
       }
     },
+    "Installierte Version": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإصدار المثبت"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installed version"
+          }
+        }
+      }
+    },
     "Isha": {
       "localizations": {
         "ar": {
@@ -5513,6 +5561,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restart Now"
+          }
+        }
+      }
+    },
+    "Jetzt suchen …": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البحث الآن …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check Now …"
           }
         }
       }
@@ -7020,6 +7084,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Filter by tag"
+          }
+        }
+      }
+    },
+    "Nach Updates suchen …": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البحث عن تحديثات …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check for Updates …"
           }
         }
       }
@@ -10380,6 +10460,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Umm al-Qura (Makkah)"
+          }
+        }
+      }
+    },
+    "Updates": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التحديثات"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updates"
           }
         }
       }

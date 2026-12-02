@@ -108,6 +108,8 @@ private struct GeneralSettingsView: View {
                     .foregroundStyle(.secondary)
             }
 
+            UpdateSection()
+
             LanguageSection()
 
             NotificationSettingsSection()
@@ -249,4 +251,32 @@ private struct NotificationSettingsSection: View {
     SettingsView()
         .environment(PreviewData.model())
         .preferredColorScheme(.dark)
+}
+
+/// Updates über Sparkle: automatisch prüfen und von Hand suchen.
+private struct UpdateSection: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        let updates = model.updates
+        Section {
+            Toggle("Automatisch nach Updates suchen", isOn: Binding(
+                get: { updates.automaticallyChecks },
+                set: { updates.automaticallyChecks = $0 }
+            ))
+            LabeledContent("Installierte Version") {
+                HStack {
+                    Text(verbatim: updates.currentVersion).monospacedDigit()
+                    Button("Jetzt suchen …") { updates.checkForUpdates() }
+                        .disabled(!updates.canCheckForUpdates)
+                }
+            }
+        } header: {
+            Text("Updates")
+        } footer: {
+            Text("Einmal am Tag fragt Organizer bei GitHub nach einer neuen Version und bietet sie zum Installieren an. Dabei werden keine persönlichen Daten gesendet; jedes Update ist signiert und wird vor der Installation geprüft.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+        }
+    }
 }
