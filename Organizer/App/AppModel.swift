@@ -74,6 +74,7 @@ final class AppModel {
         registerQuickCaptureHotKey()
         location.refreshIfNeeded()
         startWatchingWidgetActions()
+        startDayChangeUpdates()
         Task { await restoreVault() }
     }
 
@@ -315,6 +316,19 @@ final class AppModel {
         return prayerMemo(key) { PrayerCalculator.day(for: date, settings: settings) }
     }
 
+    /// Tagesbeginn des Gebetstags, in dem `now` liegt (Fajr bis Fajr): vor Fajr noch der Vortag,
+    /// damit z. B. Isha nach Mitternacht für den richtigen Tag zählt. Ohne Gebetszeiten: der Kalendertag.
+    func prayerDate(at now: Date = .now) -> Date {
+        let settings = settings.settings.prayer
+        guard settings.isEnabled, settings.hasLocation else { return Calendar.current.startOfDay(for: now) }
+        return PrayerCalculator.prayerDate(for: now, settings: settings)
+    }
+
+    /// Die Gebete des laufenden Gebetstags.
+    func currentPrayerDay(at now: Date = .now) -> PrayerDay? {
+        prayerDay(for: prayerDate(at: now))
+    }
+
     /// Das nächste Gebet ab jetzt – heute oder Fajr morgen.
     func nextPrayer(after now: Date = .now) -> (prayer: Prayer, time: Date)? {
         if let next = prayerDay(for: now)?.next(after: now) { return next }
@@ -352,7 +366,8 @@ final class AppModel {
                              color: info?.hex ?? "#007AFF", calendar: info?.title ?? "")
             },
             prayers: widgetPrayers(),
-            prayerDay: PrayerLog.key(for: .now)
+            prayerDay: PrayerLog.key(for: prayerDate()),
+            prayerSettings: settings.settings.prayer.tracksPrayers ? settings.settings.prayer : nil
         )
         do {
             try snapshot.save()
@@ -365,10 +380,10 @@ final class AppModel {
     /// Gebete von heute für das Widget „Heute“ (nur wenn Gebetszeiten und Abhaken an sind).
     private func widgetPrayers() -> [WidgetSnapshot.PrayerEntry]? {
         let settings = settings.settings.prayer
-        guard settings.tracksPrayers, let day = prayerDay(for: .now) else { return nil }
+        guard settings.tracksPrayers, let day = currentPrayerDay() else { return nil }
         return Prayer.allCases.filter(\.isPrayer).compactMap { prayer in
             day.time(prayer).map {
-                .init(prayer: prayer.rawValue, title: prayer.localizedTitle, time: $0, isDone: prayerLog.isDone(prayer))
+                .init(prayer: prayer.rawValue, title: prayer.localizedTitle, time: $0, isDone: prayerLog.isDone(prayer, on: day.date))
             }
         }
     }
@@ -398,6 +413,29 @@ final class AppModel {
         }
         publishWidgetSnapshot()
     }
+
+    /// Schreibt die Widget-Daten neu, wenn ein Gebet beginnt, ein neuer Gebetstag (Fajr) oder ein neuer Kalendertag
+    /// (Aufgaben „Heute“) anfängt – damit Widget und Mitteilungen auch ohne andere Änderungen aktuell bleiben.
+    func startDayChangeUpdates() {
+        guard dayChangeTask == nil else { return }
+        dayChangeTask = Task { [weak self] in
+            while !Task.isCancelled {
+                guard let self else { return }
+                let now = Date.now
+                let calendar = Calendar.current
+                let midnight = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)) ?? now.addingTimeInterval(3600)
+                let prayer = self.settings.settings.prayer
+                let prayerChange = prayer.isEnabled && prayer.hasLocation ? PrayerCalculator.nextChange(after: now, settings: prayer) : nil
+                // Höchstens eine Stunde schlafen: Uhrzeit oder Einstellungen können sich ändern.
+                let next = min(midnight, prayerChange ?? .distantFuture, now.addingTimeInterval(3600))
+                try? await Task.sleep(for: .seconds(max(next.timeIntervalSince(now), 1) + 1))
+                guard !Task.isCancelled else { return }
+                self.publishWidgetSnapshot()
+                if next == midnight || next == prayerChange { self.notifications.scheduleUpdate() }
+            }
+        }
+    }
+    @ObservationIgnored private var dayChangeTask: Task<Void, Never>?
 
     /// Prüft regelmäßig, ob im Widget etwas abgehakt wurde (die Datei ändert sich dann).
     func startWatchingWidgetActions() {

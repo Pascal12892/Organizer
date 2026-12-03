@@ -180,6 +180,28 @@ public struct PrayerDay: Sendable, Hashable {
 /// Astronomische Berechnung der Gebetszeiten (nach dem verbreiteten Verfahren von PrayTimes.org).
 /// Läuft vollständig offline; Ergebnis auf die Minute gerundet.
 public enum PrayerCalculator {
+    /// Der Gebetstag, zu dem ein Zeitpunkt gehört: von Fajr bis zum nächsten Fajr.
+    /// Vor dem heutigen Fajr (z. B. Isha um 0:30) zählt noch der Vortag. Ergebnis: Tagesbeginn dieses Gebetstags.
+    public static func prayerDate(for now: Date, settings: PrayerSettings, calendar: Calendar = .current) -> Date {
+        let today = calendar.startOfDay(for: now)
+        guard let fajr = day(for: now, settings: settings, calendar: calendar).time(.fajr), now < fajr,
+              let yesterday = calendar.date(byAdding: .day, value: -1, to: today) else { return today }
+        return yesterday
+    }
+
+    /// Die Gebete des Gebetstags, in dem `now` liegt (siehe `prayerDate`).
+    public static func currentDay(at now: Date, settings: PrayerSettings, calendar: Calendar = .current) -> PrayerDay {
+        day(for: prayerDate(for: now, settings: settings, calendar: calendar), settings: settings, calendar: calendar)
+    }
+
+    /// Nächster Zeitpunkt nach `now`, an dem sich etwas ändert: ein Gebet beginnt oder der nächste Gebetstag (Fajr).
+    public static func nextChange(after now: Date, settings: PrayerSettings, calendar: Calendar = .current) -> Date? {
+        let current = currentDay(at: now, settings: settings, calendar: calendar)
+        let following = calendar.date(byAdding: .day, value: 1, to: current.date).map { day(for: $0, settings: settings, calendar: calendar) }
+        let times = Prayer.allCases.compactMap { current.time($0) } + [following?.time(.fajr)].compactMap { $0 }
+        return times.filter { $0 > now }.min()
+    }
+
     public static func day(for date: Date, settings: PrayerSettings, calendar: Calendar = .current) -> PrayerDay {
         let components = calendar.dateComponents([.year, .month, .day], from: date)
         let year = components.year ?? 2000, month = components.month ?? 1, dayNumber = components.day ?? 1

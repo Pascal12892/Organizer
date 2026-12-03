@@ -132,10 +132,12 @@ private struct PrayerChip: View {
     let isNext: Bool
     let isCurrent: Bool
     let now: Date
+    /// Tag, zu dem der Haken zählt (Gebetstag von Fajr bis Fajr – nach Mitternacht noch der Vortag).
+    let dayDate: Date
 
     var body: some View {
         let tracks = model.settings.settings.prayer.tracksPrayers && prayer.isPrayer
-        let isDone = tracks && model.prayerLog.isDone(prayer, on: now)
+        let isDone = tracks && model.prayerLog.isDone(prayer, on: dayDate)
         let hasStarted = time.map { $0 <= now } ?? false
         let label = HStack(spacing: 4) {
             if tracks {
@@ -158,7 +160,7 @@ private struct PrayerChip: View {
 
         if tracks {
             Button {
-                withAnimation(.snappy) { model.prayerLog.toggle(prayer, on: now) }
+                withAnimation(.snappy) { model.prayerLog.toggle(prayer, on: dayDate) }
             } label: {
                 label.contentShape(Rectangle())
             }
@@ -179,16 +181,19 @@ private struct PrayerStrip: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        if let day = model.prayerDay(for: .now) {
+        // Gebetstag von Fajr bis Fajr: zwischen Mitternacht und Fajr bleibt der Vortag stehen (Isha lässt sich noch abhaken).
+        if model.currentPrayerDay() != nil {
             TimelineView(.everyMinute) { context in
-                let next = model.nextPrayer(after: context.date)
-                let nextToday = next.flatMap { Calendar.current.isDate($0.time, inSameDayAs: context.date) ? $0.prayer : nil }
-                let current = day.current(at: context.date)
-                ViewThatFits(in: .horizontal) {
-                    strip(day, next: next, nextToday: nextToday, current: current, now: context.date, showsCountdown: true)
-                    strip(day, next: next, nextToday: nextToday, current: current, now: context.date, showsCountdown: false)
-                    ScrollView(.horizontal, showsIndicators: false) {
+                if let day = model.currentPrayerDay(at: context.date) {
+                    let next = model.nextPrayer(after: context.date)
+                    let nextToday = next.flatMap { day.time($0.prayer) == $0.time ? $0.prayer : nil }
+                    let current = day.current(at: context.date)
+                    ViewThatFits(in: .horizontal) {
+                        strip(day, next: next, nextToday: nextToday, current: current, now: context.date, showsCountdown: true)
                         strip(day, next: next, nextToday: nextToday, current: current, now: context.date, showsCountdown: false)
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            strip(day, next: next, nextToday: nextToday, current: current, now: context.date, showsCountdown: false)
+                        }
                     }
                 }
             }
@@ -211,10 +216,10 @@ private struct PrayerStrip: View {
                 .accessibilityHidden(true)
             ForEach(Prayer.allCases) { prayer in
                 PrayerChip(prayer: prayer, time: day.time(prayer), isNext: prayer == nextToday,
-                           isCurrent: prayer == current, now: now)
+                           isCurrent: prayer == current, now: now, dayDate: day.date)
             }
             if model.settings.settings.prayer.tracksPrayers {
-                let done = model.prayerLog.log.count(on: now)
+                let done = model.prayerLog.log.count(on: day.date)
                 Text(L("\(done)/5"))
                     .monospacedDigit()
                     .foregroundStyle(done == 5 ? AnyShapeStyle(.green) : AnyShapeStyle(.secondary))

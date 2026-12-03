@@ -167,3 +167,49 @@ struct PrayerLogTests {
         #expect(decoded == log)
     }
 }
+
+@Suite("Gebetstag von Fajr bis Fajr")
+struct PrayerDayBoundaryTests {
+    var calendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Berlin")!
+        return calendar
+    }
+    var settings: PrayerSettings {
+        var s = PrayerSettings.standard
+        s.isEnabled = true
+        s.latitude = 50.9375
+        s.longitude = 6.9603
+        s.method = .diyanet
+        return s
+    }
+    func at(_ d: Int, _ h: Int, _ m: Int = 0) -> Date {
+        calendar.date(from: DateComponents(year: 2026, month: 12, day: d, hour: h, minute: m))!
+    }
+
+    @Test func ishaAfterMidnightBelongsToPreviousDay() throws {
+        // Köln, Dezember: Fajr gegen 6:15
+        let fajr = try #require(PrayerCalculator.day(for: at(3, 12), settings: settings, calendar: calendar).time(.fajr))
+        #expect(PrayerCalculator.prayerDate(for: at(3, 0, 30), settings: settings, calendar: calendar) == at(2, 0))
+        #expect(PrayerCalculator.prayerDate(for: fajr.addingTimeInterval(-60), settings: settings, calendar: calendar) == at(2, 0))
+        #expect(PrayerCalculator.prayerDate(for: fajr, settings: settings, calendar: calendar) == at(3, 0))
+        #expect(PrayerCalculator.prayerDate(for: at(3, 23, 50), settings: settings, calendar: calendar) == at(3, 0))
+
+        // Um 0:30 läuft noch Isha von gestern, und es lässt sich gestern abhaken.
+        let night = PrayerCalculator.currentDay(at: at(3, 0, 30), settings: settings, calendar: calendar)
+        #expect(night.date == at(2, 0))
+        #expect(night.current(at: at(3, 0, 30)) == .isha)
+        var log = PrayerLog()
+        log.set(.isha, done: true, on: night.date, calendar: calendar)
+        #expect(log.isDone(.isha, on: at(2, 20), calendar: calendar))
+        #expect(!log.isDone(.isha, on: at(3, 20), calendar: calendar))
+    }
+
+    @Test func nextChangeIsNextPrayerOrFajr() throws {
+        let today = PrayerCalculator.day(for: at(3, 12), settings: settings, calendar: calendar)
+        let tomorrowFajr = try #require(PrayerCalculator.day(for: at(4, 12), settings: settings, calendar: calendar).time(.fajr))
+        #expect(PrayerCalculator.nextChange(after: at(3, 0, 30), settings: settings, calendar: calendar) == today.time(.fajr))
+        #expect(PrayerCalculator.nextChange(after: at(3, 12, 0), settings: settings, calendar: calendar) == today.time(.dhuhr).flatMap { $0 > at(3, 12) ? $0 : nil } ?? today.time(.asr))
+        #expect(PrayerCalculator.nextChange(after: at(3, 23, 0), settings: settings, calendar: calendar) == tomorrowFajr)
+    }
+}
