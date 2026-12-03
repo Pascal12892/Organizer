@@ -70,15 +70,36 @@ public struct WidgetSnapshot: Codable, Sendable {
     public var prayers: [PrayerEntry]?
     /// Tag, für den `prayers` gelten (`2026-12-02`).
     public var prayerDay: String?
+    /// Ort und Methode, damit das Widget beim nächsten Gebetstag (ab Fajr) selbst rechnen kann.
+    public var prayerSettings: PrayerSettings?
 
     public init(generated: Date, tasks: [TaskEntry], openTaskCount: Int, events: [EventEntry],
-                prayers: [PrayerEntry]? = nil, prayerDay: String? = nil) {
+                prayers: [PrayerEntry]? = nil, prayerDay: String? = nil, prayerSettings: PrayerSettings? = nil) {
         self.generated = generated
         self.tasks = tasks
         self.openTaskCount = openTaskCount
         self.events = events
         self.prayers = prayers
         self.prayerDay = prayerDay
+        self.prayerSettings = prayerSettings
+    }
+
+    /// Stand für den Gebetstag, in dem `now` liegt (Fajr bis Fajr). Hat ein neuer Gebetstag begonnen,
+    /// seit die App die Datei geschrieben hat, rechnet das Widget die Zeiten selbst – alle Gebete wieder offen.
+    public func forPrayerDay(at now: Date, calendar: Calendar = .current) -> WidgetSnapshot {
+        guard let settings = prayerSettings, settings.hasLocation, let prayers else { return self }
+        let day = PrayerCalculator.currentDay(at: now, settings: settings, calendar: calendar)
+        let key = PrayerLog.key(for: day.date, calendar: calendar)
+        guard key != prayerDay else { return self }
+        let titles = Dictionary(prayers.map { ($0.prayer, $0.title) }, uniquingKeysWith: { first, _ in first })
+        var copy = self
+        copy.prayers = Prayer.allCases.filter(\.isPrayer).compactMap { prayer in
+            day.time(prayer).map {
+                PrayerEntry(prayer: prayer.rawValue, title: titles[prayer.rawValue] ?? prayer.rawValue.capitalized, time: $0, isDone: false)
+            }
+        }
+        copy.prayerDay = key
+        return copy
     }
 
     /// Sofort im Widget zeigen, was angeklickt wurde – die App übernimmt es danach in den Vault.

@@ -33,7 +33,8 @@ struct SnapshotProvider: TimelineProvider {
         let now = Date.now
         let snapshot = WidgetSnapshot.load()
         let midnight = Calendar.current.date(byAdding: .day, value: 1, to: Calendar.current.startOfDay(for: now))!
-        let nextPrayer = snapshot?.prayers?.map(\.time).filter { $0 > now }.min() ?? .distantFuture
+        let nextPrayer = snapshot?.prayerSettings.flatMap { PrayerCalculator.nextChange(after: now, settings: $0) }
+            ?? snapshot?.prayers?.map(\.time).filter { $0 > now }.min() ?? .distantFuture
         let next = min(midnight, now.addingTimeInterval(30 * 60), nextPrayer.addingTimeInterval(1))
         completion(Timeline(entries: [SnapshotEntry(date: now, snapshot: snapshot)], policy: .after(next)))
     }

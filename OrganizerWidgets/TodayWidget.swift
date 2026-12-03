@@ -56,7 +56,7 @@ enum WidgetIntentStore {
         let action = WidgetAction(kind: kind)
         try queue.append(action)
         if let snapshot = WidgetSnapshot.load() {
-            try snapshot.applying(action).save()
+            try snapshot.forPrayerDay(at: .now).applying(action).save()
         }
     }
 }
@@ -81,7 +81,8 @@ struct TodayWidgetView: View {
     let entry: SnapshotEntry
 
     var body: some View {
-        if let snapshot = entry.snapshot {
+        // Gebetstag von Fajr bis Fajr: nach Fajr rechnet das Widget den neuen Tag selbst.
+        if let snapshot = entry.snapshot?.forPrayerDay(at: entry.date) {
             switch family {
             case .systemSmall:
                 if let prayers = snapshot.prayers, !prayers.isEmpty {

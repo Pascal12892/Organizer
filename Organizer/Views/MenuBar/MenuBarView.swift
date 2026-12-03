@@ -178,13 +178,13 @@ private struct MenuBarPrayerLine: View {
                     }
                     .accessibilityElement(children: .combine)
                 }
-                if model.settings.settings.prayer.tracksPrayers, let day = model.prayerDay(for: context.date) {
+                if model.settings.settings.prayer.tracksPrayers, let day = model.currentPrayerDay(at: context.date) {
                     HStack(spacing: 10) {
                         ForEach(Prayer.allCases.filter(\.isPrayer)) { prayer in
-                            let isDone = model.prayerLog.isDone(prayer, on: context.date)
+                            let isDone = model.prayerLog.isDone(prayer, on: day.date)
                             let hasStarted = day.time(prayer).map { $0 <= context.date } ?? false
                             Button {
-                                model.prayerLog.toggle(prayer, on: context.date)
+                                model.prayerLog.toggle(prayer, on: day.date)
                             } label: {
                                 HStack(spacing: 3) {
                                     Image(systemName: isDone ? "checkmark.circle.fill" : "circle")
