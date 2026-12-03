@@ -6,6 +6,15 @@
     <description>Updates für Organizer</description>
     <language>de</language>
     <item>
+      <title>Organizer 2.1</title>
+      <pubDate>Thu, 03 Dec 2026 22:09:50 GMT</pubDate>
+      <sparkle:version>210</sparkle:version>
+      <sparkle:shortVersionString>2.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Gebetstag von Fajr bis Fajr.</p><ul><li><b>Isha nach Mitternacht</b> lässt sich abhaken und zählt für den richtigen Tag</li><li><b>Widget „Heute“</b> wechselt ab Fajr selbst auf den neuen Tag, auch wenn Organizer nicht läuft</li><li>Widget wird zu jeder Gebetszeit und um Mitternacht aktualisiert</li></ul>]]></description>
+      <enclosure url="https://github.com/Pascal12892/Organizer/releases/download/v2.1/Organizer-2.1.dmg" type="application/octet-stream" sparkle:edSignature="An29GtVKlBVbqylnGK0bq9AxwHoZnXxiMWUjWca+T/NN15aFXMY9fq24JwpRxC+Ds0/K0z5L8OMP7gVv9MroAA==" length="11229131" />
+    </item>
+    <item>
       <title>Organizer 2.0</title>
       <pubDate>Wed, 02 Dec 2026 16:40:48 GMT</pubDate>
       <sparkle:version>200</sparkle:version>
