@@ -6,6 +6,15 @@
     <description>Updates für Organizer</description>
     <language>de</language>
     <item>
+      <title>Organizer 2.4</title>
+      <pubDate>Fri, 04 Dec 2026 09:51:14 GMT</pubDate>
+      <sparkle:version>240</sparkle:version>
+      <sparkle:shortVersionString>2.4</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Rückverweise unter Notizen.</p><ul><li><b>Verlinkt von:</b> alle Stellen in anderen Notizen, die per [[…]] auf diese Notiz verweisen</li><li>Klick öffnet die Quelle, verlinkende Aufgaben lassen sich direkt abhaken</li></ul>]]></description>
+      <enclosure url="https://github.com/Pascal12892/Organizer/releases/download/v2.4/Organizer-2.4.dmg" type="application/octet-stream" sparkle:edSignature="ms7BNnWJNi7C0y+vboTtvDHOqu2gXf4pUnawhCNgv5O35UPcZ7MZhTD4iqnW1XIkGfmMFhCq5m2qpyybTroCBg==" length="11334313" />
+    </item>
+    <item>
       <title>Organizer 2.3</title>
       <pubDate>Fri, 04 Dec 2026 09:38:41 GMT</pubDate>
       <sparkle:version>230</sparkle:version>
