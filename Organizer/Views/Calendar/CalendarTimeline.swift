@@ -167,9 +167,7 @@ private struct DayColumn: View {
                 ForEach(events) { event in
                     let placement = placements[event.id] ?? TimelinePlacement(column: 0, columnCount: 1)
                     let frame = frame(for: event, placement: placement, width: geometry.size.width)
-                    EventChip(event: event, style: .block)
-                        .frame(width: frame.width, height: frame.height)
-                        .offset(x: frame.minX, y: frame.minY)
+                    MovableEventBlock(event: event, frame: frame, columnWidth: geometry.size.width)
                 }
 
                 // Gebetszeiten als feine Linien hinter den Terminen.
@@ -232,6 +230,131 @@ private struct DayColumn: View {
         let bottom = max(yPosition(for: event.end), top + hourHeight / 4)
         let columnWidth = (width - 4) / CGFloat(placement.columnCount)
         return CGRect(x: 2 + CGFloat(placement.column) * columnWidth, y: top + 1, width: columnWidth - 2, height: bottom - top - 2)
+    }
+}
+
+/// Termin in der Zeitleiste: Ziehen verschiebt ihn (auch auf einen anderen Tag der Woche),
+/// Ziehen am unteren Rand ändert die Länge. Raster: 15 Minuten. Klick öffnet weiterhin die Details.
+private struct MovableEventBlock: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.undoManager) private var undoManager
+    let event: CalendarEventInfo
+    let frame: CGRect
+    let columnWidth: CGFloat
+
+    @State private var moveOffset: CGSize = .zero
+    @State private var resizeOffset: CGFloat = 0
+    /// Änderung, die bei einer Serie noch auf „nur dieser / alle zukünftigen“ wartet.
+    @State private var pending: (start: TimeInterval, end: TimeInterval)?
+
+    private var hourHeight: CGFloat { CalendarTimeline.hourHeight }
+    private var canModify: Bool { model.calendar.canModify(event) }
+
+    var body: some View {
+        let height = max(frame.height + resizeOffset, hourHeight / 4 - 2)
+        EventChip(event: event, style: .block)
+            .frame(width: frame.width, height: height)
+            // Verschieben gehört zum Termin selbst, der Griff unten liegt darüber und hat seine eigene Geste.
+            .highPriorityGesture(canModify ? moveGesture : nil)
+            .overlay(alignment: .bottom) {
+                if canModify { resizeHandle }
+            }
+            .overlay(alignment: .topTrailing) {
+                if moveOffset != .zero || resizeOffset != 0 { timeHint }
+            }
+            .opacity(moveOffset != .zero ? 0.85 : 1)
+            .shadow(color: .black.opacity(moveOffset != .zero ? 0.25 : 0), radius: 6, y: 2)
+            .offset(x: frame.minX + moveOffset.width, y: frame.minY + moveOffset.height)
+            .zIndex(moveOffset != .zero || resizeOffset != 0 ? 10 : 0)
+            .confirmationDialog("Möchtest du nur diesen Termin oder alle zukünftigen Termine der Serie ändern?",
+                                isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } })) {
+                Button("Nur diesen Termin") { commit(futureEvents: false) }
+                Button("Alle zukünftigen") { commit(futureEvents: true) }
+                Button("Abbrechen", role: .cancel) { pending = nil }
+            }
+    }
+
+    /// Griff am unteren Rand zum Verlängern oder Kürzen.
+    private var resizeHandle: some View {
+        Color.clear
+            .frame(height: 8)
+            .contentShape(Rectangle())
+            .onHover { inside in
+                if inside { NSCursor.resizeUpDown.push() } else { NSCursor.pop() }
+            }
+            .highPriorityGesture(
+                DragGesture(minimumDistance: 2)
+                    .onChanged { value in resizeOffset = snapped(value.translation.height) }
+                    .onEnded { value in
+                        let minutes = snappedMinutes(value.translation.height)
+                        resizeOffset = 0
+                        guard minutes != 0 else { return }
+                        request(start: 0, end: TimeInterval(minutes * 60))
+                    }
+            )
+            .help("Ziehen, um die Länge zu ändern")
+    }
+
+    private var moveGesture: some Gesture {
+        DragGesture(minimumDistance: 6)
+            .onChanged { value in
+                moveOffset = CGSize(width: CGFloat(dayDelta(value.translation.width)) * columnWidth,
+                                    height: snapped(value.translation.height))
+            }
+            .onEnded { value in
+                let minutes = snappedMinutes(value.translation.height)
+                let days = dayDelta(value.translation.width)
+                moveOffset = .zero
+                let delta = TimeInterval(minutes * 60) + shift(days: days)
+                guard delta != 0 else { return }
+                request(start: delta, end: delta)
+            }
+    }
+
+    /// Neue Uhrzeit während des Ziehens.
+    private var timeHint: some View {
+        let minutes = snappedMinutes(moveOffset.height)
+        let start = event.start.addingTimeInterval(TimeInterval(minutes * 60))
+        let end = event.end.addingTimeInterval(TimeInterval(minutes * 60) + TimeInterval(snappedMinutes(resizeOffset) * 60))
+        return Text("\(start.formatted(date: .omitted, time: .shortened))–\(end.formatted(date: .omitted, time: .shortened))")
+            .font(.caption2.monospacedDigit().weight(.semibold))
+            .padding(.horizontal, 4)
+            .padding(.vertical, 1)
+            .background(.regularMaterial, in: Capsule())
+            .padding(3)
+    }
+
+    private func snappedMinutes(_ dy: CGFloat) -> Int {
+        Int((dy / hourHeight * 60 / 15).rounded()) * 15
+    }
+
+    private func snapped(_ dy: CGFloat) -> CGFloat {
+        CGFloat(snappedMinutes(dy)) / 60 * hourHeight
+    }
+
+    /// Ganze Tage nach links oder rechts (nur in der Wochenansicht sinnvoll; dort sind die Spalten gleich breit).
+    private func dayDelta(_ dx: CGFloat) -> Int {
+        columnWidth > 0 ? Int((dx / columnWidth).rounded()) : 0
+    }
+
+    /// Verschiebung um ganze Kalendertage (berücksichtigt Sommerzeit).
+    private func shift(days: Int) -> TimeInterval {
+        guard days != 0, let moved = Calendar.current.date(byAdding: .day, value: days, to: event.start) else { return 0 }
+        return moved.timeIntervalSince(event.start)
+    }
+
+    private func request(start: TimeInterval, end: TimeInterval) {
+        if event.isRecurring {
+            pending = (start, end)
+        } else {
+            model.moveEvent(event, startBy: start, endBy: end, undoManager: undoManager)
+        }
+    }
+
+    private func commit(futureEvents: Bool) {
+        guard let pending else { return }
+        self.pending = nil
+        model.moveEvent(event, startBy: pending.start, endBy: pending.end, futureEvents: futureEvents, undoManager: undoManager)
     }
 }
 
