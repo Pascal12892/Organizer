@@ -109,7 +109,9 @@ struct FocusMenu: View {
     let task: TaskItem
 
     var body: some View {
-        if model.focus.isFocusing(on: task) {
+        if !model.isVisible(.focus) {
+            EmptyView()
+        } else if model.focus.isFocusing(on: task) {
             Button("Fokus beenden") { model.focus.stop() }
         } else if task.isOpen {
             Menu("Fokus starten") {
@@ -131,7 +133,9 @@ struct FocusButton: View {
 
     var body: some View {
         let focus = model.focus
-        if focus.isFocusing(on: task) {
+        if !model.isVisible(.focus) {
+            EmptyView()
+        } else if focus.isFocusing(on: task) {
             Button {
                 model.sidebarSelection = .focus
             } label: {

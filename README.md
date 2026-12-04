@@ -57,6 +57,8 @@ App von Apple anfühlt.
   Karten stehen in Notizen mit `#flashcards` als `Frage::Antwort` (beide Richtungen `:::`, mehrzeilig mit `?`) – im Format
   des Obsidian-Plugins „Spaced Repetition“, der Lernstand als Kommentar direkt hinter der Karte. Neue Karten per Dialog,
   Import aus Anki („Notizen als Klartext“), Tageslimit für neue Karten.
+- **Ansichten nach Bedarf** – Roadmap, Tag planen, Wochenrückblick, Fokus und Lernen lassen sich unter
+  Einstellungen › Allgemein einzeln ausblenden; die Daten bleiben im Vault.
 - **Mac-Ordner pro Thema** – Projektordner vom Schreibtisch mit einem Thema verknüpfen.
 - **Schnellerfassung** – mit ⌃⌥ Leertaste aus jeder App: „Hausarbeit bis Freitag #uni !!“ wird eine Aufgabe mit Datum,
   Bereich und Priorität.

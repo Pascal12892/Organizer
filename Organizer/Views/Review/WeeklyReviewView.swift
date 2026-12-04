@@ -21,7 +21,7 @@ struct WeeklyReviewView: View {
         let week = week
         // Neu berechnen, sobald sich der Vault ändert (auch die Fokus-Dateien liegen dort).
         let _ = model.vault.version
-        let review = WeeklyReview.make(tasks: model.tasks.tasks, projects: model.roadmap.projects,
+        let review = WeeklyReview.make(tasks: model.tasks.tasks, projects: model.isVisible(.roadmap) ? model.roadmap.projects : [],
                                        focus: model.focus.entries(in: week), week: week)
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
