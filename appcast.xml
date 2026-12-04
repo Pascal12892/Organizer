@@ -6,6 +6,15 @@
     <description>Updates für Organizer</description>
     <language>de</language>
     <item>
+      <title>Organizer 2.5</title>
+      <pubDate>Fri, 04 Dec 2026 10:25:16 GMT</pubDate>
+      <sparkle:version>250</sparkle:version>
+      <sparkle:shortVersionString>2.5</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Playlist-Link im Fokus.</p><ul><li><b>Spotify-Playlist:</b> spielt in der Spotify-App, pausiert in Pausen und beim Beenden</li><li><b>Andere Links</b> wie YouTube öffnen sich beim Fokus-Start im Browser</li><li>Beim ersten Mal fragt macOS, ob Organizer Spotify steuern darf</li></ul>]]></description>
+      <enclosure url="https://github.com/Pascal12892/Organizer/releases/download/v2.5/Organizer-2.5.dmg" type="application/octet-stream" sparkle:edSignature="yQOCxNpIlFN9cJ1Eo6jxn4d4xXZpTaSdTZ49BJbNOf3kbtGvSf5/vrX2eu/MTdTbCMrv8x+S7DPVxQvFEZdVBg==" length="11365032" />
+    </item>
+    <item>
       <title>Organizer 2.4</title>
       <pubDate>Fri, 04 Dec 2026 09:51:14 GMT</pubDate>
       <sparkle:version>240</sparkle:version>
