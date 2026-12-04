@@ -6,6 +6,15 @@
     <description>Updates für Organizer</description>
     <language>de</language>
     <item>
+      <title>Organizer 2.3</title>
+      <pubDate>Fri, 04 Dec 2026 09:38:41 GMT</pubDate>
+      <sparkle:version>230</sparkle:version>
+      <sparkle:shortVersionString>2.3</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Ansichten nach Bedarf ausblenden.</p><ul><li><b>Roadmap, Tag planen, Wochenrückblick, Fokus und Lernen</b> einzeln ausschalten: Einstellungen › Allgemein</li><li>Tastenkürzel der übrigen Ansichten bleiben gleich</li><li>Deine Daten im Vault bleiben erhalten</li></ul>]]></description>
+      <enclosure url="https://github.com/Pascal12892/Organizer/releases/download/v2.3/Organizer-2.3.dmg" type="application/octet-stream" sparkle:edSignature="V3MO2I9j1WZbcMsrLtGDcE/1YSuNreY4N2buwlWy0dMuDE2JBvwuX2iWAEpqhLkf/6DOtPGE5vxeValx5GnhBQ==" length="11255502" />
+    </item>
+    <item>
       <title>Organizer 2.2</title>
       <pubDate>Fri, 04 Dec 2026 09:29:50 GMT</pubDate>
       <sparkle:version>220</sparkle:version>
