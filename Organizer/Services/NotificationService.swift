@@ -86,7 +86,7 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
             let id = Self.prefix + "task." + String(task.relativePath.hashValue ^ task.rawLine.hashValue)
             requests.append((fire, request(id, content, fire)))
         }
-        for project in model.roadmap.projects {
+        for project in model.isVisible(.roadmap) ? model.roadmap.projects : [] {
             for milestone in project.milestones where milestone.status != .done {
                 guard let end = milestone.end, let fire = fireDate(for: end), fire > now else { continue }
                 let content = UNMutableNotificationContent()

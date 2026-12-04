@@ -14,6 +14,21 @@ enum SidebarItem: Hashable {
     /// Ein Ordner im Vault (relativer Pfad), beliebig tief verschachtelt.
     case folder(String)
 
+    /// Bereiche, die sich in den Einstellungen ausblenden lassen (Schlüssel in `AppSettings.hiddenSections`).
+    static let optionalSections: [SidebarItem] = [.roadmap, .plan, .review, .focus, .learn]
+
+    /// Schlüssel für die Einstellung; `nil` bei Bereichen, die immer sichtbar sind.
+    var settingsKey: String? {
+        switch self {
+        case .roadmap: "roadmap"
+        case .plan: "plan"
+        case .review: "review"
+        case .focus: "focus"
+        case .learn: "learn"
+        default: nil
+        }
+    }
+
     static let sections: [SidebarItem] = [.dashboard, .notes, .calendar, .tasks, .roadmap, .plan, .review, .focus, .learn]
 
     var title: String {

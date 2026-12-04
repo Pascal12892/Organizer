@@ -188,6 +188,24 @@ final class AppModel {
 
     // MARK: - Navigation
 
+    /// Ist der Bereich eingeblendet? (Einstellungen › Allgemein › Bereiche)
+    func isVisible(_ item: SidebarItem) -> Bool {
+        guard let key = item.settingsKey else { return true }
+        return !settings.settings.hiddenSections.contains(key)
+    }
+
+    var visibleSections: [SidebarItem] { SidebarItem.sections.filter(isVisible) }
+
+    func setVisible(_ item: SidebarItem, _ visible: Bool) {
+        guard let key = item.settingsKey else { return }
+        settings.update {
+            if visible { $0.hiddenSections.remove(key) } else { $0.hiddenSections.insert(key) }
+        }
+        if !visible, sidebarSelection == item { sidebarSelection = .dashboard }
+        if !visible, item == .focus { focus.stop() }
+        notifications.scheduleUpdate()
+    }
+
     /// ⌘F: In den Notizen deren Suchfeld, sonst die Suche über alles.
     func focusSearch() {
         searchFocusRequest += 1
@@ -457,6 +475,7 @@ final class AppModel {
     /// Links aus Widgets und Mitteilungen: organizer://tasks, organizer://calendar, organizer://roadmap
     func handle(_ url: URL) {
         guard url.scheme == "organizer" else { return }
+        defer { if let selection = sidebarSelection, !isVisible(selection) { sidebarSelection = .dashboard } }
         switch url.host() {
         case "tasks": sidebarSelection = .tasks
         case "calendar": sidebarSelection = .calendar

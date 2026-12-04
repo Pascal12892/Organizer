@@ -34,7 +34,9 @@ struct DashboardView: View {
                     EventsCard()
                     TasksCard()
                     RecentNotesCard()
-                    MilestonesCard()
+                    if model.isVisible(.roadmap) {
+                        MilestonesCard()
+                    }
                 }
             }
             .padding(24)

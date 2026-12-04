@@ -51,9 +51,12 @@ struct OrganizerCommands: Commands {
         }
 
         CommandGroup(before: .sidebar) {
+            // Kurzbefehle bleiben fest (Roadmap immer ⌘5), auch wenn Bereiche ausgeblendet sind.
             ForEach(Array(SidebarItem.sections.enumerated()), id: \.offset) { index, item in
-                Button(item.title) { model.sidebarSelection = item }
-                    .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")))
+                if model.isVisible(item) {
+                    Button(item.title) { model.sidebarSelection = item }
+                        .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")))
+                }
             }
             Divider()
             Button("Vault neu laden") { model.reloadVault() }

@@ -1501,6 +1501,22 @@
         }
       }
     },
+    "Ansichten in der Seitenleiste": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العروض في الشريط الجانبي"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Views in the Sidebar"
+          }
+        }
+      }
+    },
     "Antwort": {
       "localizations": {
         "ar": {
@@ -1993,6 +2009,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Import from Anki …"
+          }
+        }
+      }
+    },
+    "Ausgeblendete Ansichten verschwinden aus Seitenleiste, Menü und Dashboard. Ihre Daten im Vault bleiben erhalten – einfach wieder einschalten.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تختفي العروض المخفية من الشريط الجانبي والقائمة ولوحة المعلومات. تبقى بياناتها في الخزنة – فقط أعد تشغيلها."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hidden views disappear from the sidebar, menu and dashboard. Their data in the vault is kept – just turn them back on."
           }
         }
       }

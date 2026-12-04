@@ -11,7 +11,7 @@ struct SidebarView: View {
 
         List(selection: $model.sidebarSelection) {
             Section {
-                ForEach(SidebarItem.sections, id: \.self) { item in
+                ForEach(model.visibleSections, id: \.self) { item in
                     Label(item.title, systemImage: item.systemImage)
                         .badge(badge(for: item))
                         .tag(item)
