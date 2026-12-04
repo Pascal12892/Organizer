@@ -46,7 +46,8 @@ App von Apple anfühlt.
 - **Fokus mit Pomodoro** – eigene Längen für Fokus, kurze und lange Pause, Runden bis zur langen Pause, Vorlagen
   (25/5/15, 50/10/30 …). Hintergrundklang: Regen, Meeresrauschen, weißes, rosa oder braunes Rauschen (von Organizer
   erzeugt, ohne Internet) oder eigene Musik: einfach in `Musik › Organizer` legen oder auf die Fokus-Ansicht ziehen,
-  z. B. freie CC0-Lofi-Musik. Start an jeder Aufgabe,
+  z. B. freie CC0-Lofi-Musik. Oder ein Playlist-Link: Spotify-Playlists spielen in der Spotify-App
+  (Pause und Weiter automatisch), andere Links wie YouTube öffnen sich im Browser. Start an jeder Aufgabe,
   Restzeit unten im Fenster und in der Menüleiste. Fokuszeit landet in `_Organizer/Fokus/<Monat>.md`.
 - **Gebetszeiten** (optional) – Fajr, Dhuhr, Asr, Maghrib und Isha offline berechnet: Ort über den Ortungsdienst des Mac
   (sonst der zuletzt bekannte) oder eine Stadt bzw. Koordinaten; Methoden wie Diyanet, Muslim World League, Umm al-Qura,

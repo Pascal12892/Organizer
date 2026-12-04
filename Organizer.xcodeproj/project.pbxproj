@@ -320,7 +320,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 240;
+				CURRENT_PROJECT_VERSION = 250;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -331,6 +331,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Organizer;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Organizer zeigt deine Termine neben Notizen und Aufgaben und legt auf Wunsch neue Termine an.";
+				INFOPLIST_KEY_NSAppleEventsUsageDescription = "Organizer startet und pausiert deine Spotify-Playlist während einer Fokus-Runde.";
 				INFOPLIST_KEY_NSLocationUsageDescription = "Organizer berechnet die Gebetszeiten für deinen aktuellen Ort. Der Standort bleibt auf deinem Mac.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Organizer berechnet die Gebetszeiten für deinen aktuellen Ort. Der Standort bleibt auf deinem Mac.";
 				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "Organizer gleicht deine Aufgaben mit Apple Erinnerungen ab, damit du sie auch auf dem iPhone siehst und abhaken kannst.";
@@ -339,7 +340,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 2.4;
+				MARKETING_VERSION = 2.5;
 				PRODUCT_BUNDLE_IDENTIFIER = de.pascallupo.Organizer;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -358,7 +359,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 240;
+				CURRENT_PROJECT_VERSION = 250;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -369,6 +370,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Organizer;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Organizer zeigt deine Termine neben Notizen und Aufgaben und legt auf Wunsch neue Termine an.";
+				INFOPLIST_KEY_NSAppleEventsUsageDescription = "Organizer startet und pausiert deine Spotify-Playlist während einer Fokus-Runde.";
 				INFOPLIST_KEY_NSLocationUsageDescription = "Organizer berechnet die Gebetszeiten für deinen aktuellen Ort. Der Standort bleibt auf deinem Mac.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Organizer berechnet die Gebetszeiten für deinen aktuellen Ort. Der Standort bleibt auf deinem Mac.";
 				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "Organizer gleicht deine Aufgaben mit Apple Erinnerungen ab, damit du sie auch auf dem iPhone siehst und abhaken kannst.";
@@ -377,7 +379,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 2.4;
+				MARKETING_VERSION = 2.5;
 				PRODUCT_BUNDLE_IDENTIFIER = de.pascallupo.Organizer;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -394,7 +396,7 @@
 				CODE_SIGN_ENTITLEMENTS = OrganizerWidgets/OrganizerWidgets.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 240;
+				CURRENT_PROJECT_VERSION = 250;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -408,7 +410,7 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				MARKETING_VERSION = 2.4;
+				MARKETING_VERSION = 2.5;
 				PRODUCT_BUNDLE_IDENTIFIER = de.pascallupo.Organizer.Widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -425,7 +427,7 @@
 				CODE_SIGN_ENTITLEMENTS = OrganizerWidgets/OrganizerWidgets.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 240;
+				CURRENT_PROJECT_VERSION = 250;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -439,7 +441,7 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				MARKETING_VERSION = 2.4;
+				MARKETING_VERSION = 2.5;
 				PRODUCT_BUNDLE_IDENTIFIER = de.pascallupo.Organizer.Widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;

@@ -2365,6 +2365,22 @@
         }
       }
     },
+    "Bitte einen Link zu einer Spotify-Playlist oder einer Webseite (z. B. YouTube) eintragen.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُرجى إدخال رابط لقائمة تشغيل Spotify أو صفحة ويب (مثل YouTube)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please enter a link to a Spotify playlist or a web page (e.g. YouTube)."
+          }
+        }
+      }
+    },
     "Bitte gib einen Namen ein.": {
       "localizations": {
         "ar": {
@@ -2617,6 +2633,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "The shortcut works in any app. Notes with an area tag like #uni go into that area, all others into the folder below."
+          }
+        }
+      }
+    },
+    "Das ist kein gültiger Link.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا ليس رابطًا صالحًا."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is not a valid link."
           }
         }
       }
@@ -4297,6 +4329,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Change Due Date"
+          }
+        }
+      }
+    },
+    "Füge den Link einer Spotify-Playlist oder z. B. eines YouTube-Mixes ein.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصق رابط قائمة تشغيل Spotify أو مثلًا مزيج YouTube."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste the link of a Spotify playlist or e.g. a YouTube mix."
           }
         }
       }
@@ -6521,6 +6569,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Purple"
+          }
+        }
+      }
+    },
+    "Link": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرابط"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link"
           }
         }
       }
@@ -8832,6 +8896,22 @@
         }
       }
     },
+    "Organizer darf Spotify nicht steuern. Erlaube es unter Systemeinstellungen › Datenschutz & Sicherheit › Automation.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يُسمح لـOrganizer بالتحكم في Spotify. اسمح بذلك من إعدادات النظام › الخصوصية والأمن › الأتمتة."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Organizer is not allowed to control Spotify. Allow it under System Settings › Privacy & Security › Automation."
+          }
+        }
+      }
+    },
     "Organizer darf den Standort nicht verwenden. Es gilt der zuletzt bekannte Ort.": {
       "localizations": {
         "ar": {
@@ -9212,6 +9292,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pink"
+          }
+        }
+      }
+    },
+    "Playlist-Link": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رابط قائمة تشغيل"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlist Link"
           }
         }
       }
@@ -9804,6 +9900,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Location"
+          }
+        }
+      }
+    },
+    "Spotify (%@) – spielt beim Fokus-Start in der Spotify-App, pausiert in Pausen und beim Beenden.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spotify (%@) – يُشغَّل في تطبيق Spotify عند بدء التركيز، ويتوقف مؤقتًا في الاستراحات وعند الإنهاء."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spotify (%@) – plays in the Spotify app when focus starts, pauses during breaks and when you stop."
+          }
+        }
+      }
+    },
+    "Spotify ist auf diesem Mac nicht installiert.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spotify غير مثبت على هذا الـMac."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spotify is not installed on this Mac."
+          }
+        }
+      }
+    },
+    "Spotify konnte nicht gesteuert werden (Fehler %lld).": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر التحكم في Spotify (خطأ %lld)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spotify could not be controlled (error %lld)."
           }
         }
       }
@@ -11468,6 +11612,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Updating …"
+          }
+        }
+      }
+    },
+    "Wird beim Fokus-Start im Browser geöffnet (%@) – anhalten musst du dort selbst.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُفتح في المتصفح عند بدء التركيز (%@) – عليك إيقافه هناك بنفسك."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens in the browser when focus starts (%@) – you pause it there yourself."
           }
         }
       }
