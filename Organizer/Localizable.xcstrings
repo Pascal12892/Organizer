@@ -215,6 +215,22 @@
         }
       }
     },
+    "%@–%@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@–%@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@–%@"
+          }
+        }
+      }
+    },
     "%lld": {
       "shouldTranslate": false
     },
@@ -1097,6 +1113,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Show All"
+          }
+        }
+      }
+    },
+    "Alle zukünftigen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل المواعيد القادمة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Future Events"
           }
         }
       }
@@ -2525,6 +2557,22 @@
         }
       }
     },
+    "Das Ende muss nach dem Beginn liegen.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب أن تكون النهاية بعد البداية."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The end must be after the start."
+          }
+        }
+      }
+    },
     "Das Kürzel funktioniert in jeder App. Notizen mit einem Bereichs-Tag wie #uni landen im Bereich, alle anderen im angegebenen Ordner.": {
       "localizations": {
         "ar": {
@@ -3081,6 +3129,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing due this week"
+          }
+        }
+      }
+    },
+    "Dieser Kalender ist schreibgeschützt.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا التقويم للقراءة فقط."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This calendar is read-only."
           }
         }
       }
@@ -7040,6 +7104,22 @@
         }
       }
     },
+    "Möchtest du nur diesen Termin oder alle zukünftigen Termine der Serie ändern?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد تغيير هذا الموعد فقط أم كل المواعيد القادمة في السلسلة؟"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do you want to change only this event or all future events in the series?"
+          }
+        }
+      }
+    },
     "Nach Bereich filtern": {
       "localizations": {
         "ar": {
@@ -8204,6 +8284,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Only the folders listed below are areas and appear in the sidebar."
+          }
+        }
+      }
+    },
+    "Nur diesen Termin": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا الموعد فقط"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only This Event"
           }
         }
       }
@@ -9552,6 +9648,22 @@
         }
       }
     },
+    "Schreibgeschützt": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "للقراءة فقط"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read-only"
+          }
+        }
+      }
+    },
     "Schwer": {
       "localizations": {
         "ar": {
@@ -9564,6 +9676,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hard"
+          }
+        }
+      }
+    },
+    "Sichern": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
           }
         }
       }
@@ -10096,6 +10224,38 @@
         }
       }
     },
+    "Termin bearbeiten": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعديل الموعد"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit Event"
+          }
+        }
+      }
+    },
+    "Termin bearbeiten (⌘E)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعديل الموعد (⌘E)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit event (⌘E)"
+          }
+        }
+      }
+    },
     "Termin konnte nicht angelegt werden: %@": {
       "localizations": {
         "ar": {
@@ -10160,6 +10320,22 @@
         }
       }
     },
+    "Termin konnte nicht geändert werden: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر تغيير الموعد: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The event could not be changed: %@"
+          }
+        }
+      }
+    },
     "Termin konnte nicht wiederhergestellt werden: %@": {
       "localizations": {
         "ar": {
@@ -10208,6 +10384,38 @@
         }
       }
     },
+    "Termin verschieben": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل الموعد"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Event"
+          }
+        }
+      }
+    },
+    "Termin ändern": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغيير الموعد"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change Event"
+          }
+        }
+      }
+    },
     "Termin „%@“": {
       "localizations": {
         "ar": {
@@ -10252,6 +10460,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Event, e.g. “Study group tomorrow 2 pm”"
+          }
+        }
+      }
+    },
+    "Termindauer ändern": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغيير مدة الموعد"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change Event Duration"
           }
         }
       }
@@ -11136,6 +11360,22 @@
         }
       }
     },
+    "Wiederholter Termin – beim Sichern fragt Organizer, ob nur dieser oder alle zukünftigen geändert werden.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موعد متكرر – عند الحفظ يسأل Organizer عما إذا كان سيتم تغيير هذا الموعد فقط أم كل المواعيد القادمة."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repeating event – when saving, Organizer asks whether to change only this one or all future ones."
+          }
+        }
+      }
+    },
     "Wiederholung ändern": {
       "localizations": {
         "ar": {
@@ -11612,6 +11852,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Drag tasks onto the timeline to block time for them."
+          }
+        }
+      }
+    },
+    "Ziehen, um die Länge zu ändern": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسحب لتغيير المدة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag to change the length"
           }
         }
       }

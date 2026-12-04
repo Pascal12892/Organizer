@@ -569,6 +569,39 @@ final class AppModel {
         return true
     }
 
+    /// Termin ändern; ⌘Z stellt den alten Stand wieder her, ⇧⌘Z wiederholt die Änderung.
+    @discardableResult
+    func updateEvent(_ event: CalendarEventInfo, to fields: CalendarService.EventFields, futureEvents: Bool = false,
+                     actionName: String? = nil, undoManager: UndoManager?) -> CalendarEventInfo? {
+        guard let old = calendar.fields(of: event) else {
+            writeError = L("Der Termin existiert nicht mehr.")
+            return nil
+        }
+        guard old != fields else { return event }
+        do {
+            let updated = try calendar.updateEvent(event, to: fields, futureEvents: futureEvents)
+            let name = actionName ?? L("Termin ändern")
+            undoManager?.registerUndo(withTarget: self) { model in
+                model.updateEvent(updated, to: old, futureEvents: futureEvents, actionName: name, undoManager: undoManager)
+            }
+            undoManager?.setActionName(name)
+            return updated
+        } catch {
+            writeError = L("Termin konnte nicht geändert werden: \(localizedMessage(error))")
+            return nil
+        }
+    }
+
+    /// Termin in der Zeitleiste verschoben bzw. in der Länge geändert.
+    func moveEvent(_ event: CalendarEventInfo, startBy startDelta: TimeInterval, endBy endDelta: TimeInterval,
+                   futureEvents: Bool = false, undoManager: UndoManager?) {
+        guard var fields = calendar.fields(of: event) else { return }
+        fields.start = fields.start.addingTimeInterval(startDelta)
+        fields.end = max(fields.end.addingTimeInterval(endDelta), fields.start.addingTimeInterval(15 * 60))
+        updateEvent(event, to: fields, futureEvents: futureEvents,
+                    actionName: startDelta == endDelta ? L("Termin verschieben") : L("Termindauer ändern"), undoManager: undoManager)
+    }
+
     /// Termin löschen; Einzeltermine lassen sich mit ⌘Z wiederherstellen.
     func deleteEvent(_ event: CalendarEventInfo, futureEvents: Bool = false, undoManager: UndoManager?) {
         do {
