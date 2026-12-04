@@ -6,6 +6,15 @@
     <description>Updates für Organizer</description>
     <language>de</language>
     <item>
+      <title>Organizer 2.2</title>
+      <pubDate>Fri, 04 Dec 2026 09:29:50 GMT</pubDate>
+      <sparkle:version>220</sparkle:version>
+      <sparkle:shortVersionString>2.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Termine im Kalender bearbeiten und verschieben.</p><ul><li><b>Bearbeiten:</b> Termin anklicken, dann Stift (⌘E)</li><li><b>Verschieben</b> per Ziehen, auch auf andere Tage; <b>Länge</b> am unteren Rand</li><li>Bei wiederholten Terminen: nur dieser oder alle zukünftigen</li><li>Rückgängig mit ⌘Z</li></ul>]]></description>
+      <enclosure url="https://github.com/Pascal12892/Organizer/releases/download/v2.2/Organizer-2.2.dmg" type="application/octet-stream" sparkle:edSignature="u5cnlD9jFUzUE7INQbGGfwUhvRJONpaDFEIms7xeEwuSQKdkSEi+v3abiRMDvCm4dpK0Wu+bXZwEC+y74pxJBQ==" length="11245610" />
+    </item>
+    <item>
       <title>Organizer 2.1</title>
       <pubDate>Thu, 03 Dec 2026 22:09:50 GMT</pubDate>
       <sparkle:version>210</sparkle:version>
