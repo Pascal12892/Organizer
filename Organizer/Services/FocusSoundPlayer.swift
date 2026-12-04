@@ -1,10 +1,11 @@
+import AppKit
 import AVFoundation
 import Observation
 import OrganizerCore
 
 /// Hintergrundklang während des Fokus.
 nonisolated enum FocusSound: String, Codable, CaseIterable, Identifiable, Sendable {
-    case none, rain, ocean, white, pink, brown, music
+    case none, rain, ocean, white, pink, brown, music, link
 
     var id: String { rawValue }
 
@@ -17,6 +18,7 @@ nonisolated enum FocusSound: String, Codable, CaseIterable, Identifiable, Sendab
         case .pink: L("Rosa Rauschen")
         case .brown: L("Braunes Rauschen")
         case .music: L("Eigene Musik")
+        case .link: L("Playlist-Link")
         }
     }
 
@@ -29,11 +31,12 @@ nonisolated enum FocusSound: String, Codable, CaseIterable, Identifiable, Sendab
         case .pink: "waveform.path"
         case .brown: "waveform.path.ecg"
         case .music: "music.note.list"
+        case .link: "link"
         }
     }
 
     /// Klänge, die Organizer selbst erzeugt (kein Download, keine Lizenz).
-    var isGenerated: Bool { ![.none, .music].contains(self) }
+    var isGenerated: Bool { ![.none, .music, .link].contains(self) }
 }
 
 /// Spielt erzeugte Klänge (Regen, Meer, Rauschen) oder Musik aus einem selbst gewählten Ordner.
@@ -55,13 +58,20 @@ final class FocusSoundPlayer: NSObject, AVAudioPlayerDelegate {
     @ObservationIgnored private var folderURL: URL?
     @ObservationIgnored private var fadeTask: Task<Void, Never>?
     @ObservationIgnored private var volume: Float = 0.5
+    /// Link, der gerade läuft (für „Playlist-Link“).
+    @ObservationIgnored private var currentLink = ""
+    /// In dieser Sitzung bei Spotify gestartete Playlist – dann setzt „Weiter“ fort, statt neu zu beginnen.
+    @ObservationIgnored private var spotifyURI: String?
+    /// Zuletzt im Browser geöffneter Link, damit er nicht bei jeder Fokus-Runde ein neues Fenster öffnet.
+    @ObservationIgnored private var openedWeb: (url: URL, at: Date)?
+    static let spotifyBundleID = "com.spotify.client"
 
     // MARK: - Steuern
 
     /// Startet einen Klang (oder wechselt ihn). Musik braucht den Ordner als Security-Scoped Bookmark.
-    func play(_ sound: FocusSound, volume: Double, musicFolder: Data?) {
+    func play(_ sound: FocusSound, volume: Double, musicFolder: Data?, link: String = "") {
         self.volume = Float(min(max(volume, 0), 1))
-        if playing == sound {
+        if playing == sound, sound != .link || link == currentLink {
             setVolume(volume)
             return
         }
@@ -71,6 +81,8 @@ final class FocusSoundPlayer: NSObject, AVAudioPlayerDelegate {
             return
         case .music:
             startMusic(bookmark: musicFolder)
+        case .link:
+            startLink(link)
         default:
             startGenerated(sound)
         }
@@ -107,6 +119,7 @@ final class FocusSoundPlayer: NSObject, AVAudioPlayerDelegate {
 
     private func stopNow() {
         fadeTask?.cancel()
+        if playing == .link, spotifyURI != nil { runSpotify("pause") }
         engine?.stop()
         engine = nil
         generator = nil
@@ -117,6 +130,54 @@ final class FocusSoundPlayer: NSObject, AVAudioPlayerDelegate {
         playlist = []
         currentTrack = nil
         playing = nil
+    }
+
+    // MARK: - Playlist-Link
+
+    /// Spotify-Links steuern die Spotify-App (Wiedergabe startet bzw. setzt fort, Pause hält an).
+    /// Andere Links (z. B. YouTube) öffnet Organizer im Browser – höchstens alle vier Stunden neu.
+    private func startLink(_ text: String) {
+        guard let media = MediaLink.parse(text) else {
+            lastError = L("Bitte einen Link zu einer Spotify-Playlist oder einer Webseite (z. B. YouTube) eintragen.")
+            return
+        }
+        currentLink = text
+        switch media {
+        case .spotify(let uri, _):
+            guard NSWorkspace.shared.urlForApplication(withBundleIdentifier: Self.spotifyBundleID) != nil else {
+                lastError = L("Spotify ist auf diesem Mac nicht installiert.")
+                return
+            }
+            runSpotify(spotifyURI == uri ? "play" : "play track \"\(uri)\"")
+            spotifyURI = uri
+            playing = .link
+            lastError = nil
+        case .web(let url):
+            if let openedWeb, openedWeb.url == url, Date.now.timeIntervalSince(openedWeb.at) < 4 * 3600 {
+                playing = .link
+                return
+            }
+            NSWorkspace.shared.open(url)
+            openedWeb = (url, .now)
+            playing = .link
+            lastError = nil
+        }
+    }
+
+    /// Befehl an die Spotify-App (Apple Events). Läuft im Hintergrund, Fehler landen in `lastError`.
+    private func runSpotify(_ command: String) {
+        let source = "tell application id \"\(Self.spotifyBundleID)\" to \(command)"
+        Task.detached {
+            var error: NSDictionary?
+            NSAppleScript(source: source)?.executeAndReturnError(&error)
+            let code = error?[NSAppleScript.errorNumber] as? Int
+            guard let code else { return }
+            await MainActor.run { [weak self] in
+                self?.lastError = code == -1743
+                    ? L("Organizer darf Spotify nicht steuern. Erlaube es unter Systemeinstellungen › Datenschutz & Sicherheit › Automation.")
+                    : L("Spotify konnte nicht gesteuert werden (Fehler \(code)).")
+            }
+        }
     }
 
     // MARK: - Erzeugte Klänge
@@ -352,7 +413,7 @@ nonisolated private final class NoiseGenerator: @unchecked Sendable {
         case .brown: brownSample(c)
         case .ocean: oceanSample(c)
         case .rain: rainSample(c)
-        case .none, .music: 0
+        case .none, .music, .link: 0
         }
     }
 

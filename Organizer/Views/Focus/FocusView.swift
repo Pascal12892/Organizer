@@ -148,6 +148,10 @@ struct FocusView: View {
                     }
                 }
 
+                if settings.focusSound == .link {
+                    Divider()
+                    linkRow
+                }
                 if settings.focusSound == .music {
                     Divider()
                     musicFolderRow
@@ -166,6 +170,46 @@ struct FocusView: View {
             }
         } label: {
             Label("Klang", systemImage: "headphones").font(.headline)
+        }
+    }
+
+    /// Link zu einer Spotify-Playlist oder Webseite (YouTube …).
+    private var linkRow: some View {
+        let link = model.settings.settings.focusLink
+        let media = MediaLink.parse(link)
+        return VStack(alignment: .leading, spacing: 8) {
+            TextField("Link", text: Binding(
+                get: { model.settings.settings.focusLink },
+                set: { value in model.settings.update { $0.focusLink = value } }
+            ), prompt: Text(verbatim: "https://open.spotify.com/playlist/…"))
+            .textFieldStyle(.roundedBorder)
+            .onSubmit { restartLinkIfNeeded() }
+            switch media {
+            case .spotify(_, let kind)?:
+                Label(L("Spotify (\(kind)) – spielt beim Fokus-Start in der Spotify-App, pausiert in Pausen und beim Beenden."),
+                      systemImage: "checkmark.circle.fill")
+                    .foregroundStyle(.green)
+            case .web(let url)?:
+                Label(L("Wird beim Fokus-Start im Browser geöffnet (\(url.host() ?? "")) – anhalten musst du dort selbst."),
+                      systemImage: "safari")
+                    .foregroundStyle(.secondary)
+            case nil:
+                Label(link.isEmpty ? L("Füge den Link einer Spotify-Playlist oder z. B. eines YouTube-Mixes ein.")
+                                   : L("Das ist kein gültiger Link."),
+                      systemImage: link.isEmpty ? "info.circle" : "exclamationmark.triangle")
+                    .foregroundStyle(link.isEmpty ? AnyShapeStyle(.secondary) : AnyShapeStyle(.orange))
+            }
+        }
+        .font(.caption)
+    }
+
+    /// Nach einem neuen Link die Wiedergabe neu starten, falls gerade etwas läuft.
+    private func restartLinkIfNeeded() {
+        guard model.focus.sound.playing == .link else { return }
+        if model.focus.isRunning {
+            model.focus.updateSound()
+        } else if isPreviewing {
+            startPreview()
         }
     }
 
@@ -306,7 +350,8 @@ struct FocusView: View {
     private func startPreview() {
         let settings = model.settings.settings
         guard settings.focusSound != .none else { return stopPreview() }
-        model.focus.sound.play(settings.focusSound, volume: settings.soundVolume, musicFolder: settings.musicFolderBookmark)
+        model.focus.sound.play(settings.focusSound, volume: settings.soundVolume, musicFolder: settings.musicFolderBookmark,
+                               link: settings.focusLink)
         isPreviewing = model.focus.sound.playing != nil
     }
 

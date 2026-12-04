@@ -170,7 +170,7 @@ final class FocusService {
             sound.stop()
             return
         }
-        sound.play(settings.focusSound, volume: settings.soundVolume, musicFolder: settings.musicFolderBookmark)
+        sound.play(settings.focusSound, volume: settings.soundVolume, musicFolder: settings.musicFolderBookmark, link: settings.focusLink)
     }
 
     // MARK: - Intern
