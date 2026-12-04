@@ -18,6 +18,10 @@ struct DashboardView: View {
                     Text(Date.now, format: .dateTime.weekday(.wide).day().month(.wide).year())
                         .font(.title3)
                         .foregroundStyle(.secondary)
+                    if model.settings.settings.prayer.isEnabled {
+                        PrayerStrip()
+                            .padding(.top, 6)
+                    }
                 }
                 .padding(.bottom, 4)
 
@@ -30,7 +34,9 @@ struct DashboardView: View {
                     EventsCard()
                     TasksCard()
                     RecentNotesCard()
-                    MilestonesCard()
+                    if model.isVisible(.roadmap) {
+                        MilestonesCard()
+                    }
                 }
             }
             .padding(24)
@@ -119,6 +125,118 @@ private struct EmptyCardText: View {
 }
 
 // MARK: - Karten
+
+/// Ein Gebet in der Zeile: Name und Uhrzeit; anklicken hakt es ab (sobald seine Zeit begonnen hat).
+private struct PrayerChip: View {
+    @Environment(AppModel.self) private var model
+    let prayer: Prayer
+    let time: Date?
+    let isNext: Bool
+    let isCurrent: Bool
+    let now: Date
+    /// Tag, zu dem der Haken zählt (Gebetstag von Fajr bis Fajr – nach Mitternacht noch der Vortag).
+    let dayDate: Date
+
+    var body: some View {
+        let tracks = model.settings.settings.prayer.tracksPrayers && prayer.isPrayer
+        let isDone = tracks && model.prayerLog.isDone(prayer, on: dayDate)
+        let hasStarted = time.map { $0 <= now } ?? false
+        let label = HStack(spacing: 4) {
+            if tracks {
+                Image(systemName: isDone ? "checkmark.circle.fill" : "circle")
+                    .foregroundStyle(isDone ? AnyShapeStyle(.green) : AnyShapeStyle(.tertiary))
+                    .contentTransition(.symbolEffect(.replace))
+            }
+            Text(prayer.localizedTitle)
+                .foregroundStyle(isNext ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+            Text(time.map { $0.formatted(date: .omitted, time: .shortened) } ?? "–")
+                .monospacedDigit()
+                .foregroundStyle(isNext ? AnyShapeStyle(.tint) : prayer.isPrayer ? AnyShapeStyle(.primary) : AnyShapeStyle(.secondary))
+        }
+        .fontWeight(isNext || isCurrent ? .semibold : .regular)
+        .padding(.horizontal, isNext ? 6 : 0)
+        .padding(.vertical, isNext ? 2 : 0)
+        .background {
+            if isNext { Capsule().fill(.tint.opacity(0.15)) }
+        }
+
+        if tracks {
+            Button {
+                withAnimation(.snappy) { model.prayerLog.toggle(prayer, on: dayDate) }
+            } label: {
+                label.contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(!hasStarted && !isDone)
+            .help(isDone ? L("\(prayer.localizedTitle) als nicht verrichtet markieren")
+                  : hasStarted ? L("\(prayer.localizedTitle) abhaken") : L("Die Zeit für \(prayer.localizedTitle) hat noch nicht begonnen"))
+            .accessibilityLabel(L("\(prayer.localizedTitle), \(time?.formatted(date: .omitted, time: .shortened) ?? "")"))
+            .accessibilityValue(isDone ? L("verrichtet") : L("offen"))
+        } else {
+            label.accessibilityElement(children: .combine)
+        }
+    }
+}
+
+/// Gebetszeiten von heute klein in einer Zeile unter dem Datum; das nächste Gebet hervorgehoben, mit Countdown.
+private struct PrayerStrip: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        // Gebetstag von Fajr bis Fajr: zwischen Mitternacht und Fajr bleibt der Vortag stehen (Isha lässt sich noch abhaken).
+        if model.currentPrayerDay() != nil {
+            TimelineView(.everyMinute) { context in
+                if let day = model.currentPrayerDay(at: context.date) {
+                    let next = model.nextPrayer(after: context.date)
+                    let nextToday = next.flatMap { day.time($0.prayer) == $0.time ? $0.prayer : nil }
+                    let current = day.current(at: context.date)
+                    ViewThatFits(in: .horizontal) {
+                        strip(day, next: next, nextToday: nextToday, current: current, now: context.date, showsCountdown: true)
+                        strip(day, next: next, nextToday: nextToday, current: current, now: context.date, showsCountdown: false)
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            strip(day, next: next, nextToday: nextToday, current: current, now: context.date, showsCountdown: false)
+                        }
+                    }
+                }
+            }
+        } else {
+            HStack(spacing: 6) {
+                Image(systemName: "moon.stars")
+                SettingsLink { Text("Ort für die Gebetszeiten wählen …") }
+                    .buttonStyle(.link)
+            }
+            .font(.callout)
+            .foregroundStyle(.secondary)
+        }
+    }
+
+    private func strip(_ day: PrayerDay, next: (prayer: Prayer, time: Date)?, nextToday: Prayer?, current: Prayer?,
+                       now: Date, showsCountdown: Bool) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: "moon.stars")
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+            ForEach(Prayer.allCases) { prayer in
+                PrayerChip(prayer: prayer, time: day.time(prayer), isNext: prayer == nextToday,
+                           isCurrent: prayer == current, now: now, dayDate: day.date)
+            }
+            if model.settings.settings.prayer.tracksPrayers {
+                let done = model.prayerLog.log.count(on: day.date)
+                Text(L("\(done)/5"))
+                    .monospacedDigit()
+                    .foregroundStyle(done == 5 ? AnyShapeStyle(.green) : AnyShapeStyle(.secondary))
+                    .help(L("Heute verrichtete Gebete"))
+            }
+            if showsCountdown, let next {
+                Text(L("· \(next.prayer.localizedTitle) in \(WeeklyReview.durationText(max(Int((next.time.timeIntervalSince(now) / 60).rounded(.up)), 0)))"))
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
+            }
+        }
+        .font(.callout)
+        .fixedSize()
+    }
+}
 
 private struct EventsCard: View {
     @Environment(AppModel.self) private var model

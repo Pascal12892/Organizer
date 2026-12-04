@@ -16,6 +16,7 @@ struct RootView: View {
                 .navigationSplitViewColumnWidth(min: 190, ideal: 230, max: 320)
         } detail: {
             detail
+                .safeAreaInset(edge: .bottom, spacing: 0) { FocusBar() }
         }
         .sheet(isPresented: Bindable(model).isShowingNewNote) {
             NewNoteSheet()
@@ -49,6 +50,10 @@ struct RootView: View {
         case .calendar: CalendarView()
         case .tasks: TasksView()
         case .roadmap: RoadmapView()
+        case .plan: DayPlanView()
+        case .review: WeeklyReviewView()
+        case .focus: FocusView()
+        case .learn: LearnView()
         case .notes, .folder, nil:
             ContentUnavailableView("Nichts ausgewählt", systemImage: "sidebar.left")
         }

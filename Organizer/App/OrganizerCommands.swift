@@ -7,6 +7,11 @@ struct OrganizerCommands: Commands {
     private var vaultReady: Bool { model.vault.state == .ready }
 
     var body: some Commands {
+        CommandGroup(after: .appInfo) {
+            Button("Nach Updates suchen …") { model.updates.checkForUpdates() }
+                .disabled(!model.updates.canCheckForUpdates)
+        }
+
         CommandGroup(replacing: .newItem) {
             if model.sidebarSelection == .tasks {
                 Button("Neue Aufgabe") { model.taskInputFocusRequest += 1 }
@@ -46,9 +51,12 @@ struct OrganizerCommands: Commands {
         }
 
         CommandGroup(before: .sidebar) {
+            // Kurzbefehle bleiben fest (Roadmap immer ⌘5), auch wenn Bereiche ausgeblendet sind.
             ForEach(Array(SidebarItem.sections.enumerated()), id: \.offset) { index, item in
-                Button(item.title) { model.sidebarSelection = item }
-                    .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")))
+                if model.isVisible(item) {
+                    Button(item.title) { model.sidebarSelection = item }
+                        .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")))
+                }
             }
             Divider()
             Button("Vault neu laden") { model.reloadVault() }

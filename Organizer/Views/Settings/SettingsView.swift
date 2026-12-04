@@ -14,6 +14,9 @@ struct SettingsView: View {
             Tab("Aufgaben", systemImage: "checklist") {
                 TaskSettingsView()
             }
+            Tab("Gebet", systemImage: "moon.stars") {
+                PrayerSettingsView()
+            }
             Tab("Claude", systemImage: "sparkles") {
                 ClaudeSettingsView()
             }
@@ -104,6 +107,10 @@ private struct GeneralSettingsView: View {
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }
+
+            SectionVisibilitySection()
+
+            UpdateSection()
 
             LanguageSection()
 
@@ -246,4 +253,53 @@ private struct NotificationSettingsSection: View {
     SettingsView()
         .environment(PreviewData.model())
         .preferredColorScheme(.dark)
+}
+
+/// Updates über Sparkle: automatisch prüfen und von Hand suchen.
+private struct UpdateSection: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        let updates = model.updates
+        Section {
+            Toggle("Automatisch nach Updates suchen", isOn: Binding(
+                get: { updates.automaticallyChecks },
+                set: { updates.automaticallyChecks = $0 }
+            ))
+            LabeledContent("Installierte Version") {
+                HStack {
+                    Text(verbatim: updates.currentVersion).monospacedDigit()
+                    Button("Jetzt suchen …") { updates.checkForUpdates() }
+                        .disabled(!updates.canCheckForUpdates)
+                }
+            }
+        } header: {
+            Text("Updates")
+        } footer: {
+            Text("Einmal am Tag fragt Organizer bei GitHub nach einer neuen Version und bietet sie zum Installieren an. Dabei werden keine persönlichen Daten gesendet; jedes Update ist signiert und wird vor der Installation geprüft.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+        }
+    }
+}
+
+/// Ansichten der Seitenleiste ein- und ausblenden.
+private struct SectionVisibilitySection: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        Section {
+            ForEach(SidebarItem.optionalSections, id: \.self) { item in
+                Toggle(isOn: Binding(get: { model.isVisible(item) }, set: { model.setVisible(item, $0) })) {
+                    Label(item.title, systemImage: item.systemImage)
+                }
+            }
+        } header: {
+            Text("Ansichten in der Seitenleiste")
+        } footer: {
+            Text("Ausgeblendete Ansichten verschwinden aus Seitenleiste, Menü und Dashboard. Ihre Daten im Vault bleiben erhalten – einfach wieder einschalten.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+        }
+    }
 }

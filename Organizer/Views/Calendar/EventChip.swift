@@ -32,6 +32,9 @@ struct EventChip: View {
             }, delete: model.calendar.canModify(event) ? {
                 showsDetails = false
                 delete()
+            } : nil, save: model.calendar.canModify(event) ? { fields, futureEvents in
+                showsDetails = false
+                model.updateEvent(event, to: fields, futureEvents: futureEvents, undoManager: undoManager)
             } : nil)
         }
         .contextMenu {
@@ -133,8 +136,33 @@ struct EventDetailView: View {
     let createNote: () -> Void
     /// `nil` bei schreibgeschützten Kalendern.
     var delete: (() -> Void)?
+    /// Änderungen speichern (`futureEvents` bei Serien); `nil` bei schreibgeschützten Kalendern.
+    var save: ((CalendarService.EventFields, Bool) -> Void)?
+
+    @State private var draft: CalendarService.EventFields?
+    @State private var asksRecurringSave = false
 
     var body: some View {
+        if let draft = Binding($draft) {
+            EventEditForm(fields: draft, isRecurring: event.isRecurring, cancel: { self.draft = nil }) {
+                if event.isRecurring {
+                    asksRecurringSave = true
+                } else {
+                    save?(draft.wrappedValue, false)
+                }
+            }
+            .confirmationDialog("Möchtest du nur diesen Termin oder alle zukünftigen Termine der Serie ändern?",
+                                isPresented: $asksRecurringSave) {
+                Button("Nur diesen Termin") { save?(draft.wrappedValue, false) }
+                Button("Alle zukünftigen") { save?(draft.wrappedValue, true) }
+                Button("Abbrechen", role: .cancel) {}
+            }
+        } else {
+            details
+        }
+    }
+
+    private var details: some View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(event.title)
@@ -170,6 +198,23 @@ struct EventDetailView: View {
                     .disabled(model.vault.state != .ready)
                     .help("Legt eine Notiz an, die im Frontmatter auf diesen Termin verweist")
                 Spacer()
+                if save != nil {
+                    Button {
+                        draft = model.calendar.fields(of: event)
+                    } label: {
+                        Label("Bearbeiten", systemImage: "pencil")
+                            .labelStyle(.iconOnly)
+                    }
+                    .buttonStyle(.borderless)
+                    .keyboardShortcut("e", modifiers: [.command])
+                    .help("Termin bearbeiten (⌘E)")
+                    .accessibilityLabel("Termin bearbeiten")
+                } else {
+                    Image(systemName: "lock")
+                        .foregroundStyle(.secondary)
+                        .help("Dieser Kalender ist schreibgeschützt.")
+                        .accessibilityLabel("Schreibgeschützt")
+                }
                 if let delete {
                     Button(role: .destructive, action: delete) {
                         Label("Löschen", systemImage: "trash")
@@ -196,5 +241,80 @@ struct EventDetailView: View {
             return (event.start..<last).formatted(.interval.day().month(.wide).year())
         }
         return (event.start..<event.end).formatted(.interval.weekday(.wide).day().month(.wide).hour().minute())
+    }
+}
+
+/// Formular zum Bearbeiten eines Termins (im Popover der Details).
+struct EventEditForm: View {
+    @Environment(AppModel.self) private var model
+    @Binding var fields: CalendarService.EventFields
+    let isRecurring: Bool
+    let cancel: () -> Void
+    let save: () -> Void
+
+    private var isValid: Bool { fields.isAllDay ? fields.end >= fields.start : fields.end > fields.start }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            TextField("Titel", text: $fields.title)
+                .font(.title3.weight(.semibold))
+                .textFieldStyle(.plain)
+            Toggle("Ganztägig", isOn: Binding(
+                get: { fields.isAllDay },
+                set: { allDay in
+                    let calendar = Calendar.current
+                    fields.isAllDay = allDay
+                    if allDay {
+                        fields.start = calendar.startOfDay(for: fields.start)
+                        fields.end = max(calendar.startOfDay(for: fields.end), fields.start)
+                    } else {
+                        // Ganztägig → 9–10 Uhr am ersten Tag.
+                        fields.start = calendar.date(byAdding: .hour, value: 9, to: calendar.startOfDay(for: fields.start)) ?? fields.start
+                        fields.end = fields.start.addingTimeInterval(3600)
+                    }
+                }
+            ))
+            let components: DatePickerComponents = fields.isAllDay ? .date : [.date, .hourAndMinute]
+            DatePicker("Beginn", selection: Binding(
+                get: { fields.start },
+                set: { start in
+                    // Dauer behalten, wie in Apple Kalender.
+                    let duration = fields.end.timeIntervalSince(fields.start)
+                    fields.start = start
+                    fields.end = start.addingTimeInterval(max(duration, 0))
+                }
+            ), displayedComponents: components)
+            DatePicker("Ende", selection: $fields.end, in: fields.start..., displayedComponents: components)
+            Picker("Kalender", selection: $fields.calendarID) {
+                ForEach(model.calendar.writableCalendars) { calendar in
+                    Label {
+                        Text(calendar.title)
+                    } icon: {
+                        Image(systemName: "circle.fill").foregroundStyle(calendar.color)
+                    }
+                    .tag(calendar.id)
+                }
+            }
+            TextField("Ort", text: $fields.location)
+            TextField("Notizen", text: $fields.notes, axis: .vertical)
+                .lineLimit(2...6)
+            if isRecurring {
+                Label("Wiederholter Termin – beim Sichern fragt Organizer, ob nur dieser oder alle zukünftigen geändert werden.",
+                      systemImage: "repeat")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            HStack {
+                Spacer()
+                Button("Abbrechen", action: cancel)
+                    .keyboardShortcut(.cancelAction)
+                Button("Sichern", action: save)
+                    .keyboardShortcut(.defaultAction)
+                    .buttonStyle(.borderedProminent)
+                    .disabled(!isValid)
+            }
+        }
+        .padding(16)
+        .frame(width: 320, alignment: .leading)
     }
 }

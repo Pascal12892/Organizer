@@ -10,6 +10,8 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
     private static let prefix = "organizer."
     private static let category = "organizer.due"
     private static let doneAction = "organizer.done"
+    private static let prayerCategory = "organizer.prayer"
+    private static let prayedAction = "organizer.prayed"
     private static let maximum = 50
 
     private unowned let model: AppModel
@@ -22,8 +24,10 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
         let center = UNUserNotificationCenter.current()
         center.delegate = self
         let done = UNNotificationAction(identifier: Self.doneAction, title: L("Erledigt"), options: [])
+        let prayed = UNNotificationAction(identifier: Self.prayedAction, title: L("Gebetet"), options: [])
         center.setNotificationCategories([
             UNNotificationCategory(identifier: Self.category, actions: [done], intentIdentifiers: []),
+            UNNotificationCategory(identifier: Self.prayerCategory, actions: [prayed], intentIdentifiers: []),
         ])
         Task { await refreshAuthorization() }
     }
@@ -55,7 +59,12 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
         center.removePendingNotificationRequests(withIdentifiers: pending)
 
         let settings = model.settings.settings
-        guard settings.notifiesDueItems, authorization == .authorized || authorization == .provisional else { return }
+        guard authorization == .authorized || authorization == .provisional else { return }
+        let prayerRequests = prayerNotifications(settings.prayer)
+        guard settings.notifiesDueItems else {
+            for (_, request) in prayerRequests { try? await center.add(request) }
+            return
+        }
 
         let calendar = Calendar.current
         let now = Date.now
@@ -77,7 +86,7 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
             let id = Self.prefix + "task." + String(task.relativePath.hashValue ^ task.rawLine.hashValue)
             requests.append((fire, request(id, content, fire)))
         }
-        for project in model.roadmap.projects {
+        for project in model.isVisible(.roadmap) ? model.roadmap.projects : [] {
             for milestone in project.milestones where milestone.status != .done {
                 guard let end = milestone.end, let fire = fireDate(for: end), fire > now else { continue }
                 let content = UNMutableNotificationContent()
@@ -91,9 +100,38 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
             }
         }
 
-        for (_, request) in requests.sorted(by: { $0.0 < $1.0 }).prefix(Self.maximum) {
+        // Gebete haben Vorrang vor dem Limit, damit keines fehlt.
+        for (_, request) in prayerRequests + requests.sorted(by: { $0.0 < $1.0 }).prefix(Self.maximum - prayerRequests.count) {
             try? await center.add(request)
         }
+    }
+
+    /// Mitteilungen zu den Gebetszeiten der nächsten drei Tage. Beim Öffnen von Organizer wird neu geplant.
+    private func prayerNotifications(_ settings: PrayerSettings) -> [(Date, UNNotificationRequest)] {
+        guard settings.notifies else { return [] }
+        let calendar = Calendar.current
+        let now = Date.now
+        var result: [(Date, UNNotificationRequest)] = []
+        for offset in 0..<3 {
+            guard let date = calendar.date(byAdding: .day, value: offset, to: now),
+                  let day = model.prayerDay(for: date) else { continue }
+            for prayer in Prayer.allCases where prayer.isPrayer {
+                guard let time = day.time(prayer), time > now else { continue }
+                let content = UNMutableNotificationContent()
+                content.title = L("Zeit für \(prayer.localizedTitle)")
+                content.body = time.formatted(date: .omitted, time: .shortened)
+                    + (settings.locationName.isEmpty ? "" : " · " + settings.locationName)
+                content.sound = .default
+                content.threadIdentifier = "prayer"
+                if settings.tracksPrayers {
+                    content.categoryIdentifier = Self.prayerCategory
+                    content.userInfo = ["prayer": prayer.rawValue, "prayerTime": time.timeIntervalSince1970]
+                }
+                let id = Self.prefix + "prayer." + prayer.rawValue + "." + String(Int(time.timeIntervalSince1970))
+                result.append((time, request(id, content, time)))
+            }
+        }
+        return result
     }
 
     private func request(_ id: String, _ content: UNNotificationContent, _ date: Date) -> UNNotificationRequest {
@@ -114,7 +152,18 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
         let path = info["path"] as? String
         let line = info["line"] as? String
         let isRoadmap = info["roadmap"] != nil
+        let prayer = (info["prayer"] as? String).flatMap(Prayer.init(rawValue:))
+        let prayerTime = (info["prayerTime"] as? Double).map(Date.init(timeIntervalSince1970:))
         await MainActor.run {
+            if let prayer {
+                if action == Self.prayedAction {
+                    model.prayerLog.set(prayer, done: true, on: prayerTime ?? .now)
+                } else {
+                    model.sidebarSelection = .dashboard
+                    NSApp.activate()
+                }
+                return
+            }
             if action == Self.doneAction, let path, let line,
                let task = model.tasks.tasks.first(where: { $0.relativePath == path && $0.rawLine == line }) {
                 model.tasks.setDone(task, true, undoManager: QuickCaptureView.mainWindowUndoManager)

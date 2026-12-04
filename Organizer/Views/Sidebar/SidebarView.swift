@@ -11,7 +11,7 @@ struct SidebarView: View {
 
         List(selection: $model.sidebarSelection) {
             Section {
-                ForEach(SidebarItem.sections, id: \.self) { item in
+                ForEach(model.visibleSections, id: \.self) { item in
                     Label(item.title, systemImage: item.systemImage)
                         .badge(badge(for: item))
                         .tag(item)
@@ -43,6 +43,9 @@ struct SidebarView: View {
             let due = counts.dueToday + counts.overdue
             guard due > 0 else { return nil }
             return Text("\(due)").foregroundStyle(counts.overdue > 0 ? .red : .secondary)
+        case .learn:
+            let count = model.flashcards.studyCount
+            return count > 0 ? Text("\(count)") : nil
         default:
             return nil
         }

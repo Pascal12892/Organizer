@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Organizer</title>
+    <link>https://github.com/Pascal12892/Organizer</link>
+    <description>Updates für Organizer</description>
+    <language>de</language>
+    <item>
+      <title>Organizer 2.3</title>
+      <pubDate>Fri, 04 Dec 2026 09:38:41 GMT</pubDate>
+      <sparkle:version>230</sparkle:version>
+      <sparkle:shortVersionString>2.3</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Ansichten nach Bedarf ausblenden.</p><ul><li><b>Roadmap, Tag planen, Wochenrückblick, Fokus und Lernen</b> einzeln ausschalten: Einstellungen › Allgemein</li><li>Tastenkürzel der übrigen Ansichten bleiben gleich</li><li>Deine Daten im Vault bleiben erhalten</li></ul>]]></description>
+      <enclosure url="https://github.com/Pascal12892/Organizer/releases/download/v2.3/Organizer-2.3.dmg" type="application/octet-stream" sparkle:edSignature="V3MO2I9j1WZbcMsrLtGDcE/1YSuNreY4N2buwlWy0dMuDE2JBvwuX2iWAEpqhLkf/6DOtPGE5vxeValx5GnhBQ==" length="11255502" />
+    </item>
+    <item>
+      <title>Organizer 2.2</title>
+      <pubDate>Fri, 04 Dec 2026 09:29:50 GMT</pubDate>
+      <sparkle:version>220</sparkle:version>
+      <sparkle:shortVersionString>2.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Termine im Kalender bearbeiten und verschieben.</p><ul><li><b>Bearbeiten:</b> Termin anklicken, dann Stift (⌘E)</li><li><b>Verschieben</b> per Ziehen, auch auf andere Tage; <b>Länge</b> am unteren Rand</li><li>Bei wiederholten Terminen: nur dieser oder alle zukünftigen</li><li>Rückgängig mit ⌘Z</li></ul>]]></description>
+      <enclosure url="https://github.com/Pascal12892/Organizer/releases/download/v2.2/Organizer-2.2.dmg" type="application/octet-stream" sparkle:edSignature="u5cnlD9jFUzUE7INQbGGfwUhvRJONpaDFEIms7xeEwuSQKdkSEi+v3abiRMDvCm4dpK0Wu+bXZwEC+y74pxJBQ==" length="11245610" />
+    </item>
+    <item>
+      <title>Organizer 2.1</title>
+      <pubDate>Thu, 03 Dec 2026 22:09:50 GMT</pubDate>
+      <sparkle:version>210</sparkle:version>
+      <sparkle:shortVersionString>2.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Gebetstag von Fajr bis Fajr.</p><ul><li><b>Isha nach Mitternacht</b> lässt sich abhaken und zählt für den richtigen Tag</li><li><b>Widget „Heute“</b> wechselt ab Fajr selbst auf den neuen Tag, auch wenn Organizer nicht läuft</li><li>Widget wird zu jeder Gebetszeit und um Mitternacht aktualisiert</li></ul>]]></description>
+      <enclosure url="https://github.com/Pascal12892/Organizer/releases/download/v2.1/Organizer-2.1.dmg" type="application/octet-stream" sparkle:edSignature="An29GtVKlBVbqylnGK0bq9AxwHoZnXxiMWUjWca+T/NN15aFXMY9fq24JwpRxC+Ds0/K0z5L8OMP7gVv9MroAA==" length="11229131" />
+    </item>
+    <item>
+      <title>Organizer 2.0</title>
+      <pubDate>Wed, 02 Dec 2026 16:40:48 GMT</pubDate>
+      <sparkle:version>200</sparkle:version>
+      <sparkle:shortVersionString>2.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Organizer aktualisiert sich ab jetzt selbst.</p><ul><li><b>Automatische Updates:</b> einmal am Tag prüfen, mit einem Klick installieren</li><li><b>Nach Updates suchen …</b> im App-Menü, abschaltbar in den Einstellungen</li><li>Jedes Update ist signiert und wird vor der Installation geprüft</li></ul>]]></description>
+      <enclosure url="https://github.com/Pascal12892/Organizer/releases/download/v2.0/Organizer-2.0.dmg" type="application/octet-stream" sparkle:edSignature="Pjz4ypGM+c+chlnbdXwyg0iQcj8oflFHqaBo8FGBGxzPKxxNcypZh69KPRaENGfsFX3z6fhfflEaKotfPe4hBA==" length="11139071" />
+    </item>
+  </channel>
+</rss>

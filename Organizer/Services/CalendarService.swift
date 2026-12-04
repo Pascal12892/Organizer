@@ -209,6 +209,53 @@ final class CalendarService {
         return event.eventIdentifier
     }
 
+    /// Was sich an einem Termin bearbeiten lässt.
+    struct EventFields: Equatable {
+        var title: String
+        var start: Date
+        var end: Date
+        var isAllDay: Bool
+        var calendarID: String
+        var location: String
+        var notes: String
+    }
+
+    /// Aktueller Stand eines Termins zum Bearbeiten (`nil`, wenn er nicht mehr existiert).
+    func fields(of info: CalendarEventInfo) -> EventFields? {
+        guard let event = ekEvent(for: info) else { return nil }
+        return EventFields(title: event.title ?? "", start: event.startDate, end: event.endDate, isAllDay: event.isAllDay,
+                           calendarID: event.calendar.calendarIdentifier, location: event.location ?? "", notes: event.notes ?? "")
+    }
+
+    /// Ändert einen Termin. Bei Serien entscheidet `futureEvents`, ob nur dieses Vorkommen oder auch alle folgenden
+    /// geändert werden – wie in Apple Kalender. Gibt den Termin im neuen Stand zurück (für Rückgängig).
+    @discardableResult
+    func updateEvent(_ info: CalendarEventInfo, to fields: EventFields, futureEvents: Bool = false) throws -> CalendarEventInfo {
+        guard let event = ekEvent(for: info) else {
+            throw CocoaError(.fileNoSuchFile, userInfo: [NSLocalizedDescriptionKey: L("Der Termin existiert nicht mehr.")])
+        }
+        guard event.calendar.allowsContentModifications else {
+            throw CocoaError(.fileWriteNoPermission, userInfo: [NSLocalizedDescriptionKey: L("Der Kalender „\(event.calendar.title)“ ist schreibgeschützt.")])
+        }
+        guard fields.end > fields.start || (fields.isAllDay && fields.end >= fields.start) else {
+            throw CocoaError(.validationInvalidDate, userInfo: [NSLocalizedDescriptionKey: L("Das Ende muss nach dem Beginn liegen.")])
+        }
+        event.title = fields.title.trimmingCharacters(in: .whitespaces).isEmpty ? L("Ohne Titel") : fields.title
+        event.isAllDay = fields.isAllDay
+        event.startDate = fields.start
+        event.endDate = fields.end
+        event.location = fields.location.isEmpty ? nil : fields.location
+        event.notes = fields.notes.isEmpty ? nil : fields.notes
+        if fields.calendarID != event.calendar.calendarIdentifier {
+            guard let calendar = store.calendar(withIdentifier: fields.calendarID), calendar.allowsContentModifications else {
+                throw CocoaError(.fileNoSuchFile, userInfo: [NSLocalizedDescriptionKey: L("Der Kalender existiert nicht mehr.")])
+            }
+            event.calendar = calendar
+        }
+        try store.save(event, span: futureEvents && event.hasRecurrenceRules ? .futureEvents : .thisEvent, commit: true)
+        return Self.info(event)
+    }
+
     /// Darf der Termin geändert bzw. gelöscht werden?
     func canModify(_ info: CalendarEventInfo) -> Bool {
         calendar(withID: info.calendarID)?.allowsModifications ?? false

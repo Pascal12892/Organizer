@@ -101,12 +101,14 @@ public struct TaskSection: Identifiable, Sendable, Hashable {
 public enum TaskGrouping {
     /// Reihenfolge innerhalb einer Gruppe: Datum, dann Priorität, dann Titel.
     static func sorted(_ tasks: [TaskItem]) -> [TaskItem] {
-        tasks.sorted { lhs, rhs in
-            let l = lhs.relevantDate ?? .distantFuture, r = rhs.relevantDate ?? .distantFuture
-            if l != r { return l < r }
-            if lhs.priority != rhs.priority { return lhs.priority > rhs.priority }
-            return lhs.title.localizedStandardCompare(rhs.title) == .orderedAscending
-        }
+        tasks.sorted(by: precedes)
+    }
+
+    static func precedes(_ lhs: TaskItem, _ rhs: TaskItem) -> Bool {
+        let l = lhs.relevantDate ?? .distantFuture, r = rhs.relevantDate ?? .distantFuture
+        if l != r { return l < r }
+        if lhs.priority != rhs.priority { return lhs.priority > rhs.priority }
+        return lhs.title.localizedStandardCompare(rhs.title) == .orderedAscending
     }
 
     public static func isOverdue(_ task: TaskItem, now: Date = .now, calendar: Calendar = .current) -> Bool {

@@ -11,6 +11,11 @@ final class AppModel {
     let notes: NotesViewModel
     let calendar: CalendarService
     let tasks: TaskService
+    let focus: FocusService
+    let location: LocationService
+    let prayerLog: PrayerLogStore
+    let flashcards: FlashcardService
+    let updates: UpdateService
     let folderLinks: FolderLinkService
     let roadmap: RoadmapService
     let reminders: RemindersSyncService
@@ -33,6 +38,8 @@ final class AppModel {
     /// Noch nicht gespeicherte Eingaben. Bleiben beim Wechsel zwischen Bereichen erhalten,
     /// nicht aber beim Beenden der App (nur im Arbeitsspeicher).
     var taskDraft = EntryDraft()
+    /// Angefangene Gedanken im Wochenrückblick, pro Woche (z. B. `2026-W49`). Nur im Arbeitsspeicher.
+    var reviewDrafts: [String: String] = [:]
     var dashboardDraft = EntryDraft()
 
     init(settings: SettingsStore, vault: VaultService, calendar: CalendarService) {
@@ -40,6 +47,11 @@ final class AppModel {
         self.vault = vault
         self.calendar = calendar
         self.tasks = TaskService(vault: vault, settings: settings)
+        self.focus = FocusService(vault: vault, settings: settings)
+        self.location = LocationService(settings: settings)
+        self.prayerLog = PrayerLogStore(fileURL: settings.isPersistent ? PrayerLogStore.defaultFileURL : nil)
+        self.flashcards = FlashcardService(vault: vault, settings: settings)
+        self.updates = UpdateService(enabled: settings.isPersistent)
         self.folderLinks = FolderLinkService(vault: vault, settings: settings)
         self.roadmap = RoadmapService(vault: vault)
         self.reminders = RemindersSyncService(vault: vault, settings: settings)
@@ -60,6 +72,9 @@ final class AppModel {
         guard !started else { return }
         started = true
         registerQuickCaptureHotKey()
+        location.refreshIfNeeded()
+        startWatchingWidgetActions()
+        startDayChangeUpdates()
         Task { await restoreVault() }
     }
 
@@ -172,6 +187,24 @@ final class AppModel {
     }
 
     // MARK: - Navigation
+
+    /// Ist der Bereich eingeblendet? (Einstellungen › Allgemein › Bereiche)
+    func isVisible(_ item: SidebarItem) -> Bool {
+        guard let key = item.settingsKey else { return true }
+        return !settings.settings.hiddenSections.contains(key)
+    }
+
+    var visibleSections: [SidebarItem] { SidebarItem.sections.filter(isVisible) }
+
+    func setVisible(_ item: SidebarItem, _ visible: Bool) {
+        guard let key = item.settingsKey else { return }
+        settings.update {
+            if visible { $0.hiddenSections.remove(key) } else { $0.hiddenSections.insert(key) }
+        }
+        if !visible, sidebarSelection == item { sidebarSelection = .dashboard }
+        if !visible, item == .focus { focus.stop() }
+        notifications.scheduleUpdate()
+    }
 
     /// ⌘F: In den Notizen deren Suchfeld, sonst die Suche über alles.
     func focusSearch() {
@@ -291,10 +324,43 @@ final class AppModel {
         reloadVault()
     }
 
+    // MARK: - Gebetszeiten
+
+    /// Gebetszeiten eines Tages, sofern eingeschaltet und ein Ort eingetragen ist. Zwischengespeichert pro Tag und Einstellung.
+    func prayerDay(for date: Date) -> PrayerDay? {
+        let settings = settings.settings.prayer
+        guard settings.isEnabled, settings.hasLocation else { return nil }
+        let key = PrayerKey(day: Calendar.current.startOfDay(for: date), settings: settings.calculationKey)
+        return prayerMemo(key) { PrayerCalculator.day(for: date, settings: settings) }
+    }
+
+    /// Tagesbeginn des Gebetstags, in dem `now` liegt (Fajr bis Fajr): vor Fajr noch der Vortag,
+    /// damit z. B. Isha nach Mitternacht für den richtigen Tag zählt. Ohne Gebetszeiten: der Kalendertag.
+    func prayerDate(at now: Date = .now) -> Date {
+        let settings = settings.settings.prayer
+        guard settings.isEnabled, settings.hasLocation else { return Calendar.current.startOfDay(for: now) }
+        return PrayerCalculator.prayerDate(for: now, settings: settings)
+    }
+
+    /// Die Gebete des laufenden Gebetstags.
+    func currentPrayerDay(at now: Date = .now) -> PrayerDay? {
+        prayerDay(for: prayerDate(at: now))
+    }
+
+    /// Das nächste Gebet ab jetzt – heute oder Fajr morgen.
+    func nextPrayer(after now: Date = .now) -> (prayer: Prayer, time: Date)? {
+        if let next = prayerDay(for: now)?.next(after: now) { return next }
+        guard let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: now),
+              let fajr = prayerDay(for: tomorrow)?.time(.fajr) else { return nil }
+        return (.fajr, fajr)
+    }
+
+    private struct PrayerKey: Equatable { let day: Date; let settings: [String] }
+    @ObservationIgnored private let prayerMemo = Memo<PrayerKey, PrayerDay>()
+
     // MARK: - Widgets und Links
 
-    /// Schreibt den Stand für die Widgets und lädt sie neu. Ohne App Group (z. B. ohne Team in Xcode)
-    /// passiert nichts – die Widgets zeigen dann einen Hinweis.
+    /// Schreibt den Stand für die Widgets (gemeinsamer Ordner, siehe `WidgetSnapshot.sharedDirectory`) und lädt sie neu.
     func publishWidgetSnapshot() {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: .now)
@@ -308,30 +374,116 @@ final class AppModel {
         let snapshot = WidgetSnapshot(
             generated: .now,
             tasks: due.prefix(20).map {
-                .init(title: $0.displayTitle, due: $0.relevantDate, isOverdue: TaskGrouping.isOverdue($0), area: $0.area, priority: $0.priority.rawValue)
+                .init(title: $0.displayTitle, due: $0.relevantDate, isOverdue: TaskGrouping.isOverdue($0), area: $0.area,
+                      priority: $0.priority.rawValue, relativePath: $0.relativePath, rawLine: $0.rawLine)
             },
             openTaskCount: tasks.counts.open,
             events: events.prefix(20).map { event in
                 let info = self.calendar.calendar(withID: event.calendarID)
                 return .init(title: event.title, start: event.start, end: event.end, isAllDay: event.isAllDay,
                              color: info?.hex ?? "#007AFF", calendar: info?.title ?? "")
-            }
+            },
+            prayers: widgetPrayers(),
+            prayerDay: PrayerLog.key(for: prayerDate()),
+            prayerSettings: settings.settings.prayer.tracksPrayers ? settings.settings.prayer : nil
         )
         do {
             try snapshot.save()
             WidgetCenter.shared.reloadAllTimelines()
         } catch {
-            // Bewusst still: Ohne Team/App Group gibt es keinen gemeinsamen Container. Die App funktioniert trotzdem.
+            // Bewusst still: Ohne Widgets funktioniert die App genauso; die Widgets zeigen dann einen Hinweis.
         }
     }
+
+    /// Gebete von heute für das Widget „Heute“ (nur wenn Gebetszeiten und Abhaken an sind).
+    private func widgetPrayers() -> [WidgetSnapshot.PrayerEntry]? {
+        let settings = settings.settings.prayer
+        guard settings.tracksPrayers, let day = currentPrayerDay() else { return nil }
+        return Prayer.allCases.filter(\.isPrayer).compactMap { prayer in
+            day.time(prayer).map {
+                .init(prayer: prayer.rawValue, title: prayer.localizedTitle, time: $0, isDone: prayerLog.isDone(prayer, on: day.date))
+            }
+        }
+    }
+
+    /// Haken aus dem Widget übernehmen: Aufgaben im Vault abhaken, Gebete ins Protokoll.
+    /// Nicht gefundene Aufgaben (inzwischen geändert oder schon erledigt) werden verworfen.
+    func processWidgetActions() {
+        guard let queue = WidgetActionQueue.shared, vault.state == .ready else { return }
+        let actions = queue.load()
+        guard !actions.isEmpty else { return }
+        for action in actions {
+            switch action.kind {
+            case .completeTask(let path, let rawLine):
+                if let task = tasks.tasks.first(where: { $0.relativePath == path && $0.rawLine == rawLine }), task.isOpen {
+                    tasks.setDone(task, true, undoManager: nil)
+                }
+            case .setPrayer(let raw, let day, let done):
+                guard let prayer = Prayer(rawValue: raw),
+                      let date = OrganizerDateFormat.parse(day) else { continue }
+                prayerLog.set(prayer, done: done, on: date)
+            }
+        }
+        do {
+            try queue.remove(Set(actions.map(\.id)))
+        } catch {
+            writeError = L("Haken aus dem Widget konnten nicht übernommen werden: \(localizedMessage(error))")
+        }
+        publishWidgetSnapshot()
+    }
+
+    /// Schreibt die Widget-Daten neu, wenn ein Gebet beginnt, ein neuer Gebetstag (Fajr) oder ein neuer Kalendertag
+    /// (Aufgaben „Heute“) anfängt – damit Widget und Mitteilungen auch ohne andere Änderungen aktuell bleiben.
+    func startDayChangeUpdates() {
+        guard dayChangeTask == nil else { return }
+        dayChangeTask = Task { [weak self] in
+            while !Task.isCancelled {
+                guard let self else { return }
+                let now = Date.now
+                let calendar = Calendar.current
+                let midnight = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)) ?? now.addingTimeInterval(3600)
+                let prayer = self.settings.settings.prayer
+                let prayerChange = prayer.isEnabled && prayer.hasLocation ? PrayerCalculator.nextChange(after: now, settings: prayer) : nil
+                // Höchstens eine Stunde schlafen: Uhrzeit oder Einstellungen können sich ändern.
+                let next = min(midnight, prayerChange ?? .distantFuture, now.addingTimeInterval(3600))
+                try? await Task.sleep(for: .seconds(max(next.timeIntervalSince(now), 1) + 1))
+                guard !Task.isCancelled else { return }
+                self.publishWidgetSnapshot()
+                if next == midnight || next == prayerChange { self.notifications.scheduleUpdate() }
+            }
+        }
+    }
+    @ObservationIgnored private var dayChangeTask: Task<Void, Never>?
+
+    /// Prüft regelmäßig, ob im Widget etwas abgehakt wurde (die Datei ändert sich dann).
+    func startWatchingWidgetActions() {
+        guard widgetWatcher == nil, let queue = WidgetActionQueue.shared else { return }
+        widgetWatcher = Task { [weak self] in
+            var lastChange: Date?
+            while !Task.isCancelled {
+                let modified = (try? queue.url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate
+                if let modified, modified != lastChange {
+                    lastChange = modified
+                    self?.processWidgetActions()
+                }
+                try? await Task.sleep(for: .seconds(2))
+            }
+        }
+    }
+    @ObservationIgnored private var widgetWatcher: Task<Void, Never>?
 
     /// Links aus Widgets und Mitteilungen: organizer://tasks, organizer://calendar, organizer://roadmap
     func handle(_ url: URL) {
         guard url.scheme == "organizer" else { return }
+        defer { if let selection = sidebarSelection, !isVisible(selection) { sidebarSelection = .dashboard } }
         switch url.host() {
         case "tasks": sidebarSelection = .tasks
         case "calendar": sidebarSelection = .calendar
         case "roadmap": sidebarSelection = .roadmap
+        case "plan": sidebarSelection = .plan
+        case "review": sidebarSelection = .review
+        case "focus": sidebarSelection = .focus
+        case "learn": sidebarSelection = .learn
         case "notes": sidebarSelection = .notes
         default: sidebarSelection = .dashboard
         }
@@ -405,8 +557,8 @@ final class AppModel {
         undoManager.setActionName(name)
     }
 
-    /// Dauer eines Zeitblocks, wenn eine Aufgabe in die Zeitleiste gezogen wird.
-    static let timeBlockDuration: TimeInterval = 3600
+    /// Dauer eines Zeitblocks, wenn eine Aufgabe in die Zeitleiste gezogen wird (Einstellung, Standard 1 Stunde).
+    var timeBlockDuration: TimeInterval { TimeInterval(max(settings.settings.timeBlockMinutes, 15) * 60) }
 
     /// Aufgaben in die Zeitleiste gezogen: je Aufgabe ein Zeitblock im Apple Kalender, mehrere hintereinander.
     /// Die Aufgabe im Vault bleibt unverändert. Der Termin verlinkt auf die Notiz in Obsidian.
@@ -421,7 +573,7 @@ final class AppModel {
         }
         var begin = start
         for task in dropped {
-            let end = begin.addingTimeInterval(Self.timeBlockDuration)
+            let end = begin.addingTimeInterval(timeBlockDuration)
             let url = vault.vaultName.flatMap { ObsidianURL.open(vaultName: $0, relativePath: task.relativePath) }
             do {
                 try createEvent(title: task.title.isEmpty ? L("Ohne Titel") : task.displayTitle, start: begin, end: end, isAllDay: false,
@@ -434,6 +586,39 @@ final class AppModel {
             begin = end
         }
         return true
+    }
+
+    /// Termin ändern; ⌘Z stellt den alten Stand wieder her, ⇧⌘Z wiederholt die Änderung.
+    @discardableResult
+    func updateEvent(_ event: CalendarEventInfo, to fields: CalendarService.EventFields, futureEvents: Bool = false,
+                     actionName: String? = nil, undoManager: UndoManager?) -> CalendarEventInfo? {
+        guard let old = calendar.fields(of: event) else {
+            writeError = L("Der Termin existiert nicht mehr.")
+            return nil
+        }
+        guard old != fields else { return event }
+        do {
+            let updated = try calendar.updateEvent(event, to: fields, futureEvents: futureEvents)
+            let name = actionName ?? L("Termin ändern")
+            undoManager?.registerUndo(withTarget: self) { model in
+                model.updateEvent(updated, to: old, futureEvents: futureEvents, actionName: name, undoManager: undoManager)
+            }
+            undoManager?.setActionName(name)
+            return updated
+        } catch {
+            writeError = L("Termin konnte nicht geändert werden: \(localizedMessage(error))")
+            return nil
+        }
+    }
+
+    /// Termin in der Zeitleiste verschoben bzw. in der Länge geändert.
+    func moveEvent(_ event: CalendarEventInfo, startBy startDelta: TimeInterval, endBy endDelta: TimeInterval,
+                   futureEvents: Bool = false, undoManager: UndoManager?) {
+        guard var fields = calendar.fields(of: event) else { return }
+        fields.start = fields.start.addingTimeInterval(startDelta)
+        fields.end = max(fields.end.addingTimeInterval(endDelta), fields.start.addingTimeInterval(15 * 60))
+        updateEvent(event, to: fields, futureEvents: futureEvents,
+                    actionName: startDelta == endDelta ? L("Termin verschieben") : L("Termindauer ändern"), undoManager: undoManager)
     }
 
     /// Termin löschen; Einzeltermine lassen sich mit ⌘Z wiederherstellen.

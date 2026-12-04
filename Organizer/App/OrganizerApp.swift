@@ -15,9 +15,21 @@ struct OrganizerApp: App {
                     model.publishWidgetSnapshot()
                     model.reminders.scheduleSync()
                 }
+                // Haken aus dem Widget übernehmen, sobald der Vault bereit ist.
+                .onChange(of: model.vault.state) { if model.vault.state == .ready { model.processWidgetActions() } }
+                .onChange(of: model.prayerLog.log) { model.publishWidgetSnapshot() }
                 .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
                     model.reminders.scheduleSync()
+                    model.notifications.scheduleUpdate()
+                    model.location.refreshIfNeeded()
+                    model.processWidgetActions()
                 }
+                .onChange(of: model.settings.settings.prayer) {
+                    model.notifications.scheduleUpdate()
+                    model.publishWidgetSnapshot()
+                }
+                .onChange(of: model.settings.settings.prayer.usesCurrentLocation) { model.location.refreshIfNeeded(force: true) }
+                .onChange(of: model.settings.settings.prayer.isEnabled) { model.location.refreshIfNeeded(force: true) }
                 .onChange(of: model.calendar.revision) { model.publishWidgetSnapshot() }
                 .onOpenURL { model.handle($0) }
 
@@ -40,8 +52,19 @@ struct OrganizerApp: App {
             MenuBarView()
                 .environment(model)
         } label: {
-            Image(L("MenuBarIcon"))
-                .accessibilityLabel("Organizer")
+            // Während einer Fokus-Sitzung steht die Restzeit neben dem Symbol.
+            if model.focus.isRunning {
+                HStack(spacing: 4) {
+                    Image(systemName: model.focus.isPaused ? "pause.circle"
+                          : model.focus.session?.phase.isBreak == true ? "cup.and.saucer" : "timer")
+                    Text(FocusService.clock(model.focus.remaining))
+                        .monospacedDigit()
+                }
+                .accessibilityLabel(L("Fokus, noch \(FocusService.clock(model.focus.remaining))"))
+            } else {
+                Image(L("MenuBarIcon"))
+                    .accessibilityLabel("Organizer")
+            }
         }
         .menuBarExtraStyle(.window)
     }

@@ -64,10 +64,13 @@ Organizer selbst braucht dafür keinen Internetzugang.
   (abschaltbar unter Einstellungen › Allgemein).
 - **Mitteilungen:** Erinnerung am Fälligkeitstag zur gewählten Uhrzeit, für Aufgaben und Meilensteine.
   In der Mitteilung lässt sich eine Aufgabe direkt abhaken.
-- **Widgets:** „Heutige Aufgaben“ und „Nächste Termine“ für den Schreibtisch und die Mitteilungszentrale.
-  Die App schreibt dafür einen kleinen Auszug in einen gemeinsamen App-Group-Container.
-  **Voraussetzung:** In Xcode unter *Signing & Capabilities* für beide Targets (Organizer, OrganizerWidgets)
-  dein Team auswählen. Ohne Team gibt es keine gültige App Group, die Widgets zeigen dann nur einen Hinweis.
+- **Widgets:** „Heute“ (Aufgaben und Gebete zum Abhaken), „Heutige Aufgaben“ und „Nächste Termine“.
+  App und Widget tauschen sich über den Ordner `~/Library/Application Support/Organizer Widget/` aus
+  (`widget-snapshot.json`, `widget-actions.json`); beide haben dafür eine Sandbox-Ausnahme
+  (`temporary-exception.files.home-relative-path.read-write`). Eine App Group ginge nur mit Team-ID –
+  ohne Apple-Entwicklerkonto lehnt macOS den Zugriff des Widgets auf den Gruppen-Container ab.
+  Haken im Widget landen in `widget-actions.json`; Organizer übernimmt sie innerhalb weniger Sekunden
+  bzw. beim nächsten Start in den Vault.
 
 ## Tastatur
 
@@ -96,6 +99,25 @@ alles andere läuft über `L("…")`. Daten im Vault (Frontmatter-Schlüssel, St
 `Scripts/package-app.sh` baut eine universelle App (Apple Silicon und Intel) mit eingebautem MCP-Server und packt sie
 mit Kurzanleitung in ein DMG. Ohne Apple-Entwicklerkonto ist sie nur lokal signiert: Empfänger müssen sie einmal unter
 Systemeinstellungen › Datenschutz & Sicherheit › „Trotzdem öffnen“ freigeben. Voraussetzung: macOS 26.
+
+### Updates (Sparkle)
+
+Ab 2.0 sucht Organizer täglich über [Sparkle](https://sparkle-project.org) nach Updates. Die App selbst bleibt ohne
+Netzwerkrecht: Prüfen und Laden erledigt Sparkles Download-Dienst, Installieren der Installer-Dienst (beide als XPC im
+Framework). Die Update-Liste ist `appcast.xml` im Repository (`SUFeedURL` zeigt auf die Datei in `main`).
+
+Neue Version veröffentlichen:
+
+1. `MARKETING_VERSION` und **`CURRENT_PROJECT_VERSION`** erhöhen (Build-Nummer, z. B. 2.1 → 210) – Sparkle vergleicht sie.
+2. `Scripts/package-app.sh` baut `dist/Organizer-<Version>.dmg`.
+3. GitHub-Release `v<Version>` mit der DMG anlegen.
+4. `Scripts/release-update.sh <Version> <Notizen.md>` signiert die DMG und trägt sie in `appcast.xml` ein;
+   die Datei committen und auf `main` pushen. Erst dann sehen Nutzer das Update.
+
+Der private EdDSA-Schlüssel liegt im Schlüsselbund (Konto `de.pascallupo.Organizer`, erzeugt mit Sparkles
+`generate_keys`), der öffentliche als `SUPublicEDKey` in `Organizer/Info.plist`. **Schlüssel sichern** (z. B. mit
+`generate_keys --account de.pascallupo.Organizer -x <Datei>` in einen Passwortmanager): Ohne ihn lassen sich keine
+Updates mehr signieren, die bestehende Installationen annehmen.
 
 ## Technik in Kürze
 

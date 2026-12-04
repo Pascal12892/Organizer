@@ -39,18 +39,39 @@ App von Apple anfühlt.
 - **Kalender** – Tag, Woche, Monat aus dem Apple Kalender; Termine anlegen; fällige Aufgaben per Drag and Drop verschieben;
   Aufgaben in die Zeitleiste ziehen legt einen Zeitblock im Apple Kalender an.
 - **Roadmap** – Projekte mit Meilensteinen als Zeitleiste, Fortschritt aus den Aufgaben.
+- **Tag planen** – Liegengebliebenes, heute Fälliges und Vorschläge neben dem Tag im Kalender. Aufgaben in die Zeitleiste
+  ziehen blockt Zeit, oben steht, wie viel von der Arbeitszeit noch frei ist. Umschaltbar auf morgen.
+- **Wochenrückblick** – Erledigtes nach Bereichen, Liegengebliebenes, nächste Woche, Projekte ohne nächsten Schritt und
+  Fokuszeit pro Tag. Mit eigenen Gedanken als Notiz in `_Organizer/Rückblicke/2026-W49.md` speichern.
+- **Fokus mit Pomodoro** – eigene Längen für Fokus, kurze und lange Pause, Runden bis zur langen Pause, Vorlagen
+  (25/5/15, 50/10/30 …). Hintergrundklang: Regen, Meeresrauschen, weißes, rosa oder braunes Rauschen (von Organizer
+  erzeugt, ohne Internet) oder eigene Musik: einfach in `Musik › Organizer` legen oder auf die Fokus-Ansicht ziehen,
+  z. B. freie CC0-Lofi-Musik. Start an jeder Aufgabe,
+  Restzeit unten im Fenster und in der Menüleiste. Fokuszeit landet in `_Organizer/Fokus/<Monat>.md`.
+- **Gebetszeiten** (optional) – Fajr, Dhuhr, Asr, Maghrib und Isha offline berechnet: Ort über den Ortungsdienst des Mac
+  (sonst der zuletzt bekannte) oder eine Stadt bzw. Koordinaten; Methoden wie Diyanet, Muslim World League, Umm al-Qura,
+  Asr nach Standard oder Hanafi, Sommerregel und eigene Korrekturen. Klein im Dashboard, in der Menüleiste, als Linien
+  in Kalender und „Tag planen“ und auf Wunsch als Mitteilung. Verrichtete Gebete abhaken (Dashboard, Menüleiste oder
+  „Gebetet“ in der Mitteilung) – gespeichert nur auf deinem Mac, nicht im Vault.
+- **Lernen mit Karteikarten** – Wiederholung in wachsenden Abständen (Nochmal / Schwer / Gut / Leicht, Tasten 1–4).
+  Karten stehen in Notizen mit `#flashcards` als `Frage::Antwort` (beide Richtungen `:::`, mehrzeilig mit `?`) – im Format
+  des Obsidian-Plugins „Spaced Repetition“, der Lernstand als Kommentar direkt hinter der Karte. Neue Karten per Dialog,
+  Import aus Anki („Notizen als Klartext“), Tageslimit für neue Karten.
+- **Ansichten nach Bedarf** – Roadmap, Tag planen, Wochenrückblick, Fokus und Lernen lassen sich unter
+  Einstellungen › Allgemein einzeln ausblenden; die Daten bleiben im Vault.
 - **Mac-Ordner pro Thema** – Projektordner vom Schreibtisch mit einem Thema verknüpfen.
 - **Schnellerfassung** – mit ⌃⌥ Leertaste aus jeder App: „Hausarbeit bis Freitag #uni !!“ wird eine Aufgabe mit Datum,
   Bereich und Priorität.
 - **Apple Erinnerungen** (optional) – Aufgaben mit Datum auch auf dem iPhone; Abhaken dort landet wieder im Markdown.
-- **Menüleiste, Mitteilungen, Widgets** – heute auf einen Blick, Erinnerung am Fälligkeitstag.
+- **Menüleiste, Mitteilungen, Widgets** – heute auf einen Blick, Erinnerung am Fälligkeitstag. Im Widget „Heute“
+  lassen sich Aufgaben und Gebete direkt auf dem Schreibtisch abhaken.
 - **Claude** (optional) – über [MCP](https://modelcontextprotocol.io) mit Claude Code oder Claude Desktop: Claude legt
   Notizen, Aufgaben und Termine an – über dein eigenes Claude-Abo, Organizer selbst bleibt offline.
 - **Deutsch, English, العربية** – umschaltbar in den Einstellungen.
 
 ## Download
 
-Die aktuelle Version gibt es unter [**Releases**](../../releases) als `Organizer-<Version>.dmg`.
+Die aktuelle Version gibt es unter [**Releases**](../../releases) als `Organizer-<Version>.dmg`. Ab Version 2.0 meldet sich Organizer selbst, wenn es ein Update gibt.
 
 **Voraussetzung:** macOS 26 oder neuer, Apple Silicon oder Intel.
 
@@ -65,12 +86,16 @@ Die aktuelle Version gibt es unter [**Releases**](../../releases) als `Organizer
 3. **Kalender, Erinnerungen, Mitteilungen** – erlauben, wenn macOS fragt (alles optional).
 4. **Sprache** – Einstellungen (⌘,) › Allgemein › Sprache.
 
-Wichtige Tastenkürzel: ⌘1–⌘5 Bereiche · ⌘N neu · ⌘F suchen · ⌘E bearbeiten · ⌃⌥ Leertaste Schnellerfassung · ⌘Z rückgängig.
+Wichtige Tastenkürzel: ⌘1–⌘9 Bereiche · ⌘N neu · ⌘F suchen · ⌘E bearbeiten · ⌃⌥ Leertaste Schnellerfassung · ⌘Z rückgängig.
 
 ## Datenschutz
 
-- Organizer arbeitet **vollständig lokal** und hat **keinen Internetzugang** (App-Sandbox ohne Netzwerkrecht).
-- Zugriff nur auf Ordner, die du ausdrücklich auswählst, und – wenn du es erlaubst – auf Kalender und Erinnerungen.
+- Organizer arbeitet **vollständig lokal**; die App selbst hat **keinen Internetzugang** (App-Sandbox ohne Netzwerkrecht).
+- **Einzige Ausnahme: Updates.** Einmal am Tag fragt Sparkles Update-Dienst bei GitHub nach einer neuen Version
+  (`appcast.xml`) und lädt sie auf Wunsch. Dabei werden keine persönlichen Daten gesendet; abschaltbar unter
+  Einstellungen › Allgemein › Updates.
+- Zugriff nur auf Ordner, die du ausdrücklich auswählst, auf `Musik › Organizer` und – wenn du es erlaubst – auf Kalender,
+  Erinnerungen und den Standort (nur für die Gebetszeiten; er bleibt auf deinem Mac).
 - Keine Analyse, keine Telemetrie, kein Account.
 - Die optionale Claude-Anbindung läuft über die Claude-App bzw. Claude Code mit deinem eigenen Konto; Organizer
   sendet selbst nichts.
@@ -98,7 +123,15 @@ Mehr dazu in [Docs/ENTWICKLUNG.md](Docs/ENTWICKLUNG.md).
 
 ## Lizenz
 
-[MIT](LICENSE) © 2026 Pascal Lupo. Verwendete Open-Source-Komponenten: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+[PolyForm Noncommercial 1.0.0](LICENSE) © 2026 Pascal Lupo.
+
+- **Erlaubt:** Organizer privat, im Studium, in der Forschung und in gemeinnützigen Organisationen nutzen, den Code
+  lesen, ändern und nicht-kommerziell weitergeben (mit dieser Lizenz und dem Hinweis „Required Notice“).
+- **Nicht erlaubt:** Organizer oder darauf aufbauende Software verkaufen oder kommerziell einsetzen.
+  Für eine kommerzielle Lizenz bitte über GitHub melden.
+- Bis einschließlich Version 1.6 stand Organizer unter der MIT-Lizenz; für diese älteren Versionen gilt sie weiter.
+
+Verwendete Open-Source-Komponenten: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Organizer ist ein unabhängiges Projekt und steht in keiner Verbindung zu Obsidian, Apple oder Anthropic.
 
@@ -116,4 +149,4 @@ No server, no cloud, no account – and no network access at all.
 - Choose your vault with *File › Open Vault …* (⇧⌘O). Switch the language to English in *Settings › General › Language*.
 - Optional: sync tasks with Apple Reminders, connect Claude Code or Claude Desktop via MCP.
 
-Licensed under the [MIT License](LICENSE).
+Licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE): free for personal, educational, research and nonprofit use; no commercial use or resale. Versions up to and including 1.6 were released under the MIT License.

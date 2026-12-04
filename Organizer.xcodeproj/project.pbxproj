@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		AB0000000000000000000301 /* OrganizerCore in Frameworks */ = {isa = PBXBuildFile; productRef = AB0000000000000000000A02 /* OrganizerCore */; };
 		AB0000000000000000000305 /* OrganizerCore in Frameworks */ = {isa = PBXBuildFile; productRef = AB0000000000000000000A03 /* OrganizerCore */; };
+		AB0000000000000000000310 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = AB0000000000000000000A05 /* Sparkle */; };
 		AB0000000000000000000306 /* OrganizerWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000103 /* OrganizerWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
@@ -84,6 +85,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AB0000000000000000000301 /* OrganizerCore in Frameworks */,
+				AB0000000000000000000310 /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -148,6 +150,7 @@
 			name = Organizer;
 			packageProductDependencies = (
 				AB0000000000000000000A02 /* OrganizerCore */,
+				AB0000000000000000000A05 /* Sparkle */,
 			);
 			productName = Organizer;
 			productReference = AB0000000000000000000101 /* Organizer.app */;
@@ -207,6 +210,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				AB0000000000000000000A01 /* XCLocalSwiftPackageReference "Packages/OrganizerCore" */,
+				AB0000000000000000000A04 /* XCRemoteSwiftPackageReference "Sparkle" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = AB0000000000000000000402 /* Products */;
@@ -316,7 +320,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 230;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -327,13 +331,15 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Organizer;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Organizer zeigt deine Termine neben Notizen und Aufgaben und legt auf Wunsch neue Termine an.";
+				INFOPLIST_KEY_NSLocationUsageDescription = "Organizer berechnet die Gebetszeiten für deinen aktuellen Ort. Der Standort bleibt auf deinem Mac.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Organizer berechnet die Gebetszeiten für deinen aktuellen Ort. Der Standort bleibt auf deinem Mac.";
 				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "Organizer gleicht deine Aufgaben mit Apple Erinnerungen ab, damit du sie auch auf dem iPhone siehst und abhaken kannst.";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Pascal Lupo · MIT-Lizenz";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Pascal Lupo · PolyForm Noncommercial 1.0.0";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.3;
 				PRODUCT_BUNDLE_IDENTIFIER = de.pascallupo.Organizer;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -352,7 +358,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 230;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -363,13 +369,15 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Organizer;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Organizer zeigt deine Termine neben Notizen und Aufgaben und legt auf Wunsch neue Termine an.";
+				INFOPLIST_KEY_NSLocationUsageDescription = "Organizer berechnet die Gebetszeiten für deinen aktuellen Ort. Der Standort bleibt auf deinem Mac.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Organizer berechnet die Gebetszeiten für deinen aktuellen Ort. Der Standort bleibt auf deinem Mac.";
 				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "Organizer gleicht deine Aufgaben mit Apple Erinnerungen ab, damit du sie auch auf dem iPhone siehst und abhaken kannst.";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Pascal Lupo · MIT-Lizenz";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Pascal Lupo · PolyForm Noncommercial 1.0.0";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.3;
 				PRODUCT_BUNDLE_IDENTIFIER = de.pascallupo.Organizer;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -386,7 +394,7 @@
 				CODE_SIGN_ENTITLEMENTS = OrganizerWidgets/OrganizerWidgets.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 230;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -394,13 +402,13 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = OrganizerWidgets/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Organizer;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Pascal Lupo · MIT-Lizenz";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Pascal Lupo · PolyForm Noncommercial 1.0.0";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.3;
 				PRODUCT_BUNDLE_IDENTIFIER = de.pascallupo.Organizer.Widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -417,7 +425,7 @@
 				CODE_SIGN_ENTITLEMENTS = OrganizerWidgets/OrganizerWidgets.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 230;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -425,13 +433,13 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = OrganizerWidgets/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Organizer;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Pascal Lupo · MIT-Lizenz";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Pascal Lupo · PolyForm Noncommercial 1.0.0";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.3;
 				PRODUCT_BUNDLE_IDENTIFIER = de.pascallupo.Organizer.Widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -481,6 +489,17 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		AB0000000000000000000A04 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.6.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		AB0000000000000000000A02 /* OrganizerCore */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -489,6 +508,11 @@
 		AB0000000000000000000A03 /* OrganizerCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = OrganizerCore;
+		};
+		AB0000000000000000000A05 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AB0000000000000000000A04 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

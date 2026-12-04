@@ -30,6 +30,9 @@ struct MenuBarView: View {
 
             Divider()
 
+            MenuBarFocusSection()
+            MenuBarPrayerLine()
+
             section("Termine heute", systemImage: "calendar") {
                 let events = todaysEvents
                 if model.calendar.access != .fullAccess {
@@ -151,4 +154,53 @@ private struct MenuBarTaskRow: View {
     MenuBarView()
         .environment(PreviewData.model())
         .preferredColorScheme(.dark)
+}
+
+/// Nächstes Gebet mit Uhrzeit und Countdown.
+private struct MenuBarPrayerLine: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        if model.settings.settings.prayer.isEnabled {
+            TimelineView(.everyMinute) { context in
+                if let next = model.nextPrayer(after: context.date) {
+                    HStack(spacing: 8) {
+                        Image(systemName: next.prayer.systemImage)
+                            .foregroundStyle(.tint)
+                        Text(next.prayer.localizedTitle)
+                            .fontWeight(.semibold)
+                        Text(next.time.formatted(date: .omitted, time: .shortened))
+                            .monospacedDigit()
+                        Spacer()
+                        Text(L("in \(WeeklyReview.durationText(max(Int((next.time.timeIntervalSince(context.date) / 60).rounded(.up)), 0)))"))
+                            .monospacedDigit()
+                            .foregroundStyle(.secondary)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+                if model.settings.settings.prayer.tracksPrayers, let day = model.currentPrayerDay(at: context.date) {
+                    HStack(spacing: 10) {
+                        ForEach(Prayer.allCases.filter(\.isPrayer)) { prayer in
+                            let isDone = model.prayerLog.isDone(prayer, on: day.date)
+                            let hasStarted = day.time(prayer).map { $0 <= context.date } ?? false
+                            Button {
+                                model.prayerLog.toggle(prayer, on: day.date)
+                            } label: {
+                                HStack(spacing: 3) {
+                                    Image(systemName: isDone ? "checkmark.circle.fill" : "circle")
+                                        .foregroundStyle(isDone ? AnyShapeStyle(.green) : AnyShapeStyle(.tertiary))
+                                    Text(prayer.localizedTitle)
+                                }
+                                .font(.callout)
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(!hasStarted && !isDone)
+                            .accessibilityValue(isDone ? L("verrichtet") : L("offen"))
+                        }
+                    }
+                }
+            }
+            Divider()
+        }
+    }
 }

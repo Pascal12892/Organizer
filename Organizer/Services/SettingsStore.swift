@@ -37,8 +37,33 @@ struct AppSettings: Codable, Equatable {
     var notificationMinutes = 8 * 60 + 30
     /// Aufgaben mit Apple Erinnerungen abgleichen.
     var syncsReminders = false
+    /// Arbeitszeit für „Tag planen“ in Minuten nach Mitternacht (Standard 9–17 Uhr).
+    var workdayStartMinutes = 9 * 60
+    var workdayEndMinutes = 17 * 60
+    /// Länge eines Zeitblocks, wenn eine Aufgabe in die Zeitleiste gezogen wird.
+    var timeBlockMinutes = 60
+    /// Pomodoro: Längen von Fokus und Pausen, Runden bis zur langen Pause.
+    var pomodoro = PomodoroPlan.standard
+    /// Hintergrundklang während des Fokus.
+    var focusSound: FocusSound = .none
+    var soundVolume = 0.5
+    /// Klang auch in den Pausen weiterspielen.
+    var soundDuringBreaks = false
+    /// Ordner mit eigener Musik (Security-Scoped Bookmark) und sein Name zur Anzeige.
+    var musicFolderBookmark: Data?
+    var musicFolderName: String?
+    /// Islamische Gebetszeiten: Ort, Methode und Anzeige.
+    var prayer = PrayerSettings.standard
+    /// Ausgeblendete Bereiche der Seitenleiste (z. B. „roadmap“). Ihre Daten im Vault bleiben unberührt.
+    var hiddenSections: Set<String> = []
+    /// Karteikarten: neue Karten pro Tag und wie viele heute schon dazukamen.
+    var flashcardNewPerDay = 20
+    var flashcardsIntroduced: DayCount?
 
     init() {}
+
+    /// Schlüssel älterer Versionen, die es so nicht mehr gibt.
+    private enum LegacyKeys: String, CodingKey { case focusMinutes }
 
     /// Fehlende Schlüssel (aus älteren Versionen) bekommen Standardwerte.
     init(from decoder: Decoder) throws {
@@ -60,6 +85,24 @@ struct AppSettings: Codable, Equatable {
         notifiesDueItems = try container.decodeIfPresent(Bool.self, forKey: .notifiesDueItems) ?? false
         notificationMinutes = try container.decodeIfPresent(Int.self, forKey: .notificationMinutes) ?? 8 * 60 + 30
         syncsReminders = try container.decodeIfPresent(Bool.self, forKey: .syncsReminders) ?? false
+        workdayStartMinutes = try container.decodeIfPresent(Int.self, forKey: .workdayStartMinutes) ?? 9 * 60
+        workdayEndMinutes = try container.decodeIfPresent(Int.self, forKey: .workdayEndMinutes) ?? 17 * 60
+        timeBlockMinutes = try container.decodeIfPresent(Int.self, forKey: .timeBlockMinutes) ?? 60
+        pomodoro = try container.decodeIfPresent(PomodoroPlan.self, forKey: .pomodoro) ?? .standard
+        // Aus Version 1.2: nur die Fokuslänge.
+        if !container.contains(.pomodoro),
+           let focusMinutes = try decoder.container(keyedBy: LegacyKeys.self).decodeIfPresent(Int.self, forKey: .focusMinutes) {
+            pomodoro.focusMinutes = focusMinutes
+        }
+        focusSound = (try? container.decodeIfPresent(FocusSound.self, forKey: .focusSound)) ?? FocusSound.none
+        soundVolume = try container.decodeIfPresent(Double.self, forKey: .soundVolume) ?? 0.5
+        soundDuringBreaks = try container.decodeIfPresent(Bool.self, forKey: .soundDuringBreaks) ?? false
+        musicFolderBookmark = try container.decodeIfPresent(Data.self, forKey: .musicFolderBookmark)
+        musicFolderName = try container.decodeIfPresent(String.self, forKey: .musicFolderName)
+        prayer = (try? container.decodeIfPresent(PrayerSettings.self, forKey: .prayer)) ?? .standard
+        hiddenSections = try container.decodeIfPresent(Set<String>.self, forKey: .hiddenSections) ?? []
+        flashcardNewPerDay = try container.decodeIfPresent(Int.self, forKey: .flashcardNewPerDay) ?? 20
+        flashcardsIntroduced = try? container.decodeIfPresent(DayCount.self, forKey: .flashcardsIntroduced)
     }
 }
 
@@ -101,6 +144,9 @@ final class SettingsStore {
             .appending(path: "Organizer", directoryHint: .isDirectory)
             .appending(path: "settings.json")
     }
+
+    /// Wird auf die Festplatte gespeichert (nicht in Previews).
+    var isPersistent: Bool { fileURL != nil }
 
     var layout: VaultLayout { VaultLayout(areas: settings.areas, automaticAreas: settings.automaticAreas) }
 

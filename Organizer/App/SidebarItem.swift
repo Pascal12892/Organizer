@@ -7,10 +7,29 @@ enum SidebarItem: Hashable {
     case calendar
     case tasks
     case roadmap
+    case plan
+    case review
+    case focus
+    case learn
     /// Ein Ordner im Vault (relativer Pfad), beliebig tief verschachtelt.
     case folder(String)
 
-    static let sections: [SidebarItem] = [.dashboard, .notes, .calendar, .tasks, .roadmap]
+    /// Bereiche, die sich in den Einstellungen ausblenden lassen (Schlüssel in `AppSettings.hiddenSections`).
+    static let optionalSections: [SidebarItem] = [.roadmap, .plan, .review, .focus, .learn]
+
+    /// Schlüssel für die Einstellung; `nil` bei Bereichen, die immer sichtbar sind.
+    var settingsKey: String? {
+        switch self {
+        case .roadmap: "roadmap"
+        case .plan: "plan"
+        case .review: "review"
+        case .focus: "focus"
+        case .learn: "learn"
+        default: nil
+        }
+    }
+
+    static let sections: [SidebarItem] = [.dashboard, .notes, .calendar, .tasks, .roadmap, .plan, .review, .focus, .learn]
 
     var title: String {
         switch self {
@@ -19,6 +38,10 @@ enum SidebarItem: Hashable {
         case .calendar: L("Kalender")
         case .tasks: L("Aufgaben")
         case .roadmap: L("Roadmap")
+        case .plan: L("Tag planen")
+        case .review: L("Wochenrückblick")
+        case .focus: L("Fokus")
+        case .learn: L("Lernen")
         case .folder(let path): path.split(separator: "/").last.map(String.init) ?? path
         }
     }
@@ -30,6 +53,10 @@ enum SidebarItem: Hashable {
         case .calendar: "calendar"
         case .tasks: "checklist"
         case .roadmap: "map"
+        case .plan: "sun.horizon"
+        case .review: "arrow.counterclockwise.circle"
+        case .focus: "timer"
+        case .learn: "rectangle.on.rectangle.angled"
         case .folder(let path): path.contains("/") ? "folder" : Self.areaSymbol(for: path)
         }
     }
