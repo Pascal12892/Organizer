@@ -5213,6 +5213,22 @@
         }
       }
     },
+    "Idee, Fehler oder Lob? Sag Bescheid – das hilft, Organizer besser zu machen.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فكرة أو خطأ أو إشادة؟ أخبرنا – فهذا يساعد على تحسين Organizer."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An idea, a bug or praise? Let us know – it helps make Organizer better."
+          }
+        }
+      }
+    },
     "Im Dashboard, in der Menüleiste und in der Mitteilung. Gespeichert nur auf diesem Mac, nicht im Vault.": {
       "localizations": {
         "ar": {
