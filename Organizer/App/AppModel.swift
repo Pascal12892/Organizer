@@ -500,6 +500,7 @@ final class AppModel {
     /// Letzter Fehler beim Schreiben; wird unten in der Seitenleiste angezeigt.
     var writeError: String?
     var isShowingNewNote = false
+    var isShowingFeedback = false
     /// Vorbelegung für die nächste neue Notiz (z. B. Notiz zu einem Termin).
     var newNotePrefill: NewNotePrefill?
     /// Elternordner, in dem gerade ein neuer Ordner angelegt wird ("" = oberste Ebene). Zeigt den Dialog.

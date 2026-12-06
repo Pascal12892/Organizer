@@ -68,6 +68,8 @@ App von Apple anfühlt.
   lassen sich Aufgaben und Gebete direkt auf dem Schreibtisch abhaken.
 - **Claude** (optional) – über [MCP](https://modelcontextprotocol.io) mit Claude Code oder Claude Desktop: Claude legt
   Notizen, Aufgaben und Termine an – über dein eigenes Claude-Abo, Organizer selbst bleibt offline.
+- **Feedback** – im Menü Hilfe › Feedback senden …: als fertiger Mail-Entwurf oder als GitHub-Issue,
+  nur mit Organizer- und macOS-Version.
 - **Deutsch, English, العربية** – umschaltbar in den Einstellungen.
 
 ## Download

@@ -1661,6 +1661,22 @@
         }
       }
     },
+    "Auf GitHub melden …": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإبلاغ على GitHub …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report on GitHub …"
+          }
+        }
+      }
+    },
     "Auf dem Mac": {
       "localizations": {
         "ar": {
@@ -3865,6 +3881,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Color"
+          }
+        }
+      }
+    },
+    "Feedback": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الملاحظات"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feedback"
+          }
+        }
+      }
+    },
+    "Feedback senden": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال ملاحظات"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send Feedback"
+          }
+        }
+      }
+    },
+    "Feedback senden …": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال ملاحظات …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send Feedback …"
+          }
+        }
+      }
+    },
+    "Fehler": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطأ"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bug"
+          }
+        }
+      }
+    },
+    "Fehler gefunden, eine Idee oder einfach Lob? Schreib kurz, worum es geht.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وجدت خطأً أو لديك فكرة أو مجرد إشادة؟ اكتب باختصار ما الأمر."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Found a bug, have an idea or just want to say thanks? Briefly describe what it's about."
           }
         }
       }
@@ -6605,6 +6701,22 @@
         }
       }
     },
+    "Lob": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إشادة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Praise"
+          }
+        }
+      }
+    },
     "Länge eines Zeitblocks, wenn du eine Aufgabe in die Zeitleiste ziehst": {
       "localizations": {
         "ar": {
@@ -6956,6 +7068,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connect to Claude"
+          }
+        }
+      }
+    },
+    "Mitgeschickt werden nur Organizer- und macOS-Version (%@, macOS %@) – keine Notizen, Aufgaben oder Termine.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُرسل فقط نسختا Organizer وmacOS (%@، macOS %@) – دون ملاحظات أو مهام أو مواعيد."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the Organizer and macOS versions are included (%@, macOS %@) – no notes, tasks or events."
           }
         }
       }
@@ -8848,6 +8976,22 @@
         }
       }
     },
+    "Organizer auf GitHub": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Organizer على GitHub"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Organizer on GitHub"
+          }
+        }
+      }
+    },
     "Organizer beenden": {
       "localizations": {
         "ar": {
@@ -9244,6 +9388,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paused"
+          }
+        }
+      }
+    },
+    "Per Mail senden …": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال بالبريد …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send by Email …"
           }
         }
       }
@@ -11744,6 +11904,22 @@
         }
       }
     },
+    "Wunsch": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اقتراح"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wish"
+          }
+        }
+      }
+    },
     "Wähle den Ordner deines Obsidian-Vaults, um deine Notizen hier zu sehen.": {
       "localizations": {
         "ar": {
@@ -12700,6 +12876,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open"
+          }
+        }
+      }
+    },
+    "Öffnet ein vorausgefülltes Issue im Browser (GitHub-Konto nötig, öffentlich sichtbar)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفتح بلاغًا معبأً مسبقًا في المتصفح (يتطلب حساب GitHub، ويكون مرئيًا للعامة)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens a prefilled issue in the browser (GitHub account required, publicly visible)"
+          }
+        }
+      }
+    },
+    "Öffnet einen fertigen Entwurf in deinem Mailprogramm – du schickst ihn selbst ab": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفتح مسودة جاهزة في تطبيق البريد – وترسلها بنفسك"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens a ready draft in your mail app – you send it yourself"
           }
         }
       }

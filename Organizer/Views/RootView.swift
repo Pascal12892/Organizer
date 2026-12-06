@@ -21,6 +21,9 @@ struct RootView: View {
         .sheet(isPresented: Bindable(model).isShowingNewNote) {
             NewNoteSheet()
         }
+        .sheet(isPresented: Bindable(model).isShowingFeedback) {
+            FeedbackSheet()
+        }
         .modifier(NewFolderAlert())
     }
 
