@@ -12,6 +12,13 @@ struct OrganizerCommands: Commands {
                 .disabled(!model.updates.canCheckForUpdates)
         }
 
+        CommandGroup(replacing: .help) {
+            Button("Feedback senden …") { model.isShowingFeedback = true }
+            Button("Organizer auf GitHub") {
+                if let url = URL(string: "https://github.com/\(FeedbackSheet.repository)") { NSWorkspace.shared.open(url) }
+            }
+        }
+
         CommandGroup(replacing: .newItem) {
             if model.sidebarSelection == .tasks {
                 Button("Neue Aufgabe") { model.taskInputFocusRequest += 1 }

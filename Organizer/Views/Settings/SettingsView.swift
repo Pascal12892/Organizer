@@ -273,6 +273,9 @@ private struct UpdateSection: View {
                         .disabled(!updates.canCheckForUpdates)
                 }
             }
+            LabeledContent("Feedback") {
+                Button("Feedback senden …") { model.isShowingFeedback = true }
+            }
         } header: {
             Text("Updates")
         } footer: {
