@@ -6,6 +6,15 @@
     <description>Updates für Organizer</description>
     <language>de</language>
     <item>
+      <title>Organizer 2.6</title>
+      <pubDate>Sun, 06 Dec 2026 13:21:28 GMT</pubDate>
+      <sparkle:version>260</sparkle:version>
+      <sparkle:shortVersionString>2.6</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Feedback senden.</p><ul><li><b>Hilfe › Feedback senden …:</b> Wunsch, Fehler, Frage oder Lob</li><li>Als fertiger Mail-Entwurf oder als GitHub-Issue</li><li>Mitgeschickt werden nur Organizer- und macOS-Version</li></ul>]]></description>
+      <enclosure url="https://github.com/Pascal12892/Organizer/releases/download/v2.6/Organizer-2.6.dmg" type="application/octet-stream" sparkle:edSignature="n/JjiokrbudGwDZttc8MGSyYoOrzAxIm8/joNurb0Fh3Aw2ottizd0sOH9cmTRMDyBAtTAPiG/hUQa9VsZ4yDg==" length="11412265" />
+    </item>
+    <item>
       <title>Organizer 2.5</title>
       <pubDate>Fri, 04 Dec 2026 10:25:16 GMT</pubDate>
       <sparkle:version>250</sparkle:version>
