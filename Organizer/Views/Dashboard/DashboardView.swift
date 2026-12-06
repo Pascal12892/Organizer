@@ -38,12 +38,32 @@ struct DashboardView: View {
                         MilestonesCard()
                     }
                 }
+
+                // Feedback ohne Umweg über das Hilfe-Menü.
+                HStack(spacing: 10) {
+                    Image(systemName: "bubble.left.and.text.bubble.right")
+                        .foregroundStyle(.tint)
+                        .accessibilityHidden(true)
+                    Text("Idee, Fehler oder Lob? Sag Bescheid – das hilft, Organizer besser zu machen.")
+                        .foregroundStyle(.secondary)
+                    Spacer(minLength: 8)
+                    Button("Feedback senden …") { model.isShowingFeedback = true }
+                }
+                .font(.callout)
+                .padding(12)
+                .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(.quaternary.opacity(0.4)))
             }
             .padding(24)
             .frame(maxWidth: 1200, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
         .navigationTitle("Dashboard")
+        .toolbar {
+            ToolbarItem {
+                Button("Feedback senden …", systemImage: "bubble.left.and.text.bubble.right") { model.isShowingFeedback = true }
+                    .help("Feedback senden")
+            }
+        }
     }
 
     private var greeting: String {
