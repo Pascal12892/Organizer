@@ -56,6 +56,10 @@ final class FocusSoundPlayer: NSObject, AVAudioPlayerDelegate {
     @ObservationIgnored private var playlist: [URL] = []
     @ObservationIgnored private var playlistIndex = 0
     @ObservationIgnored private var folderURL: URL?
+    /// Wo die Musik zuletzt angehalten wurde (Reihenfolge, Stück, Stelle). So geht es nach „Anhalten“ oder
+    /// einer Pause mit demselben Song an derselben Stelle weiter, statt neu gemischt von vorn.
+    @ObservationIgnored private var musicFolderPath: String?
+    @ObservationIgnored private var musicResume: (folder: String, order: [URL], index: Int, time: TimeInterval)?
     @ObservationIgnored private var fadeTask: Task<Void, Never>?
     @ObservationIgnored private var volume: Float = 0.5
     /// Link, der gerade läuft (für „Playlist-Link“).
@@ -119,6 +123,10 @@ final class FocusSoundPlayer: NSObject, AVAudioPlayerDelegate {
 
     private func stopNow() {
         fadeTask?.cancel()
+        if playing == .music, let player = musicPlayer, !playlist.isEmpty {
+            // Eine Sekunde zurück, damit nach dem Ausblenden nichts fehlt.
+            musicResume = (musicFolderPath ?? "", playlist, playlistIndex, max(player.currentTime - 1, 0))
+        }
         if playing == .link, spotifyURI != nil { runSpotify("pause") }
         engine?.stop()
         engine = nil
@@ -281,19 +289,27 @@ final class FocusSoundPlayer: NSObject, AVAudioPlayerDelegate {
                 : L("Organizer hat keinen Zugriff mehr auf den Musikordner. Wähle ihn bitte erneut aus.")
             return
         }
-        let tracks = Self.tracks(in: url).shuffled()
+        let tracks = Self.tracks(in: url)
         guard !tracks.isEmpty else {
             if scoped { url.stopAccessingSecurityScopedResource() }
             lastError = L("Im Musikordner liegen noch keine Audiodateien (MP3, M4A, WAV, AIFF, FLAC). Zieh sie einfach auf „Eigene Musik“.")
             return
         }
         folderURL = scoped ? url : nil
-        playlist = tracks
+        musicFolderPath = url.standardizedFileURL.path
         playing = .music
-        playTrack(at: 0)
+        // Gleicher Ordner mit denselben Stücken: dort weitermachen, wo zuletzt angehalten wurde.
+        if let resume = musicResume, resume.folder == musicFolderPath,
+           Set(resume.order.map(\.standardizedFileURL)) == Set(tracks.map(\.standardizedFileURL)) {
+            playlist = resume.order
+            playTrack(at: resume.index, startingAt: resume.time)
+        } else {
+            playlist = tracks.shuffled()
+            playTrack(at: 0)
+        }
     }
 
-    private func playTrack(at index: Int, attempts: Int = 0) {
+    private func playTrack(at index: Int, startingAt time: TimeInterval = 0, attempts: Int = 0) {
         guard !playlist.isEmpty, attempts < playlist.count else {
             lastError = L("Keines der Musikstücke ließ sich abspielen.")
             stopNow()
@@ -305,6 +321,7 @@ final class FocusSoundPlayer: NSObject, AVAudioPlayerDelegate {
             let player = try AVAudioPlayer(contentsOf: url)
             player.delegate = self
             player.volume = volume
+            if time > 0, time < player.duration - 2 { player.currentTime = time }
             player.play()
             musicPlayer = player
             currentTrack = url.deletingPathExtension().lastPathComponent
