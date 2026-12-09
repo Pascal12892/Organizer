@@ -6413,6 +6413,22 @@
         }
       }
     },
+    "Kleines Fenster oben rechts mit Restzeit, Anhalten und Beenden – auch wenn Organizer minimiert ist": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نافذة صغيرة أعلى اليمين تعرض الوقت المتبقي مع الإيقاف المؤقت والإنهاء – حتى عند تصغير Organizer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small window at the top right with the remaining time, pause and stop – even when Organizer is minimized"
+          }
+        }
+      }
+    },
     "Kompatibel mit dem Obsidian-Plugin „Tasks“. Beim Abhaken ergänzt Organizer „✅ Datum“. Wiederholungen (🔁) werden angezeigt, aber nicht automatisch neu angelegt.": {
       "localizations": {
         "ar": {
@@ -7036,6 +7052,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Method"
+          }
+        }
+      }
+    },
+    "Mini-Timer, wenn Organizer im Hintergrund ist": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مؤقت صغير عندما يكون Organizer في الخلفية"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mini timer when Organizer is in the background"
           }
         }
       }
@@ -12428,6 +12460,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Last modified: %@"
+          }
+        }
+      }
+    },
+    "Zum Verschieben an einer freien Stelle ziehen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسحب من مكان فارغ لتحريكه"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag from an empty spot to move it"
+          }
+        }
+      }
+    },
+    "Zur nächsten Phase": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الانتقال إلى المرحلة التالية"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to the next phase"
           }
         }
       }

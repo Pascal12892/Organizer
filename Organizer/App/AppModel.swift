@@ -21,6 +21,7 @@ final class AppModel {
     let reminders: RemindersSyncService
     @ObservationIgnored private(set) var quickCapture: QuickCaptureController!
     @ObservationIgnored private(set) var notifications: NotificationService!
+    @ObservationIgnored private(set) var focusMiniPanel: FocusMiniPanelController!
     @ObservationIgnored private let hotKey = HotKeyService()
     let calendarState = CalendarViewModel()
 
@@ -58,6 +59,7 @@ final class AppModel {
         defer {
             quickCapture = QuickCaptureController(model: self)
             notifications = NotificationService(model: self)
+            focusMiniPanel = FocusMiniPanelController(model: self)
         }
         self.notes = NotesViewModel(vault: vault)
                 vault.updateLayout(settings.layout)
@@ -75,6 +77,7 @@ final class AppModel {
         location.refreshIfNeeded()
         startWatchingWidgetActions()
         startDayChangeUpdates()
+        focusMiniPanel.start()
         Task { await restoreVault() }
     }
 
