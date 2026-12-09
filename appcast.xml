@@ -6,6 +6,15 @@
     <description>Updates für Organizer</description>
     <language>de</language>
     <item>
+      <title>Organizer 3.0</title>
+      <pubDate>Wed, 09 Dec 2026 18:45:01 GMT</pubDate>
+      <sparkle:version>300</sparkle:version>
+      <sparkle:shortVersionString>3.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Neu: Klingel im Fokus.</p><ul><li><b>Helles „Ding“ wie eine Tischklingel</b>, wenn eine Fokus- oder Pausenphase beginnt</li><li>Pause etwas heller, Fokus etwas tiefer</li><li>Abschaltbar unter Fokus › Pomodoro</li></ul>]]></description>
+      <enclosure url="https://github.com/Pascal12892/Organizer/releases/download/v3.0/Organizer-3.0.dmg" type="application/octet-stream" sparkle:edSignature="84I8OnSKdZMPWyAN17Rfb2z4XirhWS38YEwJTojT0Z04s+NFc4+GvA6qfWBYMZJW0GnrPa2os/npY9dXnSk3Dw==" length="11341050" />
+    </item>
+    <item>
       <title>Organizer 2.9</title>
       <pubDate>Wed, 09 Dec 2026 18:09:11 GMT</pubDate>
       <sparkle:version>290</sparkle:version>
