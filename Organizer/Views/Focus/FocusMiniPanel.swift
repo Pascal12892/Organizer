@@ -49,7 +49,7 @@ final class FocusMiniPanelController {
     }
 
     private func makePanel() -> NSPanel {
-        let size = NSSize(width: 270, height: 96)
+        let size = NSSize(width: 270, height: 112)
         let panel = NSPanel(contentRect: NSRect(origin: .zero, size: size),
                             styleMask: [.nonactivatingPanel, .borderless, .fullSizeContentView],
                             backing: .buffered, defer: false)
@@ -140,18 +140,19 @@ private struct FocusMiniView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
+            Text(focus.cycleTask?.title ?? L("Fokus ohne Aufgabe"))
+                .font(.caption)
+                .lineLimit(1)
+                .foregroundStyle(.secondary)
             HStack(spacing: 4) {
-                Text(focus.cycleTask?.title ?? L("Fokus ohne Aufgabe"))
-                    .font(.caption)
-                    .lineLimit(1)
-                    .foregroundStyle(.secondary)
+                nowPlaying
                 Spacer(minLength: 6)
                 controls
             }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
-        .frame(width: 270, height: 96)
+        .frame(width: 270, height: 112)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(.separator.opacity(0.6)))
         .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -162,6 +163,23 @@ private struct FocusMiniView: View {
         .help("Zum Verschieben an einer freien Stelle ziehen")
         .labelStyle(.iconOnly)
         .buttonStyle(.borderless)
+    }
+
+    /// Was gerade läuft: Songname bei eigener Musik, sonst der Klang (z. B. „Regen“).
+    @ViewBuilder
+    private var nowPlaying: some View {
+        let player = model.focus.sound
+        if let sound = player.playing, sound != .none {
+            let isSong = sound == .music && player.currentTrack != nil
+            Label(isSong ? player.currentTrack ?? "" : sound.title,
+                  systemImage: isSong ? "music.note" : sound.systemImage)
+                .labelStyle(.titleAndIcon)
+                .font(.caption)
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .foregroundStyle(.secondary)
+                .help(isSong ? player.currentTrack ?? "" : sound.title)
+        }
     }
 
     @ViewBuilder

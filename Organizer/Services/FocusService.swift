@@ -142,6 +142,15 @@ final class FocusService {
         startTicker()
     }
 
+    /// Setzt die Restzeit der laufenden Phase (z. B. beim Drehen am Ring), mindestens eine Minute.
+    func setRemaining(minutes: Int) {
+        guard var session else { return }
+        session.end = (session.pausedAt ?? .now).addingTimeInterval(TimeInterval(max(minutes, 1) * 60))
+        self.session = session
+        now = .now
+        if session.pausedAt == nil { scheduleNotification() }
+    }
+
     /// Verlängert die laufende Phase.
     func extend(byMinutes minutes: Int) {
         guard var session else { return }

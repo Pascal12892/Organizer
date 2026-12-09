@@ -1245,6 +1245,22 @@
         }
       }
     },
+    "Am Ring drehen, um die Zeit zu ändern": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدِر الحلقة لتغيير الوقت"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn the ring to change the time"
+          }
+        }
+      }
+    },
     "An Werktagen": {
       "localizations": {
         "ar": {
