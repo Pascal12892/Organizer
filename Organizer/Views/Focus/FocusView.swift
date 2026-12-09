@@ -7,6 +7,8 @@ struct FocusView: View {
     @Environment(AppModel.self) private var model
     /// Aufgabe für den nächsten Start (ID); leer = ohne Aufgabe.
     @State private var selectedTaskID = ""
+    /// Am Ring eingestellte Minuten für die nächste Runde (nil = wie in den Einstellungen).
+    @State private var idleMinutes: Int?
     /// Klang probehören, ohne dass ein Timer läuft.
     @State private var isPreviewing = false
     /// Erhöht nach dem Hinzufügen von Musik, damit die Anzahl der Titel neu gelesen wird.
@@ -38,7 +40,7 @@ struct FocusView: View {
         let focus = model.focus
         return GroupBox {
             HStack(alignment: .center, spacing: 32) {
-                TimerRing()
+                TimerRing(idleMinutes: $idleMinutes)
                     .frame(width: 220, height: 220)
                 VStack(alignment: .leading, spacing: 14) {
                     if focus.isActive {
@@ -62,9 +64,10 @@ struct FocusView: View {
                         .frame(maxWidth: 360)
                         Button {
                             stopPreview()
-                            model.focus.start(model.tasks.tasks.first { $0.id == selectedTaskID })
+                            model.focus.start(model.tasks.tasks.first { $0.id == selectedTaskID }, minutes: idleMinutes)
+                            idleMinutes = nil
                         } label: {
-                            Label(L("Fokus starten (\(focus.plan.minutes(for: .focus)) min)"), systemImage: "play.fill")
+                            Label(L("Fokus starten (\(idleMinutes ?? focus.plan.minutes(for: .focus)) min)"), systemImage: "play.fill")
                                 .padding(.horizontal, 8)
                         }
                         .buttonStyle(.borderedProminent)
@@ -454,9 +457,45 @@ struct FocusView: View {
     }
 }
 
-/// Großer Ring mit Restzeit und Phase.
+/// Großer Ring mit Restzeit und Phase. Am Ring drehen ändert die Zeit in ganzen Minuten: im Uhrzeigersinn
+/// mehr, dagegen weniger; eine volle Umdrehung sind 60 Minuten. Vor dem Start gilt das für die nächste
+/// Runde, während einer Phase für deren Restzeit.
 private struct TimerRing: View {
     @Environment(AppModel.self) private var model
+    /// Vor dem Start am Ring eingestellte Minuten (nil = wie in den Einstellungen).
+    @Binding var idleMinutes: Int?
+    @State private var drag: (angle: Double, turned: Double, baseMinutes: Int, lastMinutes: Int)?
+
+    private static let maxMinutes = 180
+
+    /// Winkel des Punkts um die Ringmitte, im Uhrzeigersinn ab 12 Uhr, in Grad.
+    private func angle(of point: CGPoint, in size: CGSize) -> Double {
+        let dx = point.x - size.width / 2, dy = point.y - size.height / 2
+        return atan2(dx, -dy) * 180 / .pi
+    }
+
+    private func dial(start: CGPoint, location: CGPoint, size: CGSize) {
+        let focus = model.focus
+        guard focus.isRunning || !focus.isActive else { return }
+        let current = angle(of: location, in: size)
+        var state = drag ?? {
+            let minutes = focus.isRunning
+                ? Int((focus.remaining / 60).rounded(.up))
+                : idleMinutes ?? focus.plan.minutes(for: .focus)
+            return (angle(of: start, in: size), 0, minutes, minutes)
+        }()
+        var delta = current - state.angle
+        if delta > 180 { delta -= 360 } else if delta < -180 { delta += 360 }
+        state.turned += delta
+        state.angle = current
+        let minutes = min(max(state.baseMinutes + Int((state.turned / 6).rounded()), 1), Self.maxMinutes)
+        if minutes != state.lastMinutes {
+            state.lastMinutes = minutes
+            NSHapticFeedbackManager.defaultPerformer.perform(.alignment, performanceTime: .now)
+            if focus.isRunning { focus.setRemaining(minutes: minutes) } else { idleMinutes = minutes }
+        }
+        drag = state
+    }
 
     var body: some View {
         let focus = model.focus
@@ -469,9 +508,11 @@ private struct TimerRing: View {
                 .trim(from: 0, to: focus.isRunning ? 1 - focus.progress : 1)
                 .stroke(tint.opacity(focus.isRunning ? 1 : 0.25), style: StrokeStyle(lineWidth: 12, lineCap: .round))
                 .rotationEffect(.degrees(-90))
-                .animation(.linear(duration: 1), value: focus.progress)
+                .animation(drag == nil ? .linear(duration: 1) : nil, value: focus.progress)
             VStack(spacing: 4) {
-                Text(FocusService.clock(focus.isRunning ? focus.remaining : TimeInterval(focus.plan.minutes(for: phase) * 60)))
+                Text(FocusService.clock(focus.isRunning
+                    ? focus.remaining
+                    : TimeInterval((focus.isActive ? focus.plan.minutes(for: phase) : idleMinutes ?? focus.plan.minutes(for: phase)) * 60)))
                     .font(.system(size: 44, weight: .semibold, design: .rounded).monospacedDigit())
                     .contentTransition(.numericText(countsDown: true))
                 Text(focus.isPaused ? L("Angehalten") : FocusService.phaseTitle(phase))
@@ -480,6 +521,74 @@ private struct TimerRing: View {
             }
         }
         .accessibilityElement(children: .combine)
+        .accessibilityAdjustableAction { direction in
+            let focus = model.focus
+            let step = direction == .increment ? 1 : -1
+            if focus.isRunning {
+                focus.setRemaining(minutes: Int((focus.remaining / 60).rounded(.up)) + step)
+            } else if !focus.isActive {
+                idleMinutes = min(max((idleMinutes ?? focus.plan.minutes(for: .focus)) + step, 1), Self.maxMinutes)
+            }
+        }
+        // Ganz oben, damit nichts anderes die Maus abfängt.
+        .overlay {
+            GeometryReader { proxy in
+                RingDragCatcher(
+                    help: focus.isRunning || !focus.isActive ? L("Am Ring drehen, um die Zeit zu ändern") : nil,
+                    changed: { start, location in dial(start: start, location: location, size: proxy.size) },
+                    ended: { drag = nil }
+                )
+            }
+        }
+    }
+}
+
+/// Fängt Klicken und Ziehen über dem Ring direkt ab – auch wenn das Fenster gerade nicht vorne ist.
+/// Ein Klick ohne Ziehen ändert nichts.
+private struct RingDragCatcher: NSViewRepresentable {
+    let help: String?
+    let changed: (_ start: CGPoint, _ location: CGPoint) -> Void
+    let ended: () -> Void
+
+    final class CatcherView: NSView {
+        var changed: ((CGPoint, CGPoint) -> Void)?
+        var ended: (() -> Void)?
+        private var start: CGPoint?
+
+        override var isFlipped: Bool { true }
+        override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+
+        override func mouseDown(with event: NSEvent) {
+            start = convert(event.locationInWindow, from: nil)
+        }
+
+        override func mouseDragged(with event: NSEvent) {
+            guard let start else { return }
+            changed?(start, convert(event.locationInWindow, from: nil))
+        }
+
+        override func mouseUp(with event: NSEvent) {
+            start = nil
+            ended?()
+        }
+
+        override func resetCursorRects() {
+            addCursorRect(bounds, cursor: .openHand)
+        }
+    }
+
+    func makeNSView(context: Context) -> CatcherView {
+        let view = CatcherView()
+        view.toolTip = help
+        view.changed = changed
+        view.ended = ended
+        return view
+    }
+
+    func updateNSView(_ view: CatcherView, context: Context) {
+        view.toolTip = help
+        view.changed = changed
+        view.ended = ended
     }
 }
 
