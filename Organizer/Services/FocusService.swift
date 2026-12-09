@@ -35,6 +35,7 @@ final class FocusService {
     private let vault: VaultService
     private let settings: SettingsStore
     let sound = FocusSoundPlayer()
+    private let chime = FocusChime()
 
     private(set) var session: Session?
     /// Nächste Phase, die auf einen Klick wartet (wenn sie nicht automatisch startet).
@@ -182,9 +183,16 @@ final class FocusService {
                           end: start.addingTimeInterval(TimeInterval(max(length, 1) * 60)))
         waiting = nil
         now = start
+        // Jede Phase beginnt mit der Glocke – egal ob von selbst, per Knopf oder beim Überspringen.
+        ringChime(for: phase)
         scheduleNotification()
         updateSound()
         startTicker()
+    }
+
+    private func ringChime(for phase: PomodoroPhase) {
+        guard settings.settings.chimeOnPhaseChange else { return }
+        chime.play(phase.isBreak ? .breakStarts : .focusStarts)
     }
 
     private func startTicker() {
@@ -219,6 +227,8 @@ final class FocusService {
         } else {
             waiting = next
             sound.stop()
+            // Die nächste Phase wartet auf einen Klick: Glocke meldet, dass die Zeit um ist.
+            if natural { ringChime(for: next) }
         }
     }
 
@@ -261,7 +271,8 @@ final class FocusService {
             content.title = L("Pause vorbei")
             content.body = L("Weiter mit: \(session.title)")
         }
-        content.sound = .default
+        // Läutet schon die Glocke, bleibt die Mitteilung still (sonst klingt es doppelt).
+        content.sound = settings.settings.chimeOnPhaseChange ? nil : .default
         let interval = max(session.end.timeIntervalSinceNow, 1)
         let request = UNNotificationRequest(identifier: Self.notificationID, content: content,
                                             trigger: UNTimeIntervalNotificationTrigger(timeInterval: interval, repeats: false))

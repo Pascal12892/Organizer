@@ -401,6 +401,11 @@ struct FocusView: View {
                     LabeledContent(L("Runden bis zur langen Pause"), value: "\(plan.roundsUntilLongBreak)")
                 }
                 Divider()
+                Toggle("Glocke beim Wechsel zwischen Fokus und Pause", isOn: Binding(
+                    get: { model.settings.settings.chimeOnPhaseChange },
+                    set: { value in model.settings.update { $0.chimeOnPhaseChange = value } }
+                ))
+                .help("Kurzer Glockenton, wenn eine Fokus- oder Pausenphase beginnt oder abgelaufen ist")
                 Toggle("Mini-Timer, wenn Organizer im Hintergrund ist", isOn: Binding(
                     get: { model.settings.settings.showsFocusMiniTimer },
                     set: { value in model.settings.update { $0.showsFocusMiniTimer = value } }
