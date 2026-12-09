@@ -401,6 +401,11 @@ struct FocusView: View {
                     LabeledContent(L("Runden bis zur langen Pause"), value: "\(plan.roundsUntilLongBreak)")
                 }
                 Divider()
+                Toggle("Mini-Timer, wenn Organizer im Hintergrund ist", isOn: Binding(
+                    get: { model.settings.settings.showsFocusMiniTimer },
+                    set: { value in model.settings.update { $0.showsFocusMiniTimer = value } }
+                ))
+                .help("Kleines Fenster oben rechts mit Restzeit, Anhalten und Beenden – auch wenn Organizer minimiert ist")
                 Toggle("Pausen automatisch starten", isOn: binding(\.autoStartBreaks))
                 Toggle("Nächste Runde automatisch starten", isOn: binding(\.autoStartFocus))
                 HStack {

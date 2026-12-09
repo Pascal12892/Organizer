@@ -54,6 +54,8 @@ struct AppSettings: Codable, Equatable {
     var musicFolderName: String?
     /// Link für „Playlist-Link“ (Spotify-Playlist oder Webseite wie YouTube).
     var focusLink = ""
+    /// Schwebender Mini-Timer, solange Fokus läuft und Organizer im Hintergrund ist.
+    var showsFocusMiniTimer = true
     /// Islamische Gebetszeiten: Ort, Methode und Anzeige.
     var prayer = PrayerSettings.standard
     /// Ausgeblendete Bereiche der Seitenleiste (z. B. „roadmap“). Ihre Daten im Vault bleiben unberührt.
@@ -102,6 +104,7 @@ struct AppSettings: Codable, Equatable {
         musicFolderBookmark = try container.decodeIfPresent(Data.self, forKey: .musicFolderBookmark)
         musicFolderName = try container.decodeIfPresent(String.self, forKey: .musicFolderName)
         focusLink = try container.decodeIfPresent(String.self, forKey: .focusLink) ?? ""
+        showsFocusMiniTimer = try container.decodeIfPresent(Bool.self, forKey: .showsFocusMiniTimer) ?? true
         prayer = (try? container.decodeIfPresent(PrayerSettings.self, forKey: .prayer)) ?? .standard
         hiddenSections = try container.decodeIfPresent(Set<String>.self, forKey: .hiddenSections) ?? []
         flashcardNewPerDay = try container.decodeIfPresent(Int.self, forKey: .flashcardNewPerDay) ?? 20
