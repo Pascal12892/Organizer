@@ -49,6 +49,8 @@ struct AppSettings: Codable, Equatable {
     var soundVolume = 0.5
     /// Klang auch in den Pausen weiterspielen.
     var soundDuringBreaks = false
+    /// Kurze Glocke, wenn eine Fokus- oder Pausenphase von selbst endet.
+    var chimeOnPhaseChange = true
     /// Ordner mit eigener Musik (Security-Scoped Bookmark) und sein Name zur Anzeige.
     var musicFolderBookmark: Data?
     var musicFolderName: String?
@@ -101,6 +103,7 @@ struct AppSettings: Codable, Equatable {
         focusSound = (try? container.decodeIfPresent(FocusSound.self, forKey: .focusSound)) ?? FocusSound.none
         soundVolume = try container.decodeIfPresent(Double.self, forKey: .soundVolume) ?? 0.5
         soundDuringBreaks = try container.decodeIfPresent(Bool.self, forKey: .soundDuringBreaks) ?? false
+        chimeOnPhaseChange = try container.decodeIfPresent(Bool.self, forKey: .chimeOnPhaseChange) ?? true
         musicFolderBookmark = try container.decodeIfPresent(Data.self, forKey: .musicFolderBookmark)
         musicFolderName = try container.decodeIfPresent(String.self, forKey: .musicFolderName)
         focusLink = try container.decodeIfPresent(String.self, forKey: .focusLink) ?? ""

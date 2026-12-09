@@ -4813,6 +4813,22 @@
         }
       }
     },
+    "Glocke beim Wechsel zwischen Fokus und Pause": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جرس عند الانتقال بين التركيز والاستراحة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chime when switching between focus and break"
+          }
+        }
+      }
+    },
     "Grau": {
       "localizations": {
         "ar": {
@@ -6505,6 +6521,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Short Break"
+          }
+        }
+      }
+    },
+    "Kurzer Glockenton, wenn eine Fokus- oder Pausenphase beginnt oder abgelaufen ist": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نغمة جرس قصيرة عند بدء مرحلة التركيز أو الاستراحة أو انتهائها"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short chime when a focus or break phase starts or ends"
           }
         }
       }
