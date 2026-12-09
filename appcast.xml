@@ -6,6 +6,15 @@
     <description>Updates für Organizer</description>
     <language>de</language>
     <item>
+      <title>Organizer 3.1</title>
+      <pubDate>Wed, 09 Dec 2026 19:06:40 GMT</pubDate>
+      <sparkle:version>310</sparkle:version>
+      <sparkle:shortVersionString>3.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Eigene Musik im Fokus.</p><ul><li>Nach Anhalten oder einer Pause läuft <b>derselbe Song an derselben Stelle</b> weiter</li><li>Neu gemischt wird nur, wenn sich die Stücke im Ordner ändern</li></ul>]]></description>
+      <enclosure url="https://github.com/Pascal12892/Organizer/releases/download/v3.1/Organizer-3.1.dmg" type="application/octet-stream" sparkle:edSignature="H9t+4Hh/oU2alF9UICmOeNhTkjnfaMoXAq+09vlA6VObzaggGjjEvRPRvrSz1FpnfPg7k0Ajtf1YXx598/V/Dw==" length="11343754" />
+    </item>
+    <item>
       <title>Organizer 3.0</title>
       <pubDate>Wed, 09 Dec 2026 18:45:01 GMT</pubDate>
       <sparkle:version>300</sparkle:version>
