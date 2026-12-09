@@ -337,7 +337,9 @@ nonisolated private final class NoiseGenerator: @unchecked Sendable {
     private static let rumbleBase = 18
     private static let dropLevelBase = 20
     private static let dropToneBase = 22
-    private let state = UnsafeMutablePointer<Float>.allocate(capacity: 24)
+    private static let rainWarmBase = 24     // 3 Filterstufen je Kanal: 24…29
+    private static let stateCount = 30
+    private let state = UnsafeMutablePointer<Float>.allocate(capacity: stateCount)
 
     // Meer: Wellen mit zufälliger Länge
     private var waveTime: Float = 0
@@ -347,7 +349,7 @@ nonisolated private final class NoiseGenerator: @unchecked Sendable {
     init(sound: FocusSound, sampleRate: Float) {
         self.sound = sound
         self.sampleRate = sampleRate
-        state.initialize(repeating: 0, count: 24)
+        state.initialize(repeating: 0, count: Self.stateCount)
     }
 
     deinit {
@@ -445,25 +447,28 @@ nonisolated private final class NoiseGenerator: @unchecked Sendable {
     // MARK: Regen
 
     @inline(__always) private func rainSample(_ c: Int) -> Float {
-        // Gleichmäßiges Prasseln: hochpassgefiltertes rosa Rauschen.
-        let hiss = pinkSample(c)
-        let low = state + Self.lowBase + c
-        low.pointee += 0.08 * (hiss - low.pointee)
-        let bed = (hiss - low.pointee) * 0.9
+        // Gleichmäßiges, warmes Rauschen: rosa Rauschen, zweimal tiefpassgefiltert (Höhen gedämpft, damit es
+        // nicht zischt), dazu ein wenig vom helleren Anteil und ohne ganz tiefes Brummen.
+        let warm = state + Self.rainWarmBase + c * 3
+        let input = pinkSample(c)
+        warm[0] += 0.35 * (input - warm[0])      // erste Stufe, etwa 2,7 kHz
+        warm[1] += 0.30 * (warm[0] - warm[1])    // zweite Stufe, steiler
+        warm[2] += 0.004 * (warm[1] - warm[2])   // ganz tiefe Anteile (Brummen) entfernen
+        let bed = (warm[1] - warm[2]) * 1.4 + (warm[0] - warm[1]) * 0.9
 
-        // Einzelne Tropfen: kurze, abklingende Geräusche in zufälligen Abständen (etwa 40 pro Sekunde).
+        // Dichtes, weiches Prasseln: viele leise, kurze Tropfen (etwa 180 pro Sekunde) statt einzelner Klicks.
         let level = state + Self.dropLevelBase + c
         let tone = state + Self.dropToneBase + c
-        if random() > 1 - 2 * 40 / sampleRate {
-            level.pointee = 0.25 + (random() + 1) * 0.25
+        if random() > 1 - 2 * 180 / sampleRate {
+            level.pointee = 0.15 + (random() + 1) * 0.12
         }
-        level.pointee *= 0.9965
-        tone.pointee += 0.35 * (random() - tone.pointee)
+        level.pointee *= 0.993
+        tone.pointee += 0.12 * (random() - tone.pointee)
         let drop = tone.pointee * level.pointee
 
         // Tiefes Grollen von weiter weg.
         let rumble = state + Self.rumbleBase + c
         rumble.pointee += 0.002 * (brownSample(c) - rumble.pointee)
-        return bed * 1.1 + drop * 0.9 + rumble.pointee * 1.4
+        return bed + drop * 0.9 + rumble.pointee * 0.9
     }
 }
