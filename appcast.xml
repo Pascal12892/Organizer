@@ -6,6 +6,15 @@
     <description>Updates für Organizer</description>
     <language>de</language>
     <item>
+      <title>Organizer 3.2</title>
+      <pubDate>Wed, 09 Dec 2026 19:25:58 GMT</pubDate>
+      <sparkle:version>320</sparkle:version>
+      <sparkle:shortVersionString>3.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Neu im Fokus.</p><ul><li><b>Zeit am Ring drehen:</b> im Uhrzeigersinn mehr, dagegen weniger, in ganzen Minuten</li><li><b>Songname im Mini-Timer:</b> zeigt, welcher Song oder Klang gerade läuft</li></ul>]]></description>
+      <enclosure url="https://github.com/Pascal12892/Organizer/releases/download/v3.2/Organizer-3.2.dmg" type="application/octet-stream" sparkle:edSignature="B/eBUY2A1+uhmo0HQL54+RfwLNbP8WibJAJVyYqYD3BECPYihKPE5RBfUVsxhkcRi56q6xq0pAwBh1uiMn1SBg==" length="11447473" />
+    </item>
+    <item>
       <title>Organizer 3.1</title>
       <pubDate>Wed, 09 Dec 2026 19:06:40 GMT</pubDate>
       <sparkle:version>310</sparkle:version>
