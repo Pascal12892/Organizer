@@ -6,6 +6,15 @@
     <description>Updates für Organizer</description>
     <language>de</language>
     <item>
+      <title>Organizer 3.3</title>
+      <pubDate>Mon, 14 Dec 2026 07:40:13 GMT</pubDate>
+      <sparkle:version>330</sparkle:version>
+      <sparkle:shortVersionString>3.3</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Neu: Mini-Timer als kleiner Tab.</p><ul><li><b>Nur die Restzeit</b>, solange die Maus nicht darüber ist</li><li>Maus darüber klappt ihn auf, <b>Klick heftet ihn an</b></li></ul>]]></description>
+      <enclosure url="https://github.com/Pascal12892/Organizer/releases/download/v3.3/Organizer-3.3.dmg" type="application/octet-stream" sparkle:edSignature="ywenLArHVNuX1sd4Bw8LObnUg+xnB0L+A0SRNwoIjdo+Vd1zTKDw+PyIT2ErDlmQ3twnsA0zYMXypEDiq06HDg==" length="11476421" />
+    </item>
+    <item>
       <title>Organizer 3.2</title>
       <pubDate>Wed, 09 Dec 2026 19:25:58 GMT</pubDate>
       <sparkle:version>320</sparkle:version>
