@@ -2,14 +2,29 @@ import AppKit
 import OrganizerCore
 import SwiftUI
 
-/// Kleines schwebendes Fenster mit Restzeit und Knöpfen, solange Fokus läuft und Organizer minimiert ist
-/// oder im Hintergrund liegt. Erscheint oben rechts, lässt sich verschieben (die Position bleibt gespeichert)
-/// und nimmt der App, in der du gerade arbeitest, den Fokus nicht weg.
+/// Zustand des Mini-Timers: klein (nur Restzeit) oder aufgeklappt (mit Aufgabe, Song und Knöpfen).
+@MainActor @Observable
+final class FocusMiniState {
+    /// Gerade aufgeklappt (Maus darüber oder angeheftet).
+    var isExpanded = false
+    /// Per Klick angeheftet: bleibt aufgeklappt, auch wenn die Maus weggeht.
+    var isPinned = false
+}
+
+/// Kleiner schwebender Tab mit der Restzeit, solange Fokus läuft und Organizer minimiert ist oder im
+/// Hintergrund liegt. Mit der Maus darüber klappt er auf (Aufgabe, Song, Knöpfe), ein Klick heftet ihn
+/// aufgeklappt an. Erscheint oben rechts, lässt sich verschieben (die Position bleibt gespeichert) und
+/// nimmt der App, in der du gerade arbeitest, den Fokus nicht weg.
 @MainActor
 final class FocusMiniPanelController {
+    static let compactSize = NSSize(width: 84, height: 32)
+    static let expandedSize = NSSize(width: 270, height: 112)
+
     private unowned let model: AppModel
     private var panel: NSPanel?
     private var watcher: Task<Void, Never>?
+    private let state = FocusMiniState()
+    private var collapseTask: Task<Void, Never>?
 
     init(model: AppModel) {
         self.model = model
@@ -45,11 +60,67 @@ final class FocusMiniPanelController {
             if panel?.isVisible == false { panel?.orderFrontRegardless() }
         } else if panel?.isVisible == true {
             panel?.orderOut(nil)
+            // Beim nächsten Erscheinen wieder klein (außer angeheftet).
+            setExpanded(state.isPinned, animated: false)
+        }
+    }
+
+    // MARK: - Auf- und Zuklappen
+
+    /// Größe ändern. Der Tab klappt zur Bildschirmmitte hin auf: rechts stehend nach links, links stehend nach
+    /// rechts, oben nach unten, unten nach oben. Die Ecke zum nächsten Bildschirmrand bleibt stehen, und der Tab
+    /// bleibt immer ganz sichtbar.
+    private func setExpanded(_ expanded: Bool, animated: Bool = true) {
+        state.isExpanded = expanded
+        guard let panel else { return }
+        let size = expanded ? Self.expandedSize : Self.compactSize
+        guard panel.frame.size != size else { return }
+        let old = panel.frame
+        let visible = (panel.screen ?? NSScreen.main)?.visibleFrame ?? old
+        let anchorRight = old.midX >= visible.midX
+        let anchorTop = old.midY >= visible.midY
+        var frame = NSRect(x: anchorRight ? old.maxX - size.width : old.minX,
+                           y: anchorTop ? old.maxY - size.height : old.minY,
+                           width: size.width, height: size.height)
+        frame.origin.x = min(max(frame.minX, visible.minX), visible.maxX - size.width)
+        frame.origin.y = min(max(frame.minY, visible.minY), visible.maxY - size.height)
+        if animated {
+            NSAnimationContext.runAnimationGroup { context in
+                context.duration = 0.15
+                panel.animator().setFrame(frame, display: true)
+            }
+        } else {
+            panel.setFrame(frame, display: true)
+        }
+    }
+
+    private func hover(_ inside: Bool) {
+        collapseTask?.cancel()
+        if inside {
+            setExpanded(true)
+        } else if !state.isPinned {
+            // Kurz warten, damit der Tab beim Verlassen nicht flackert.
+            collapseTask = Task { [weak self] in
+                try? await Task.sleep(for: .milliseconds(500))
+                guard let self, !Task.isCancelled, !self.state.isPinned,
+                      let panel = self.panel, !NSMouseInRect(NSEvent.mouseLocation, panel.frame, false) else { return }
+                self.setExpanded(false)
+            }
+        }
+    }
+
+    /// Klick auf den Tab: anheften bzw. lösen.
+    private func togglePinned() {
+        state.isPinned.toggle()
+        if state.isPinned {
+            setExpanded(true)
+        } else if let panel, !NSMouseInRect(NSEvent.mouseLocation, panel.frame, false) {
+            setExpanded(false)
         }
     }
 
     private func makePanel() -> NSPanel {
-        let size = NSSize(width: 270, height: 112)
+        let size = Self.compactSize
         let panel = NSPanel(contentRect: NSRect(origin: .zero, size: size),
                             styleMask: [.nonactivatingPanel, .borderless, .fullSizeContentView],
                             backing: .buffered, defer: false)
@@ -63,15 +134,24 @@ final class FocusMiniPanelController {
         panel.isReleasedWhenClosed = false
         panel.title = L("Fokus")
 
-        let hosting = NSHostingView(rootView: FocusMiniView(
+        let hosting = HoverHostingView(rootView: AnyView(FocusMiniView(
+            state: state,
             openApp: { [weak self] in self?.openMainWindow() },
-            drag: { [weak self] ended in self?.drag(ended: ended) }
-        ).environment(model))
+            drag: { [weak self] ended in self?.drag(ended: ended) },
+            togglePinned: { [weak self] in self?.togglePinned() }
+        ).environment(model)))
+        hosting.onHover = { [weak self] inside in self?.hover(inside) }
         hosting.frame = NSRect(origin: .zero, size: size)
+        hosting.autoresizingMask = [.width, .height]
         panel.contentView = hosting
 
-        // Oben rechts auf dem Bildschirm mit der Maus, unterhalb der Menüleiste – oder die gemerkte Position.
-        if !panel.setFrameUsingName("OrganizerFocusMini") {
+        // Oben rechts auf dem Bildschirm mit der Maus, unterhalb der Menüleiste – oder die gemerkte Position
+        // (dort bleibt die obere rechte Ecke, auch wenn früher eine andere Größe gespeichert wurde).
+        if panel.setFrameUsingName("OrganizerFocusMini") {
+            let saved = panel.frame
+            panel.setFrame(NSRect(x: saved.maxX - size.width, y: saved.maxY - size.height,
+                                  width: size.width, height: size.height), display: false)
+        } else {
             let screen = NSScreen.screens.first { NSMouseInRect(NSEvent.mouseLocation, $0.frame, false) } ?? NSScreen.main
             if let visible = screen?.visibleFrame {
                 panel.setFrameOrigin(NSPoint(x: visible.maxX - size.width - 16, y: visible.maxY - size.height - 12))
@@ -105,6 +185,8 @@ final class FocusMiniPanelController {
 
     private func openMainWindow() {
         panel?.orderOut(nil)
+        state.isPinned = false
+        setExpanded(false, animated: false)
         NSApp.activate()
         if let window = mainWindow {
             if window.isMiniaturized { window.deminiaturize(nil) }
@@ -114,16 +196,84 @@ final class FocusMiniPanelController {
     }
 }
 
-/// Inhalt des Mini-Timers.
+/// Hosting-Ansicht, die meldet, wann die Maus über dem Tab ist – auch wenn Organizer nicht vorne ist.
+private final class HoverHostingView: NSHostingView<AnyView> {
+    var onHover: ((Bool) -> Void)?
+
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        for area in trackingAreas where area.userInfo?["hover"] != nil { removeTrackingArea(area) }
+        addTrackingArea(NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect],
+                                       owner: self, userInfo: ["hover": true]))
+    }
+
+    override func mouseEntered(with event: NSEvent) {
+        super.mouseEntered(with: event)
+        onHover?(true)
+    }
+
+    override func mouseExited(with event: NSEvent) {
+        super.mouseExited(with: event)
+        onHover?(false)
+    }
+
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+}
+
+/// Inhalt des Mini-Timers: klein nur die Restzeit, aufgeklappt mit Aufgabe, Song und Knöpfen.
 private struct FocusMiniView: View {
     @Environment(AppModel.self) private var model
+    let state: FocusMiniState
     let openApp: () -> Void
     let drag: (_ ended: Bool) -> Void
+    let togglePinned: () -> Void
 
     var body: some View {
+        let radius: CGFloat = state.isExpanded ? 14 : FocusMiniPanelController.compactSize.height / 2
+        Group {
+            if state.isExpanded { expanded } else { compact }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: radius, style: .continuous).strokeBorder(.separator.opacity(0.6)))
+        .contentShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
+        // Klick heftet an bzw. löst; an einer freien Stelle ziehen verschiebt den Tab.
+        .onTapGesture { togglePinned() }
+        .gesture(DragGesture(minimumDistance: 2, coordinateSpace: .global)
+            .onChanged { _ in drag(false) }
+            .onEnded { _ in drag(true) })
+        .help(state.isPinned
+              ? L("Klicken zum Lösen · zum Verschieben ziehen")
+              : L("Klicken zum Anheften · zum Verschieben ziehen"))
+    }
+
+    /// Klein: nur die Restzeit (in Pausen grün, angehalten ausgegraut).
+    private var compact: some View {
         let focus = model.focus
         let phase = focus.session?.phase ?? focus.waiting ?? .focus
-        VStack(alignment: .leading, spacing: 6) {
+        return Group {
+            if focus.session != nil {
+                Text(FocusService.clock(focus.remaining))
+                    .font(.system(size: 15, weight: .semibold, design: .rounded).monospacedDigit())
+                    .contentTransition(.numericText(countsDown: true))
+                    .foregroundStyle(focus.isPaused ? AnyShapeStyle(.secondary)
+                                     : phase.isBreak ? AnyShapeStyle(.green) : AnyShapeStyle(.primary))
+            } else {
+                Label(FocusService.phaseTitle(phase), systemImage: "play.fill")
+                    .labelStyle(.titleAndIcon)
+                    .font(.caption.weight(.semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+        }
+        .padding(.horizontal, 10)
+        .accessibilityLabel(focus.session != nil ? L("Noch \(FocusService.clock(focus.remaining))") : FocusService.phaseTitle(phase))
+    }
+
+    private var expanded: some View {
+        let focus = model.focus
+        let phase = focus.session?.phase ?? focus.waiting ?? .focus
+        return VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Image(systemName: phase.isBreak ? "cup.and.saucer.fill" : "timer")
                     .foregroundStyle(phase.isBreak ? AnyShapeStyle(.green) : AnyShapeStyle(.tint))
@@ -139,6 +289,12 @@ private struct FocusMiniView: View {
                 Text(focus.isPaused ? L("Angehalten") : FocusService.phaseTitle(focus.session?.phase ?? phase))
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                if state.isPinned {
+                    Image(systemName: "pin.fill")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .accessibilityLabel("Angeheftet")
+                }
             }
             Text(focus.cycleTask?.title ?? L("Fokus ohne Aufgabe"))
                 .font(.caption)
@@ -152,15 +308,6 @@ private struct FocusMiniView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
-        .frame(width: 270, height: 112)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(.separator.opacity(0.6)))
-        .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-        // An einer freien Stelle anfassen und ziehen, um den Mini-Timer zu verschieben.
-        .gesture(DragGesture(minimumDistance: 2, coordinateSpace: .global)
-            .onChanged { _ in drag(false) }
-            .onEnded { _ in drag(true) })
-        .help("Zum Verschieben an einer freien Stelle ziehen")
         .labelStyle(.iconOnly)
         .buttonStyle(.borderless)
     }
