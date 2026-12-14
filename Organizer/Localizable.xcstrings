@@ -1389,6 +1389,22 @@
         }
       }
     },
+    "Angeheftet": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مثبّت"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinned"
+          }
+        }
+      }
+    },
     "Angezeigte Kalender wählen": {
       "localizations": {
         "ar": {
@@ -6457,6 +6473,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Small window at the top right with the remaining time, pause and stop – even when Organizer is minimized"
+          }
+        }
+      }
+    },
+    "Klicken zum Anheften · zum Verschieben ziehen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انقر للتثبيت · اسحب للتحريك"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click to pin · drag to move"
+          }
+        }
+      }
+    },
+    "Klicken zum Lösen · zum Verschieben ziehen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انقر لإلغاء التثبيت · اسحب للتحريك"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click to unpin · drag to move"
           }
         }
       }
